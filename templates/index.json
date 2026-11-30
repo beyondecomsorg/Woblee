@@ -54,6 +54,7 @@
         },
         "slide_m6Aqhh": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Banner_1.jpg",
             "image_focal_point": "center center",
