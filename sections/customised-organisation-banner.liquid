@@ -54,46 +54,41 @@
         </svg>
       </button>
 
-      {%- assign form_id = 'org-custom-tee-form-' | append: section.id -%}
-      {%- form 'contact', id: form_id, class: 'org-form' -%}
+      <form id="corporate-order-form" class="org-form">
         <div class="org-modal-header">
-          <h2 id="org-modal-title-{{ section.id }}" class="org-modal-title">
-            {%- if form.posted_successfully? -%}
-              Thank You!
-            {%- else -%}
-              {{ section.settings.form_heading | default: 'Customised Organisation T-Shirts' | escape }}
-            {%- endif -%}
+          <h2 id="org-modal-title-{{ section.id }}" class="org-modal-title" data-default-title="{{ section.settings.form_heading | default: 'Customised Organisation T-Shirts' | escape }}">
+            {{ section.settings.form_heading | default: 'Customised Organisation T-Shirts' | escape }}
           </h2>
-          {%- unless form.posted_successfully? -%}
-            <p class="org-modal-subtitle">
-              {{ section.settings.form_subtitle | default: 'Share your requirements and our team will get back to you with a custom quote.' | escape }}
-            </p>
-          {%- endunless -%}
+          <p id="org-modal-subtitle-{{ section.id }}" class="org-modal-subtitle">
+            {{ section.settings.form_subtitle | default: 'Share your requirements and our team will get back to you with a custom quote.' | escape }}
+          </p>
         </div>
 
-        {%- if form.posted_successfully? -%}
-          <div class="org-form-status org-form-status--success" data-org-form-state="success">
-            Thank you for your enquiry! Our team will contact you regarding the request.
-          </div>
-        {%- elsif form.errors -%}
-          <div class="org-form-status org-form-status--error" data-org-form-state="error">
-            {{ form.errors | default_errors }}
-          </div>
-        {%- endif -%}
+        <div
+          id="org-form-success-{{ section.id }}"
+          class="org-form-status org-form-status--success"
+          hidden
+        >
+          Thank you! Your enquiry has been submitted successfully. Our team will get back to you shortly.
+        </div>
 
-        {%- unless form.posted_successfully? -%}
-          <input type="hidden" name="contact[Enquiry Type]" value="Customised Organisation T-Shirts">
+        <div
+          id="org-form-error-{{ section.id }}"
+          class="org-form-status org-form-status--error"
+          hidden
+        ></div>
 
+        <div id="org-form-fields-{{ section.id }}" class="org-form-fields">
           <div class="org-form-grid">
             <div class="org-field">
               <label for="org-name-{{ section.id }}" class="org-label">Full Name *</label>
               <input
                 type="text"
                 id="org-name-{{ section.id }}"
-                name="contact[name]"
+                name="full_name"
                 class="org-input"
                 placeholder="Your full name"
-                value="{% if form.name %}{{ form.name }}{% endif %}"
+                minlength="2"
                 required
               >
             </div>
@@ -103,9 +98,10 @@
               <input
                 type="text"
                 id="org-company-{{ section.id }}"
-                name="contact[Organisation]"
+                name="organisation"
                 class="org-input"
                 placeholder="Organisation name"
+                minlength="2"
                 required
               >
             </div>
@@ -115,10 +111,9 @@
               <input
                 type="email"
                 id="org-email-{{ section.id }}"
-                name="contact[email]"
+                name="email"
                 class="org-input"
                 placeholder="you@organisation.com"
-                value="{% if form.email %}{{ form.email }}{% endif %}"
                 required
               >
             </div>
@@ -128,9 +123,11 @@
               <input
                 type="tel"
                 id="org-phone-{{ section.id }}"
-                name="contact[Phone]"
+                name="phone"
                 class="org-input"
                 placeholder="+91 98765 43210"
+                inputmode="tel"
+                maxlength="16"
                 required
               >
             </div>
@@ -138,13 +135,13 @@
 
           <div class="org-field">
             <label for="org-qty-{{ section.id }}" class="org-label">Estimated Quantity *</label>
-            <select id="org-qty-{{ section.id }}" name="contact[Quantity]" class="org-input org-select" required>
+            <select id="org-qty-{{ section.id }}" name="quantity" class="org-input org-select" required>
               <option value="" disabled selected>Select quantity range</option>
-              <option value="10 - 25 T-Shirts">10 – 25 T-Shirts</option>
-              <option value="25 - 50 T-Shirts">25 – 50 T-Shirts</option>
-              <option value="50 - 100 T-Shirts">50 – 100 T-Shirts</option>
-              <option value="100 - 250 T-Shirts">100 – 250 T-Shirts</option>
-              <option value="250+ T-Shirts">250+ T-Shirts</option>
+              <option value="10-25">10 – 25 T-Shirts</option>
+              <option value="26-50">26 – 50 T-Shirts</option>
+              <option value="51-100">51 – 100 T-Shirts</option>
+              <option value="101-250">101 – 250 T-Shirts</option>
+              <option value="250+">250+ T-Shirts</option>
             </select>
           </div>
 
@@ -152,18 +149,18 @@
             <label for="org-message-{{ section.id }}" class="org-label">Customisation Details</label>
             <textarea
               id="org-message-{{ section.id }}"
-              name="contact[body]"
+              name="customisation_details"
               class="org-input org-textarea"
               rows="3"
               placeholder="Logo placement, preferred colors, sizes, or delivery timeline..."
-            >{% if form.body %}{{ form.body }}{% endif %}</textarea>
+            ></textarea>
           </div>
 
-          <button type="submit" class="org-submit-btn">
+          <button type="submit" id="org-submit-btn-{{ section.id }}" class="org-submit-btn">
             Request a Quote
           </button>
-        {%- endunless -%}
-      {%- endform -%}
+        </div>
+      </form>
     </div>
   </div>
 </section>
@@ -176,8 +173,6 @@
     padding: 0;
     margin: 24px 0 16px;
     box-sizing: border-box;
-    position: relative;
-    z-index: 1;
   }
 
   #customised-org-banner-{{ section.id }} .org-banner-trigger {
@@ -207,7 +202,7 @@
   #customised-org-banner-{{ section.id }} .org-modal-overlay {
     position: fixed;
     inset: 0;
-    z-index: 999999;
+    z-index: 2147483647;
     background: rgba(0, 0, 0, 0.52);
     display: none;
     align-items: center;
@@ -275,10 +270,17 @@
     color: #475569;
   }
 
-  #customised-org-banner-{{ section.id }} .org-form {
+  #customised-org-banner-{{ section.id }} .org-form,
+  #customised-org-banner-{{ section.id }} .org-form-fields {
     display: flex;
     flex-direction: column;
     gap: 12px;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-form-fields[hidden],
+  #customised-org-banner-{{ section.id }} .org-form-status[hidden],
+  #customised-org-banner-{{ section.id }} .org-modal-subtitle[hidden] {
+    display: none;
   }
 
   #customised-org-banner-{{ section.id }} .org-form-grid {
@@ -314,6 +316,15 @@
 
   #customised-org-banner-{{ section.id }} .org-input:focus {
     border-color: #0c4168;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-input:-webkit-autofill,
+  #customised-org-banner-{{ section.id }} .org-input:-webkit-autofill:hover,
+  #customised-org-banner-{{ section.id }} .org-input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+    -webkit-text-fill-color: #111111 !important;
+    background-color: #ffffff !important;
+    transition: background-color 5000s ease-in-out 0s;
   }
 
   #customised-org-banner-{{ section.id }} .org-textarea {
@@ -383,57 +394,213 @@
 
 <script>
   (function () {
-    const root = document.getElementById('customised-org-banner-{{ section.id }}');
-    if (!root) return;
+    if (window.__wobleeCorporateOrderInit) return;
+    window.__wobleeCorporateOrderInit = true;
 
-    const trigger = document.getElementById('org-banner-trigger-{{ section.id }}');
-    const modal = document.getElementById('org-enquiry-modal-{{ section.id }}');
-    const closeBtn = document.getElementById('org-modal-close-{{ section.id }}');
-    if (!trigger || !modal || !closeBtn) return;
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzctUo2BrAGN1PLs9bvMGiHG9IT5JhCM0M8VdzUi2XYhBNgzrOQDcE6qnuQqlu6S403/exec";
+    let isSubmitting = false;
 
-    function openModal() {
-      modal.classList.add('is-open');
-      modal.setAttribute('aria-hidden', 'false');
+    function getParts(el) {
+      const root = el.closest('[data-testid="customised-organisation-banner"]');
+      if (!root) return null;
+      return {
+        root,
+        modal: root.querySelector('.org-modal-overlay'),
+        form: root.querySelector('#corporate-order-form'),
+        titleEl: root.querySelector('.org-modal-title'),
+        subtitleEl: root.querySelector('.org-modal-subtitle'),
+        fieldsWrap: root.querySelector('.org-form-fields'),
+        successEl: root.querySelector('.org-form-status--success'),
+        errorEl: root.querySelector('.org-form-status--error'),
+        submitBtn: root.querySelector('.org-submit-btn')
+      };
     }
 
-    function closeModal() {
+    function openModal(parts) {
+      if (!parts || !parts.modal) return;
+      if (parts.titleEl && parts.titleEl.dataset.defaultTitle) {
+        parts.titleEl.textContent = parts.titleEl.dataset.defaultTitle;
+      }
+      if (parts.subtitleEl) parts.subtitleEl.hidden = false;
+      if (parts.fieldsWrap) parts.fieldsWrap.hidden = false;
+      if (parts.successEl) parts.successEl.hidden = true;
+      if (parts.errorEl) parts.errorEl.hidden = true;
+      parts.modal.classList.add('is-open');
+      parts.modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal(modal) {
+      if (!modal) return;
       modal.classList.remove('is-open');
       modal.setAttribute('aria-hidden', 'true');
     }
 
-    trigger.addEventListener('click', openModal);
-    closeBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal) closeModal();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-        closeModal();
+    document.addEventListener('click', function (e) {
+      const trigger = e.target.closest('.org-banner-trigger');
+      if (trigger) {
+        openModal(getParts(trigger));
+        return;
+      }
+
+      const closeBtn = e.target.closest('.org-modal-close');
+      if (closeBtn) {
+        const parts = getParts(closeBtn);
+        if (parts) closeModal(parts.modal);
+        return;
+      }
+
+      if (e.target.classList && e.target.classList.contains('org-modal-overlay')) {
+        closeModal(e.target);
       }
     });
 
-    if (root.querySelector('[data-org-form-state]')) {
-      openModal();
-      try {
-        const url = new URL(window.location.href);
-        let changed = false;
-        if (url.searchParams.has('contact_posted')) {
-          url.searchParams.delete('contact_posted');
-          changed = true;
-        }
-        if (url.searchParams.has('form_type')) {
-          url.searchParams.delete('form_type');
-          changed = true;
-        }
-        if (url.hash && url.hash.indexOf('org-custom-tee-form') !== -1) {
-          url.hash = '';
-          changed = true;
-        }
-        if (changed) {
-          window.history.replaceState({}, '', url.pathname + url.search + url.hash);
-        }
-      } catch (e) {}
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      const openOverlay = document.querySelector('[data-testid="customised-organisation-banner"] .org-modal-overlay.is-open');
+      if (openOverlay) closeModal(openOverlay);
+    });
+
+    function showFieldError(parts, message, inputEl) {
+      if (parts.errorEl) {
+        parts.errorEl.textContent = message;
+        parts.errorEl.hidden = false;
+      }
+      if (inputEl && typeof inputEl.focus === 'function') {
+        inputEl.focus();
+      }
     }
+
+    document.addEventListener('input', function (e) {
+      const form = e.target.closest('#corporate-order-form');
+      if (!form) return;
+
+      const parts = getParts(form);
+      if (parts && parts.errorEl && !parts.errorEl.hidden) {
+        parts.errorEl.hidden = true;
+      }
+
+      if (e.target.name === 'phone') {
+        let cleaned = e.target.value.replace(/[^\d+\s-]/g, '');
+        cleaned = cleaned.replace(/(?!^)\+/g, '');
+        const digits = cleaned.replace(/\D/g, '');
+        if (digits.length > 15) {
+          let digitCount = 0;
+          cleaned = cleaned
+            .split('')
+            .filter(function (ch) {
+              if (/\d/.test(ch)) {
+                digitCount += 1;
+                return digitCount <= 15;
+              }
+              return true;
+            })
+            .join('');
+        }
+        if (e.target.value !== cleaned) {
+          e.target.value = cleaned;
+        }
+      }
+    });
+
+    document.addEventListener('submit', async function (event) {
+      const form = event.target.closest('#corporate-order-form');
+      if (!form) return;
+
+      event.preventDefault();
+      if (isSubmitting) return;
+
+      const parts = getParts(form);
+      if (!parts) return;
+
+      if (parts.errorEl) parts.errorEl.hidden = true;
+
+      const nameEl = form.elements.full_name;
+      const orgEl = form.elements.organisation;
+      const emailEl = form.elements.email;
+      const phoneEl = form.elements.phone;
+      const qtyEl = form.elements.quantity;
+
+      const fullName = nameEl ? nameEl.value.trim() : '';
+      const organisation = orgEl ? orgEl.value.trim() : '';
+      const email = emailEl ? emailEl.value.trim() : '';
+      const phoneRaw = phoneEl ? phoneEl.value.trim() : '';
+      const phoneDigits = phoneRaw.replace(/\D/g, '');
+      const quantity = qtyEl ? qtyEl.value.trim() : '';
+
+      if (fullName.length < 2) {
+        showFieldError(parts, 'Please enter your full name (at least 2 characters).', nameEl);
+        return;
+      }
+
+      if (organisation.length < 2) {
+        showFieldError(parts, 'Please enter your organisation or company name.', orgEl);
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        showFieldError(parts, 'Please enter a valid email address.', emailEl);
+        return;
+      }
+
+      const isRepeatedDigits = /^(\d)\1+$/.test(phoneDigits);
+      const isValidIndian10 = phoneDigits.length === 10 && /^[6-9]\d{9}$/.test(phoneDigits);
+      const isValidIndianWithCode = phoneDigits.length === 12 && phoneDigits.startsWith('91') && /^[6-9]\d{9}$/.test(phoneDigits.slice(2));
+      const isValidIntl = phoneRaw.startsWith('+') && phoneDigits.length >= 7 && phoneDigits.length <= 15 && !phoneDigits.startsWith('91');
+
+      if (isRepeatedDigits || (!isValidIndian10 && !isValidIndianWithCode && !isValidIntl)) {
+        showFieldError(parts, 'Please enter a valid phone number (e.g. 9876543210 or +91 98765 43210).', phoneEl);
+        return;
+      }
+
+      if (!quantity) {
+        showFieldError(parts, 'Please select an estimated quantity.', qtyEl);
+        return;
+      }
+
+      isSubmitting = true;
+      if (parts.submitBtn) {
+        parts.submitBtn.disabled = true;
+        parts.submitBtn.textContent = 'Submitting...';
+      }
+
+      const formData = new FormData(form);
+      console.log("Corporate order form submission started");
+      console.log("Corporate order form data:", {
+        full_name: formData.get("full_name"),
+        organisation: formData.get("organisation"),
+        email: formData.get("email"),
+        phone: formData.get("phone"),
+        quantity: formData.get("quantity"),
+        customisation_details: formData.get("customisation_details")
+      });
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          body: formData,
+          mode: "no-cors"
+        });
+
+        console.log("Corporate order form submission completed");
+
+        if (parts.titleEl) parts.titleEl.textContent = 'Thank You!';
+        if (parts.subtitleEl) parts.subtitleEl.hidden = true;
+        if (parts.fieldsWrap) parts.fieldsWrap.hidden = true;
+        if (parts.successEl) parts.successEl.hidden = false;
+        form.reset();
+      } catch (err) {
+        if (parts.errorEl) {
+          parts.errorEl.textContent = 'Something went wrong. Please try again.';
+          parts.errorEl.hidden = false;
+        }
+      } finally {
+        isSubmitting = false;
+        if (parts.submitBtn) {
+          parts.submitBtn.disabled = false;
+          parts.submitBtn.textContent = 'Request a Quote';
+        }
+      }
+    });
   })();
 </script>
 
