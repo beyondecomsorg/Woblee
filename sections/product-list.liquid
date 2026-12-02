@@ -156,38 +156,108 @@
   }
 
   /* Carousel Navigation Arrows - Matching Woblee square/elevated styling */
+  {% if section.settings.icons_style == 'none' %}
+    #product-list-{{ section.id }} slideshow-arrows {
+      display: none !important;
+    }
+  {% endif %}
+
+  #product-list-{{ section.id }} .product-list__bottom-cta {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
+  }
+
+  #product-list-{{ section.id }} .product-list__bottom-btn {
+    font-family: Helvetica, Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #0c4168 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 150px !important;
+    min-width: 150px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 10px 14px !important;
+    border: 2px solid #0c4168 !important;
+    border-radius: 0px !important;
+    background: #ffffff !important;
+    line-height: 1 !important;
+    box-sizing: border-box !important;
+    transition: all 0.25s ease !important;
+    cursor: pointer !important;
+  }
+
+  #product-list-{{ section.id }} .product-list__bottom-btn:hover {
+    background-color: #0c4168 !important;
+    color: #ffffff !important;
+    border-color: #0c4168 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(12, 65, 104, 0.2) !important;
+  }
+
+  @media screen and (max-width: 749px) {
+    #product-list-{{ section.id }} .product-list__bottom-cta {
+      margin-top: 22px;
+    }
+
+    #product-list-{{ section.id }} .product-list__bottom-btn {
+      width: 144px !important;
+      min-width: 144px !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      font-size: 11px !important;
+      padding: 10px !important;
+    }
+  }
+
   #product-list-{{ section.id }} slideshow-arrows {
     mix-blend-mode: normal !important;
   }
 
   #product-list-{{ section.id }} .slideshow-control {
-    background-color: #0c4168 !important;
-    color: #ffffff !important;
-    border: none !important;
+    background-color: rgba(255, 255, 255, 0.94) !important;
+    color: #0c4168 !important;
+    border: 1px solid #d5e0e8 !important;
     border-radius: 0px !important;
     width: 40px !important;
     height: 40px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    box-shadow: 0 2px 8px rgba(12, 65, 104, 0.25) !important;
-    opacity: 0.95 !important;
+    box-shadow: 0 4px 12px rgba(12, 65, 104, 0.14) !important;
+    opacity: 1 !important;
     cursor: pointer !important;
-    transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease !important;
+    transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
   }
 
   #product-list-{{ section.id }} .slideshow-control:hover {
     opacity: 1 !important;
     transform: scale(1.05) !important;
-    background-color: #082d49 !important;
+    background-color: #0c4168 !important;
+    color: #ffffff !important;
+    border-color: #0c4168 !important;
+    box-shadow: 0 6px 16px rgba(12, 65, 104, 0.22) !important;
   }
 
   #product-list-{{ section.id }} .slideshow-control svg {
-    stroke: #ffffff !important;
-    stroke-width: 2.5px !important;
+    stroke: #0c4168 !important;
+    stroke-width: 2.2px !important;
     fill: none !important;
     width: 18px !important;
     height: 18px !important;
+    transition: stroke 0.2s ease !important;
+  }
+
+  #product-list-{{ section.id }} .slideshow-control:hover svg {
+    stroke: #ffffff !important;
   }
 
   #product-list-{{ section.id }} .slideshow-control[disabled],
@@ -368,7 +438,7 @@
   #product-list-{{ section.id }} .section-resource-list__header .link {
     display: none !important;
   }
-  #product-list-{{ section.id }} .slideshow-control {
+  #product-list-{{ section.id }} .card-gallery .slideshow-control {
     display: none !important;
   }
 
@@ -482,7 +552,6 @@
     #product-list-{{ section.id }} .slideshow-control {
       width: 32px !important;
       height: 32px !important;
-      display: none !important;
     }
   }
 {% endstyle %}
@@ -561,6 +630,14 @@
     style="--horizontal-alignment: {{ section.settings.horizontal_alignment }};"
   >
     {%- content_for 'blocks' -%}
+    {%- if section.settings.bottom_button_label != blank -%}
+      {%- assign bottom_btn_url = section.settings.bottom_button_url | default: collection.url | default: routes.all_products_collection_url -%}
+      <div class="product-list__bottom-cta">
+        <a href="{{ bottom_btn_url }}" class="product-list__bottom-btn">
+          {{ section.settings.bottom_button_label | escape }}
+        </a>
+      </div>
+    {%- endif -%}
   </div>
 </div>
 
@@ -744,6 +821,16 @@
       ],
       "default": "none",
       "visible_if": "{{ section.settings.icons_style != 'none' and section.settings.layout_type == 'carousel' or section.settings.carousel_on_mobile == true }}"
+    },
+    {
+      "type": "text",
+      "id": "bottom_button_label",
+      "label": "Bottom Button Label"
+    },
+    {
+      "type": "url",
+      "id": "bottom_button_url",
+      "label": "Bottom Button Link"
     },
     {
       "type": "header",

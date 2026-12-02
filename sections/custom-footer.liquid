@@ -44,52 +44,6 @@
     --btn-hover-text: {{ section.settings.button_hover_text }};
   "
 >
-  <div class="custom-footer__usp">
-    <div class="custom-footer__usp-inner">
-      <div class="custom-footer__usp-track">
-        <!-- First Set -->
-        {% for block in section.blocks %}
-          <div
-            class="custom-footer__usp-item"
-            style="
-              --usp-bg: {{ block.settings.usp_bg }};
-              --usp-text: {{ block.settings.usp_text_color }};
-              --usp-icon: {{ block.settings.usp_icon_color }};
-            "
-            {{ block.shopify_attributes }}
-          >
-            {% if block.settings.icon != blank %}
-              {{
-                block.settings.icon
-                | image_url: width: 80
-                | image_tag: class: 'custom-footer__usp-icon', loading: 'lazy', alt: block.settings.text
-              }}
-            {% else %}
-              <span class="custom-footer__usp-icon-fallback">✦</span>
-            {% endif %}
-            <span class="custom-footer__usp-text">{{ block.settings.text }}</span>
-          </div>
-        {% endfor %}
-
-        <!-- Duplicate Set -->
-        {% for block in section.blocks %}
-          <div class="custom-footer__usp-item">
-            {% if block.settings.icon != blank %}
-              {{
-                block.settings.icon
-                | image_url: width: 80
-                | image_tag: class: 'custom-footer__usp-icon', loading: 'lazy', alt: block.settings.text
-              }}
-            {% else %}
-              <span class="custom-footer__usp-icon-fallback">✦</span>
-            {% endif %}
-            <span class="custom-footer__usp-text">{{ block.settings.text }}</span>
-          </div>
-        {% endfor %}
-      </div>
-    </div>
-  </div>
-
   <div class="custom-footer__main">
     <div class="custom-footer__main-inner page-width">
       <div class="custom-footer__grid">
