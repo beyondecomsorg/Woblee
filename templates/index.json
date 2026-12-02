@@ -1987,6 +1987,7 @@
           "settings": {
             "title": "Amazon",
             "preset_logo": "amazon",
+            "custom_logo": "shopify://shop_images/Amazon_Wordmark_on_White-1.png",
             "link": "",
             "open_new_tab": true
           }
@@ -1996,6 +1997,7 @@
           "settings": {
             "title": "Flipkart",
             "preset_logo": "flipkart",
+            "custom_logo": "shopify://shop_images/Flipkart_Logo_on_White_Background-2.png",
             "link": "",
             "open_new_tab": true
           }
@@ -2005,7 +2007,7 @@
           "settings": {
             "title": "Myntra",
             "preset_logo": "custom",
-            "custom_logo": "shopify://shop_images/images_4_c60f35c7-2362-4605-a02f-77fc2ad5d904.png",
+            "custom_logo": "shopify://shop_images/Myntra_Multicolor_Ribbon_Logo-3.png",
             "link": "",
             "open_new_tab": true
           }
@@ -2031,6 +2033,163 @@
         "padding_bottom_desktop": 52,
         "padding_top_mobile": 24,
         "padding_bottom_mobile": 32
+      }
+    },
+    "usp_marquee_strip": {
+      "type": "promotion-marquee",
+      "blocks": {
+        "usp_1": {
+          "type": "promo_item",
+          "settings": {
+            "text": "SECURE CHECKOUT",
+            "link": "",
+            "open_new_tab": false
+          }
+        },
+        "usp_2": {
+          "type": "promo_item",
+          "settings": {
+            "text": "STORY-LED GRAPHICS",
+            "link": "",
+            "open_new_tab": false
+          }
+        },
+        "usp_3": {
+          "type": "promo_item",
+          "settings": {
+            "text": "EASY EXCHANGES",
+            "link": "",
+            "open_new_tab": false
+          }
+        },
+        "usp_4": {
+          "type": "promo_item",
+          "settings": {
+            "text": "FIT TESTED",
+            "link": "",
+            "open_new_tab": false
+          }
+        },
+        "usp_5": {
+          "type": "promo_item",
+          "settings": {
+            "text": "PAN-INDIA DELIVERY",
+            "link": "",
+            "open_new_tab": false
+          }
+        },
+        "usp_6": {
+          "type": "promo_item",
+          "settings": {
+            "text": "ORIGINAL GRAPHICS",
+            "link": "",
+            "open_new_tab": false
+          }
+        },
+        "usp_7": {
+          "type": "promo_item",
+          "settings": {
+            "text": "SUSTAINABLY PACKED",
+            "link": "",
+            "open_new_tab": false
+          }
+        },
+        "usp_8": {
+          "type": "promo_item",
+          "settings": {
+            "text": "CRAFTED WITH INTENT",
+            "link": "",
+            "open_new_tab": false
+          }
+        },
+        "usp_9": {
+          "type": "promo_item",
+          "settings": {
+            "text": "LIMITED-EDITION DROPS",
+            "link": "",
+            "open_new_tab": false
+          }
+        },
+        "usp_10": {
+          "type": "promo_item",
+          "settings": {
+            "text": "PREMIUM GSM FABRIC",
+            "link": "",
+            "open_new_tab": false
+          }
+        },
+        "usp_11": {
+          "type": "promo_item",
+          "settings": {
+            "text": "DESIGNED BY ARTISTS",
+            "link": "",
+            "open_new_tab": false
+          }
+        },
+        "usp_12": {
+          "type": "promo_item",
+          "settings": {
+            "text": "VERIFIED PAYMENTS",
+            "link": "",
+            "open_new_tab": false
+          }
+        },
+        "usp_13": {
+          "type": "promo_item",
+          "settings": {
+            "text": "BUILT TO LAST",
+            "link": "",
+            "open_new_tab": false
+          }
+        },
+        "usp_14": {
+          "type": "promo_item",
+          "settings": {
+            "text": "FAST DISPATCH",
+            "link": "",
+            "open_new_tab": false
+          }
+        },
+        "usp_15": {
+          "type": "promo_item",
+          "settings": {
+            "text": "RESPONSIVE SUPPORT",
+            "link": "",
+            "open_new_tab": false
+          }
+        }
+      },
+      "block_order": [
+        "usp_1",
+        "usp_2",
+        "usp_3",
+        "usp_4",
+        "usp_5",
+        "usp_6",
+        "usp_7",
+        "usp_8",
+        "usp_9",
+        "usp_10",
+        "usp_11",
+        "usp_12",
+        "usp_13",
+        "usp_14",
+        "usp_15"
+      ],
+      "settings": {
+        "background_color": "#ffffff",
+        "text_color": "#0c4168",
+        "star_color": "#2ebd59",
+        "border_color": "#e5e5e5",
+        "separator_symbol": "✦",
+        "scroll_speed": 35,
+        "pause_on_hover": true,
+        "font_size_desktop": 13,
+        "font_size_mobile": 11,
+        "letter_spacing": 1.5,
+        "padding_vertical_desktop": 14,
+        "padding_vertical_mobile": 11,
+        "item_gap": 40
       }
     },
     "17800675107a00a753": {
@@ -2168,49 +2327,13 @@
         "padding-block-end": 0
       }
     },
-    "usp_marquee_strip": {
-      "type": "promotion-marquee",
-      "blocks": {
-        "usp_1": { "type": "promo_item", "settings": { "text": "SECURE CHECKOUT" } },
-        "usp_2": { "type": "promo_item", "settings": { "text": "STORY-LED GRAPHICS" } },
-        "usp_3": { "type": "promo_item", "settings": { "text": "EASY EXCHANGES" } },
-        "usp_4": { "type": "promo_item", "settings": { "text": "FIT TESTED" } },
-        "usp_5": { "type": "promo_item", "settings": { "text": "PAN-INDIA DELIVERY" } },
-        "usp_6": { "type": "promo_item", "settings": { "text": "ORIGINAL GRAPHICS" } },
-        "usp_7": { "type": "promo_item", "settings": { "text": "SUSTAINABLY PACKED" } },
-        "usp_8": { "type": "promo_item", "settings": { "text": "CRAFTED WITH INTENT" } },
-        "usp_9": { "type": "promo_item", "settings": { "text": "LIMITED-EDITION DROPS" } },
-        "usp_10": { "type": "promo_item", "settings": { "text": "PREMIUM GSM FABRIC" } },
-        "usp_11": { "type": "promo_item", "settings": { "text": "DESIGNED BY ARTISTS" } },
-        "usp_12": { "type": "promo_item", "settings": { "text": "VERIFIED PAYMENTS" } },
-        "usp_13": { "type": "promo_item", "settings": { "text": "BUILT TO LAST" } },
-        "usp_14": { "type": "promo_item", "settings": { "text": "FAST DISPATCH" } },
-        "usp_15": { "type": "promo_item", "settings": { "text": "RESPONSIVE SUPPORT" } }
-      },
-      "block_order": [
-        "usp_1", "usp_2", "usp_3", "usp_4", "usp_5",
-        "usp_6", "usp_7", "usp_8", "usp_9", "usp_10",
-        "usp_11", "usp_12", "usp_13", "usp_14", "usp_15"
-      ],
-      "settings": {
-        "background_color": "#ffffff",
-        "text_color": "#0c4168",
-        "star_color": "#2ebd59",
-        "border_color": "#e5e5e5",
-        "separator_symbol": "✦",
-        "scroll_speed": 35,
-        "pause_on_hover": true,
-        "font_size_desktop": 13,
-        "font_size_mobile": 11,
-        "letter_spacing": 1.5,
-        "padding_vertical_desktop": 14,
-        "padding_vertical_mobile": 11,
-        "item_gap": 40
-      }
-    },
     "customised_organisation_banner": {
       "type": "customised-organisation-banner",
-      "settings": {}
+      "settings": {
+        "banner_image_url": "",
+        "form_heading": "Customised Organisation T-Shirts",
+        "form_subtitle": "Share your requirements and our team will get back to you with a custom quote."
+      }
     },
     "launch_celebration": {
       "type": "launch-celebration",
