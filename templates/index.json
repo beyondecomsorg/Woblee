@@ -2001,8 +2001,8 @@
         "marketplace_meesho": {
           "type": "marketplace",
           "settings": {
-            "title": "Meesho",
-            "preset_logo": "meesho",
+            "title": "Myntra",
+            "preset_logo": "custom",
             "link": "",
             "open_new_tab": true
           }
