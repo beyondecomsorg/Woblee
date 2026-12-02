@@ -38,7 +38,8 @@ media-gallery:where(.media-gallery--grid) .media-gallery__grid {
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE and Edge */
   gap: 1rem;
-  justify-content: center;
+  justify-content: safe center;
+  scroll-snap-type: x mandatory;
 }
 .layout-panel-flex{
       gap: 0px !important;
@@ -51,8 +52,9 @@ media-gallery:where(.media-gallery--grid) .media-gallery__grid::-webkit-scrollba
   display: none; /* Chrome, Safari, Opera */
 }
     media-gallery.media-gallery--grid .media-gallery__grid .product-media-container{
-          flex: 0 0 25%;
+          flex: 0 0 calc((100% - 3rem) / 4);
           aspect-ratio: 3 / 4 !important;
+          scroll-snap-align: start;
     }
     media-gallery.media-gallery--grid .media-gallery__grid .product-media {
           aspect-ratio: 3 / 4 !important;
@@ -153,6 +155,12 @@ media-gallery:where(.media-gallery--grid) .media-gallery__grid::-webkit-scrollba
   }
 
   @media screen and (max-width: 749px) {
+    media-gallery .slideshow-controls__dots,
+    media-gallery .media-gallery__mobile-controls:has(.slideshow-controls__dots),
+    media-gallery slideshow-controls:has(.slideshow-controls__dots) {
+      display: none !important;
+    }
+
     media-gallery slideshow-arrows {
       padding: 0 10px;
     }

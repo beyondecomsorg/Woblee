@@ -604,10 +604,6 @@
         "padding-block-end": 30
       }
     },
-    "product-extended-gallery": {
-      "type": "product-extended-gallery",
-      "settings": {}
-    },
     "1783094455770a3a56": {
       "type": "_blocks",
       "blocks": {
@@ -1083,7 +1079,6 @@
   },
   "order": [
     "product-information",
-    "product-extended-gallery",
     "1783094455770a3a56",
     "feature_gift_pdp_38caQd",
     "custom_bottom_bar_ABkAHw",

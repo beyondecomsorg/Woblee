@@ -1,0 +1,419 @@
+{%- comment -%}
+  Dynamic "You May Also Like" section for Collection Pages.
+  Excludes products already in the current collection and reuses the master _product-card block.
+{%- endcomment -%}
+
+{%- if template.name == 'collection' and collection != blank -%}
+  {%- liquid
+    assign max_products = section.settings.max_products | default: 4
+
+    # 1. Collect IDs, types, and tags of products in the current collection
+    assign excluded_ids = '|'
+    assign collection_types = '|'
+    assign collection_tags = '|'
+
+    for item in collection.products limit: 50
+      assign excluded_ids = excluded_ids | append: item.id | append: '|'
+      if forloop.index <= 15
+        if item.type != blank
+          assign type_token = '|' | append: item.type | downcase | append: '|'
+          unless collection_types contains type_token
+            assign collection_types = collection_types | append: item.type | downcase | append: '|'
+          endunless
+        endif
+        for t in item.tags limit: 6
+          assign tag_token = '|' | append: t | downcase | append: '|'
+          unless collection_tags contains tag_token
+            assign collection_tags = collection_tags | append: t | downcase | append: '|'
+          endunless
+        endfor
+      endif
+    endfor
+
+    # 2. Build ordered list of candidate collection handles based on current collection
+    assign col_handle_down = collection.handle | downcase
+    assign candidate_handles = 'bestsellers,new-arrivals,all'
+    if col_handle_down contains 'women' or col_handle_down contains 'girl' or col_handle_down contains 'dress' or col_handle_down contains 'top'
+      assign candidate_handles = 'women,bestsellers,new-arrivals,all'
+    elsif col_handle_down contains 'kid' or col_handle_down contains 'boy'
+      assign candidate_handles = 'kids,bestsellers,new-arrivals,all'
+    elsif col_handle_down contains 'men' or col_handle_down contains 'shirt' or col_handle_down contains 'tee'
+      assign candidate_handles = 'men,bestsellers,new-arrivals,all'
+    elsif col_handle_down == 'bestsellers'
+      assign candidate_handles = 'new-arrivals,men,women,all'
+    elsif col_handle_down == 'new-arrivals'
+      assign candidate_handles = 'bestsellers,men,women,all'
+    endif
+
+    assign candidate_list = candidate_handles | split: ','
+    assign selected_handles = ''
+    assign selected_count = 0
+
+    # Pass 1: Same product type or shared tag from candidate collections
+    for cand_handle in candidate_list
+      if selected_count >= max_products
+        break
+      endif
+      assign cand_col = collections[cand_handle]
+      if cand_col == blank or cand_col.handle == collection.handle
+        continue
+      endif
+      for p in cand_col.products limit: 24
+        if selected_count >= max_products
+          break
+        endif
+        assign p_id_token = '|' | append: p.id | append: '|'
+        if excluded_ids contains p_id_token
+          continue
+        endif
+        assign is_match = false
+        if p.type != blank
+          assign p_type_token = '|' | append: p.type | downcase | append: '|'
+          if collection_types contains p_type_token
+            assign is_match = true
+          endif
+        endif
+        unless is_match
+          for pt in p.tags limit: 6
+            assign pt_token = '|' | append: pt | downcase | append: '|'
+            if collection_tags contains pt_token
+              assign is_match = true
+              break
+            endif
+          endfor
+        endunless
+        if is_match
+          if selected_handles == ''
+            assign selected_handles = p.handle
+          else
+            assign selected_handles = selected_handles | append: ',' | append: p.handle
+          endif
+          assign excluded_ids = excluded_ids | append: p.id | append: '|'
+          assign selected_count = selected_count | plus: 1
+        endif
+      endfor
+    endfor
+
+    # Pass 2: Related collections / fallback catalog (excluding current collection products)
+    if selected_count < max_products
+      for cand_handle in candidate_list
+        if selected_count >= max_products
+          break
+        endif
+        assign cand_col = collections[cand_handle]
+        if cand_col == blank or cand_col.handle == collection.handle
+          continue
+        endif
+        for p in cand_col.products limit: 24
+          if selected_count >= max_products
+            break
+          endif
+          assign p_id_token = '|' | append: p.id | append: '|'
+          if excluded_ids contains p_id_token
+            continue
+          endif
+          if selected_handles == ''
+            assign selected_handles = p.handle
+          else
+            assign selected_handles = selected_handles | append: ',' | append: p.handle
+          endif
+          assign excluded_ids = excluded_ids | append: p.id | append: '|'
+          assign selected_count = selected_count | plus: 1
+        endfor
+      endfor
+    endif
+
+    assign selected_handles_arr = selected_handles | split: ','
+  -%}
+
+  {%- if selected_count > 0 -%}
+    <section
+      id="collection-ymal-{{ section.id }}"
+      class="collection-ymal section section--full-width color-{{ section.settings.color_scheme }}"
+      data-testid="collection-you-may-also-like"
+    >
+      <div class="collection-ymal__inner">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="collection-ymal__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+
+        <div class="collection-ymal__grid product-grid">
+          {%- for handle in selected_handles_arr -%}
+            {%- assign rec_product = all_products[handle] -%}
+            {%- if rec_product != blank -%}
+              <div class="product-grid__item">
+                {% content_for 'block', type: '_product-card', id: 'static-product-card', closest.product: rec_product %}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+{%- endif -%}
+
+{% style %}
+  #collection-ymal-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | default: 32 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | default: 40 }}px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  #collection-ymal-{{ section.id }} .collection-ymal__inner {
+    width: 100%;
+    padding-inline: 21px;
+    box-sizing: border-box;
+  }
+
+  #collection-ymal-{{ section.id }} .collection-ymal__heading {
+    margin: 0 0 20px;
+    font-family: var(--font-heading--family), var(--font-body--family), sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #0c4168;
+    text-align: left;
+  }
+
+  #collection-ymal-{{ section.id }} .collection-ymal__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 24px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  #collection-ymal-{{ section.id }} .product-grid__item {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Match collection page product card title & price typography */
+  #collection-ymal-{{ section.id }} a[ref="productTitleLink"],
+  #collection-ymal-{{ section.id }} a.contents.user-select-text,
+  #collection-ymal-{{ section.id }} .text-block {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    align-self: stretch !important;
+  }
+
+  #collection-ymal-{{ section.id }} a.contents.user-select-text p,
+  #collection-ymal-{{ section.id }} a[ref="productTitleLink"] p,
+  #collection-ymal-{{ section.id }} .text-block :is(h1, h2, h3, h4, h5, h6, p) {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 2 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    align-self: stretch !important;
+  }
+
+  #collection-ymal-{{ section.id }} product-price .price,
+  #collection-ymal-{{ section.id }} .product-card .price-item--sale,
+  #collection-ymal-{{ section.id }} .product-card .price__regular .price {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    color: #111111 !important;
+  }
+
+  #collection-ymal-{{ section.id }} .product-card .compare-at-price,
+  #collection-ymal-{{ section.id }} .product-card .price-item--regular {
+    color: #718096 !important;
+    font-weight: 400 !important;
+    font-size: 11.5px !important;
+    text-decoration: line-through !important;
+    text-decoration-color: #94a3b8 !important;
+    text-decoration-thickness: 1px !important;
+  }
+
+  #collection-ymal-{{ section.id }} .product-card .price-item__discount {
+    color: #15803d !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.3px !important;
+    white-space: nowrap !important;
+  }
+
+  @media screen and (max-width: 989px) {
+    #collection-ymal-{{ section.id }} .collection-ymal__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 8px;
+      row-gap: 18px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #collection-ymal-{{ section.id }} {
+      padding-top: 24px;
+      padding-bottom: 28px;
+    }
+
+    #collection-ymal-{{ section.id }} .collection-ymal__inner {
+      padding-inline: 10px;
+    }
+
+    #collection-ymal-{{ section.id }} .collection-ymal__heading {
+      font-size: 20px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    #collection-ymal-{{ section.id }} .collection-ymal__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 5px;
+      row-gap: 16px;
+    }
+
+    #collection-ymal-{{ section.id }} a.contents.user-select-text p,
+    #collection-ymal-{{ section.id }} a[ref="productTitleLink"] p,
+    #collection-ymal-{{ section.id }} .text-block :is(h1, h2, h3, h4, h5, h6, p) {
+      font-size: 15px !important;
+      line-height: 1.35 !important;
+      min-height: 2.7em;
+      max-height: 2.7em;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    #collection-ymal-{{ section.id }} product-price {
+      margin: 6px 0 !important;
+      padding: 0 !important;
+      display: block !important;
+      width: 100% !important;
+    }
+
+    #collection-ymal-{{ section.id }} product-price .price,
+    #collection-ymal-{{ section.id }} .product-card .price__regular .price,
+    #collection-ymal-{{ section.id }} .product-card .price__sale .price,
+    #collection-ymal-{{ section.id }} .product-card .price__sale .price-item--sale {
+      font-size: 16px !important;
+      font-weight: 700 !important;
+      color: #111111 !important;
+      line-height: 1.2 !important;
+      white-space: nowrap !important;
+    }
+
+    #collection-ymal-{{ section.id }} .product-card .price__sale {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      column-gap: 6px !important;
+      row-gap: 4px !important;
+      align-items: center !important;
+      white-space: normal !important;
+    }
+
+    #collection-ymal-{{ section.id }} .product-card .price__sale .price-item__group:has(.price-item--sale) {
+      flex: 0 0 100% !important;
+      width: 100% !important;
+      display: block !important;
+    }
+
+    #collection-ymal-{{ section.id }} .product-card .price__sale .price-item__group:has(.compare-at-price) {
+      flex: 0 0 auto !important;
+      display: inline-flex !important;
+      align-items: center !important;
+    }
+
+    #collection-ymal-{{ section.id }} .product-card .compare-at-price,
+    #collection-ymal-{{ section.id }} .product-card .price-item--regular {
+      font-size: 12px !important;
+      font-weight: 400 !important;
+      color: #718096 !important;
+      line-height: 1.2 !important;
+      margin-right: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    #collection-ymal-{{ section.id }} .product-card .price-item__discount {
+      flex: 0 0 auto !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      font-size: 10.5px !important;
+      font-weight: 700 !important;
+      color: #15803d !important;
+      background-color: #ecfdf5 !important;
+      border: 1px solid #bbf7d0 !important;
+      padding: 2px 6px !important;
+      border-radius: 2px !important;
+      line-height: 1.1 !important;
+      letter-spacing: 0.3px !important;
+      white-space: nowrap !important;
+    }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "You May Also Like",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "You May Also Like"
+    },
+    {
+      "type": "range",
+      "id": "max_products",
+      "label": "Number of products",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "You May Also Like"
+    }
+  ]
+}
+{% endschema %}

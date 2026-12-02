@@ -293,20 +293,11 @@ export class MediaGallery extends Component {
   }
 
   #applyFilteredMedia(filteredMedia, variant) {
-    // Limit top gallery to maximum 4 matching images, remaining go to extended gallery
-    const topMedia = filteredMedia.slice(0, 4);
-    const extendedMedia = filteredMedia.slice(4);
-
-    const topMatchingIds = topMedia.map((m) => String(m.id));
-    const topMatchingSet = new Set(topMatchingIds);
-
-    const extendedMatchingIds = extendedMedia.map((m) => String(m.id));
-    const extendedMatchingSet = new Set(extendedMatchingIds);
-
+    // Show all matching media in the single main gallery
     const allMatchingIds = filteredMedia.map((m) => String(m.id));
     const allMatchingSet = new Set(allMatchingIds);
 
-    // 1. Filter and reorder Slideshow Slides (Top gallery: max 4 images)
+    // 1. Filter and reorder Slideshow Slides (All matching images)
     const slides = Array.from(this.querySelectorAll('slideshow-slide'));
     const slidesMap = new Map();
     slides.forEach((slide) => {
@@ -318,7 +309,7 @@ export class MediaGallery extends Component {
 
     slides.forEach((slide) => {
       const slideId = String(slide.getAttribute('slide-id') || '');
-      if (topMatchingSet.has(slideId)) {
+      if (allMatchingSet.has(slideId)) {
         slide.removeAttribute('hidden');
         slide.style.setProperty('display', '', '');
       } else {
@@ -328,13 +319,13 @@ export class MediaGallery extends Component {
     });
 
     if (scroller) {
-      topMatchingIds.forEach((id) => {
+      allMatchingIds.forEach((id) => {
         const slideEl = slidesMap.get(id);
         if (slideEl) scroller.appendChild(slideEl);
       });
     }
 
-    // 2. Filter and reorder Slideshow Controls / Thumbnails (Top gallery: max 4 images)
+    // 2. Filter and reorder Slideshow Controls / Thumbnails (All matching images)
     const thumbnailButtons = Array.from(this.querySelectorAll('.slideshow-controls__thumbnail'));
     const thumbnailMap = new Map();
     thumbnailButtons.forEach((btn) => {
@@ -346,7 +337,7 @@ export class MediaGallery extends Component {
 
     thumbnailButtons.forEach((btn) => {
       const mediaId = String(btn.getAttribute('data-media-id') || '');
-      if (topMatchingSet.has(mediaId)) {
+      if (allMatchingSet.has(mediaId)) {
         btn.removeAttribute('hidden');
         btn.style.setProperty('display', '', '');
       } else {
@@ -356,7 +347,7 @@ export class MediaGallery extends Component {
     });
 
     if (thumbnailsContainer) {
-      topMatchingIds.forEach((id, newIndex) => {
+      allMatchingIds.forEach((id, newIndex) => {
         const btn = thumbnailMap.get(id);
         if (btn) {
           btn.setAttribute('on:click', `/select/${newIndex}`);
@@ -365,7 +356,7 @@ export class MediaGallery extends Component {
       });
     }
 
-    // 3. Filter and reorder Grid Items (Top gallery: max 4 images)
+    // 3. Filter and reorder Grid Items (All matching images)
     const gridContainer = this.querySelector('ul.media-gallery__grid');
     if (gridContainer) {
       const gridItems = Array.from(gridContainer.querySelectorAll('li[data-media-id]'));
@@ -377,7 +368,7 @@ export class MediaGallery extends Component {
 
       gridItems.forEach((li) => {
         const mediaId = String(li.getAttribute('data-media-id') || '');
-        if (topMatchingSet.has(mediaId)) {
+        if (allMatchingSet.has(mediaId)) {
           li.removeAttribute('hidden');
           li.style.setProperty('display', '', '');
         } else {
@@ -386,46 +377,10 @@ export class MediaGallery extends Component {
         }
       });
 
-      topMatchingIds.forEach((id) => {
+      allMatchingIds.forEach((id) => {
         const li = gridMap.get(id);
         if (li) gridContainer.appendChild(li);
       });
-    }
-
-    // 4. Filter and reorder Extended Gallery Items (5th matching image onward)
-    const extendedGalleryWrapper = document.querySelector('.product-extended-gallery-wrapper');
-    if (extendedGalleryWrapper) {
-      const extendedContainer = extendedGalleryWrapper.querySelector('.product-extended-gallery__grid');
-      const extendedItems = Array.from(extendedGalleryWrapper.querySelectorAll('.product-extended-gallery__item[data-media-id]'));
-      const extendedMap = new Map();
-      extendedItems.forEach((item) => {
-        const mediaId = String(item.getAttribute('data-media-id') || '');
-        if (mediaId) extendedMap.set(mediaId, item);
-      });
-
-      extendedItems.forEach((item) => {
-        const mediaId = String(item.getAttribute('data-media-id') || '');
-        if (extendedMatchingSet.has(mediaId)) {
-          item.removeAttribute('hidden');
-          item.style.setProperty('display', '', '');
-        } else {
-          item.setAttribute('hidden', '');
-          item.style.setProperty('display', 'none', 'important');
-        }
-      });
-
-      if (extendedContainer) {
-        extendedMatchingIds.forEach((id) => {
-          const item = extendedMap.get(id);
-          if (item) extendedContainer.appendChild(item);
-        });
-      }
-
-      if (extendedMatchingIds.length > 0) {
-        extendedGalleryWrapper.style.setProperty('display', 'block', 'important');
-      } else {
-        extendedGalleryWrapper.style.setProperty('display', 'none', 'important');
-      }
     }
 
     // 5. Filter and reorder Zoom Dialog Media and Thumbnails (all matching images)
@@ -477,10 +432,9 @@ export class MediaGallery extends Component {
       });
 
       if (zoomThumbnailsContainer) {
-        allMatchingIds.forEach((id, newIndex) => {
+        allMatchingIds.forEach((id) => {
           const btn = zoomThumbnailMap.get(id);
           if (btn) {
-            btn.setAttribute('on:click', `/handleThumbnailClick/${newIndex}`);
             zoomThumbnailsContainer.appendChild(btn);
           }
         });
@@ -490,12 +444,40 @@ export class MediaGallery extends Component {
     // 6. Reset slideshow selection to target featured image or first visible slide
     const targetMediaId = variant?.featured_media?.id ? String(variant.featured_media.id) : null;
     let targetIndex = 0;
-    if (targetMediaId && topMatchingIds.includes(targetMediaId)) {
-      targetIndex = topMatchingIds.indexOf(targetMediaId);
+    if (targetMediaId && allMatchingIds.includes(targetMediaId)) {
+      targetIndex = allMatchingIds.indexOf(targetMediaId);
+    }
+
+    // 7. Filter and update Pagination Dots so dot count == filtered variant media count
+    const dotsList = this.querySelector('.slideshow-controls__dots');
+    if (dotsList) {
+      const dotItems = Array.from(dotsList.querySelectorAll('li'));
+      dotItems.forEach((li, index) => {
+        const btn = li.querySelector('button');
+        if (index < allMatchingIds.length) {
+          li.removeAttribute('hidden');
+          li.style.setProperty('display', '', '');
+          if (btn) {
+            btn.removeAttribute('hidden');
+            btn.style.setProperty('display', '', '');
+            btn.setAttribute('on:click', `/select/${index}`);
+            btn.setAttribute('aria-selected', String(index === targetIndex));
+          }
+        } else {
+          li.setAttribute('hidden', '');
+          li.style.setProperty('display', 'none', 'important');
+          if (btn) {
+            btn.setAttribute('hidden', '');
+            btn.setAttribute('aria-selected', 'false');
+          }
+        }
+      });
+      dotsList.style.setProperty('display', allMatchingIds.length <= 1 ? 'none' : '', '');
     }
 
     if (this.slideshow) {
       this.slideshow.select(targetIndex, undefined, { animate: false });
+      this.slideshow.current = targetIndex;
     }
 
     // Update thumbnail selection styling

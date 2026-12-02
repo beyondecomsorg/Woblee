@@ -29,12 +29,64 @@ export class ZoomDialog extends Component {
   connectedCallback() {
     super.connectedCallback();
     this.refs.dialog.addEventListener('scroll', this.handleScroll);
+    this.refs.thumbnails?.addEventListener('click', this.#onThumbnailClick);
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
     this.refs.dialog.removeEventListener('scroll', this.handleScroll);
+    this.refs.thumbnails?.removeEventListener('click', this.#onThumbnailClick);
   }
+
+  /**
+   * Returns visible media items in DOM order (respecting variant filtering).
+   * @returns {HTMLElement[]}
+   */
+  #getVisibleMedia() {
+    const gallery = this.querySelector('.dialog-zoomed-gallery');
+    const items = gallery ? Array.from(gallery.children) : this.refs.media;
+    return /** @type {HTMLElement[]} */ (
+      items.filter((el) => el instanceof HTMLElement && !el.hasAttribute('hidden') && el.style.display !== 'none')
+    );
+  }
+
+  /**
+   * Returns visible thumbnail buttons in DOM order (respecting variant filtering).
+   * @returns {HTMLElement[]}
+   */
+  #getVisibleThumbnails() {
+    if (!this.refs.thumbnails) return [];
+    return /** @type {HTMLElement[]} */ (
+      Array.from(this.refs.thumbnails.querySelectorAll('.dialog-thumbnails-list__thumbnail')).filter(
+        (el) => el instanceof HTMLElement && !el.hasAttribute('hidden') && el.style.display !== 'none'
+      )
+    );
+  }
+
+  /**
+   * Handles clicks on any thumbnail button via event delegation.
+   * @param {MouseEvent} event
+   */
+  #onThumbnailClick = (event) => {
+    const target = event.target instanceof Element ? event.target.closest('.dialog-thumbnails-list__thumbnail') : null;
+    if (!target || !(target instanceof HTMLElement)) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    const behavior = prefersReducedMotion() ? 'instant' : 'smooth';
+    const mediaId = target.getAttribute('data-media-id');
+    if (mediaId) {
+      this.selectThumbnailByMediaId(mediaId, { behavior });
+      return;
+    }
+
+    const visibleThumbs = this.#getVisibleThumbnails();
+    const index = visibleThumbs.indexOf(target);
+    if (index !== -1) {
+      this.selectThumbnail(index, { behavior });
+    }
+  };
 
   /**
    * Opens the zoom dialog.
@@ -45,9 +97,24 @@ export class ZoomDialog extends Component {
   async open(index, event) {
     event.preventDefault();
 
-    const { dialog, media, thumbnails } = this.refs;
-    const targetImage = media[index];
-    const targetThumbnail = thumbnails.children[index];
+    const { dialog } = this.refs;
+    const sourceImage = event.target instanceof Element ? event.target.closest('li,slideshow-slide,[data-media-id]') : null;
+    const sourceMediaId = sourceImage?.getAttribute('data-media-id');
+
+    const visibleMedia = this.#getVisibleMedia();
+    const visibleThumbs = this.#getVisibleThumbnails();
+
+    let resolvedIndex = sourceMediaId
+      ? visibleMedia.findIndex((el) => el.getAttribute('data-media-id') === sourceMediaId)
+      : -1;
+    if (resolvedIndex === -1) {
+      resolvedIndex = Math.max(0, Math.min(index, visibleMedia.length - 1));
+    }
+
+    const targetImage = visibleMedia[resolvedIndex];
+    const targetThumbnail = (sourceMediaId
+      ? visibleThumbs.find((el) => el.getAttribute('data-media-id') === sourceMediaId)
+      : null) || visibleThumbs[resolvedIndex];
 
     const open = () => {
       dialog.showModal();
@@ -55,10 +122,8 @@ export class ZoomDialog extends Component {
       for (const target of [targetThumbnail, targetImage]) {
         target?.scrollIntoView({ behavior: 'instant' });
       }
+      this.selectThumbnail(resolvedIndex, { behavior: 'instant' });
     };
-
-    /** @type {HTMLElement | null} */
-    const sourceImage = event.target instanceof Element ? event.target.closest('li,slideshow-slide') : null;
 
     if (!supportsViewTransitions() || isLowPowerDevice() || !sourceImage || !targetImage) return open();
 
@@ -117,35 +182,42 @@ export class ZoomDialog extends Component {
    * @param {Event} event - The scroll event.
    */
   handleScroll = debounce(async () => {
-    const { media, thumbnails } = this.refs;
+    const visibleMedia = this.#getVisibleMedia();
+    const visibleThumbs = this.#getVisibleThumbnails();
+    if (!visibleMedia.length) return;
 
-    const mostVisibleElement = await getMostVisibleElement(media);
-    const activeIndex = media.indexOf(mostVisibleElement);
-    const targetThumbnail = thumbnails.children[activeIndex];
+    const mostVisibleElement = await getMostVisibleElement(visibleMedia);
+    const activeIndex = visibleMedia.indexOf(mostVisibleElement);
+    const activeMediaId = mostVisibleElement?.getAttribute('data-media-id');
 
-    if (!targetThumbnail || !(targetThumbnail instanceof HTMLElement)) return;
+    const targetThumbnail = (activeMediaId
+      ? visibleThumbs.find((btn) => btn.getAttribute('data-media-id') === activeMediaId)
+      : null) || visibleThumbs[activeIndex];
 
-    Array.from(thumbnails.querySelectorAll('button')).forEach((button, i) => {
-      button.setAttribute('aria-selected', `${i === activeIndex}`);
+    if (!targetThumbnail) return;
+
+    visibleThumbs.forEach((button) => {
+      button.setAttribute('aria-selected', `${button === targetThumbnail}`);
     });
 
     this.loadHighResolutionImage(mostVisibleElement);
-    this.dispatchEvent(new ZoomMediaSelectedEvent(activeIndex));
+    this.dispatchEvent(new ZoomMediaSelectedEvent(Math.max(0, activeIndex)));
   }, 50);
 
   /**
    * Closes the zoom dialog.
    */
   async close() {
-    const { dialog, media } = this.refs;
+    const { dialog } = this.refs;
+    const visibleMedia = this.#getVisibleMedia();
 
-    if (!supportsViewTransitions() || isLowPowerDevice()) return this.closeDialog();
+    if (!supportsViewTransitions() || isLowPowerDevice() || !visibleMedia.length) return this.closeDialog();
 
     // Find the most visible image using IntersectionObserver
-    const mostVisibleElement = await getMostVisibleElement(media);
+    const mostVisibleElement = await getMostVisibleElement(visibleMedia);
 
     // Get the index and set up transition
-    const activeIndex = media.indexOf(mostVisibleElement);
+    const activeIndex = visibleMedia.indexOf(mostVisibleElement);
     const itemTransitionName = `gallery-item-close`;
 
     const mediaGallery = /** @type {import('./media-gallery').MediaGallery | undefined} */ (
@@ -218,34 +290,77 @@ export class ZoomDialog extends Component {
   }
 
   /**
+   * Selects a thumbnail and scrolls to its matching media item by media ID.
+   * @param {string} mediaId
+   * @param {Object} options
+   * @param {ScrollBehavior} options.behavior
+   */
+  async selectThumbnailByMediaId(mediaId, options = { behavior: 'smooth' }) {
+    const visibleThumbs = this.#getVisibleThumbnails();
+    const visibleMedia = this.#getVisibleMedia();
+    const targetThumbnail = visibleThumbs.find((btn) => btn.getAttribute('data-media-id') === mediaId);
+    const targetImage = visibleMedia.find((el) => el.getAttribute('data-media-id') === mediaId);
+    const index = targetThumbnail ? visibleThumbs.indexOf(targetThumbnail) : visibleMedia.indexOf(targetImage);
+
+    if (!targetThumbnail && !targetImage) return;
+
+    visibleThumbs.forEach((button) => {
+      button.setAttribute('aria-selected', `${button === targetThumbnail}`);
+    });
+
+    if (targetThumbnail && this.refs.thumbnails) {
+      scrollIntoView(targetThumbnail, {
+        ancestor: this.refs.thumbnails,
+        behavior: options.behavior,
+        block: 'center',
+        inline: 'center',
+      });
+    }
+
+    if (targetImage) {
+      targetImage.scrollIntoView({
+        behavior: options.behavior,
+      });
+      this.loadHighResolutionImage(targetImage);
+    }
+
+    this.dispatchEvent(new ZoomMediaSelectedEvent(Math.max(0, index)));
+  }
+
+  /**
    * Handles the selection of a thumbnail.
    * @param {number} index - The index of the thumbnail to select.
    * @param {Object} options - The options for the selection.
    * @param {ScrollBehavior} options.behavior - The behavior of the scroll.
    */
   async selectThumbnail(index, options = { behavior: 'smooth' }) {
-    if (!this.refs.thumbnails || !this.refs.thumbnails.children.length) return;
+    const visibleThumbs = this.#getVisibleThumbnails();
+    const visibleMedia = this.#getVisibleMedia();
+    if (!visibleThumbs.length) return;
 
     // Guard if invalid
-    if (isNaN(index) || index < 0 || index >= this.refs.thumbnails.children.length) return;
+    if (isNaN(index) || index < 0 || index >= visibleThumbs.length) return;
 
-    const { media, thumbnails } = this.refs;
-    const targetThumbnail = thumbnails.children[index];
+    const targetThumbnail = visibleThumbs[index];
+    if (!targetThumbnail) return;
 
-    if (!targetThumbnail || !(targetThumbnail instanceof HTMLElement)) return;
+    const mediaId = targetThumbnail.getAttribute('data-media-id');
+    if (mediaId) {
+      return this.selectThumbnailByMediaId(mediaId, options);
+    }
 
-    Array.from(thumbnails.querySelectorAll('button')).forEach((button, i) => {
+    visibleThumbs.forEach((button, i) => {
       button.setAttribute('aria-selected', `${i === index}`);
     });
 
     scrollIntoView(targetThumbnail, {
-      ancestor: thumbnails,
+      ancestor: this.refs.thumbnails,
       behavior: options.behavior,
       block: 'center',
       inline: 'center',
     });
 
-    const targetImage = media[index];
+    const targetImage = visibleMedia[index];
 
     if (targetImage) {
       targetImage.scrollIntoView({

@@ -61,6 +61,9 @@
     >
       <span class="svg-wrapper header-drawer-icon header-drawer-icon--open">
         {{- 'icon-menu.svg' | inline_asset_content -}}
+        {% if data_header_drawer_type == 'mobile-drawer' or class contains 'header-drawer--mobile' %}
+          <span class="header-drawer-new-badge" aria-hidden="true">NEW</span>
+        {% endif %}
       </span>
       <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
         {{- 'icon-close.svg' | inline_asset_content -}}
@@ -118,13 +121,20 @@
                       assign should_open_first = true
                     endif
                   %}
+                  {% liquid
+                    assign link_title_downcase = link.title | downcase | strip
+                    assign is_bestsellers = false
+                    if link_title_downcase == 'bestsellers' or link.handle == 'bestsellers'
+                      assign is_bestsellers = true
+                    endif
+                  %}
                   {% capture accordion_children %}
                     <details
                       id="Details-menu-drawer-{{ link.handle }}"
                     >
                       <summary
                         id="HeaderDrawer-Summary-{{ link.handle }}"
-                        class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element focus-inset"
+                        class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element focus-inset{% if is_bestsellers %} menu-drawer__menu-item--bestsellers{% endif %}"
                       >
                         {%- if link.url != blank and link.url != '#' -%}
                           <a
@@ -1516,6 +1526,65 @@
   .menu-drawer__back-button:hover,
   .menu-drawer__close-button:hover {
     color: #0c4168 !important;
+  }
+
+  /* Mobile Hamburger NEW Badge & BESTSELLERS Accent Color */
+  .header-drawer-icon--open {
+    position: relative;
+    overflow: visible !important;
+  }
+
+  .header-drawer-new-badge {
+    display: none;
+  }
+
+  @media screen and (max-width: 989px) {
+    .header-drawer-new-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: -6px;
+      right: -16px;
+      background-color: #55b848;
+      color: #ffffff;
+      font-size: 7px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      line-height: 1;
+      padding: 2px 4px;
+      border-radius: 0 !important;
+      pointer-events: none;
+      white-space: nowrap;
+      animation: headerDrawerNewPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes headerDrawerNewPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(85, 184, 72, 0.55);
+      }
+      50% {
+        transform: scale(1.08);
+        box-shadow: 0 0 0 4px rgba(85, 184, 72, 0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .header-drawer-new-badge {
+        animation: none !important;
+      }
+    }
+  }
+
+  .menu-drawer__menu-item--bestsellers,
+  .menu-drawer__menu-item--bestsellers .menu-drawer__menu-item-link,
+  .menu-drawer__menu-item--bestsellers .menu-drawer__menu-item-text,
+  .menu-drawer__menu-item--bestsellers:hover,
+  .menu-drawer__menu-item--bestsellers .menu-drawer__menu-item-link:hover,
+  #HeaderDrawer-bestsellers,
+  #HeaderDrawer-bestsellers .menu-drawer__menu-item-text {
+    color: #15803d !important;
   }
 
   .menu-drawer svg {
