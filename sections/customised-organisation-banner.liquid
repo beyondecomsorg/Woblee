@@ -54,20 +54,26 @@
         </svg>
       </button>
 
-      <div class="org-modal-header">
-        <h2 id="org-modal-title-{{ section.id }}" class="org-modal-title">
-          {{ section.settings.form_heading | default: 'Customised Organisation T-Shirts' | escape }}
-        </h2>
-        <p class="org-modal-subtitle">
-          {{ section.settings.form_subtitle | default: 'Share your requirements and our team will get back to you with a custom quote.' | escape }}
-        </p>
-      </div>
-
       {%- assign form_id = 'org-custom-tee-form-' | append: section.id -%}
       {%- form 'contact', id: form_id, class: 'org-form' -%}
+        <div class="org-modal-header">
+          <h2 id="org-modal-title-{{ section.id }}" class="org-modal-title">
+            {%- if form.posted_successfully? -%}
+              Thank You!
+            {%- else -%}
+              {{ section.settings.form_heading | default: 'Customised Organisation T-Shirts' | escape }}
+            {%- endif -%}
+          </h2>
+          {%- unless form.posted_successfully? -%}
+            <p class="org-modal-subtitle">
+              {{ section.settings.form_subtitle | default: 'Share your requirements and our team will get back to you with a custom quote.' | escape }}
+            </p>
+          {%- endunless -%}
+        </div>
+
         {%- if form.posted_successfully? -%}
           <div class="org-form-status org-form-status--success" data-org-form-state="success">
-            Thank you for your enquiry! Our team will contact you shortly regarding your custom organisation T-shirts.
+            Thank you for your enquiry! Our team will contact you regarding the request.
           </div>
         {%- elsif form.errors -%}
           <div class="org-form-status org-form-status--error" data-org-form-state="error">
@@ -408,6 +414,25 @@
 
     if (root.querySelector('[data-org-form-state]')) {
       openModal();
+      try {
+        const url = new URL(window.location.href);
+        let changed = false;
+        if (url.searchParams.has('contact_posted')) {
+          url.searchParams.delete('contact_posted');
+          changed = true;
+        }
+        if (url.searchParams.has('form_type')) {
+          url.searchParams.delete('form_type');
+          changed = true;
+        }
+        if (url.hash && url.hash.indexOf('org-custom-tee-form') !== -1) {
+          url.hash = '';
+          changed = true;
+        }
+        if (changed) {
+          window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+        }
+      } catch (e) {}
     }
   })();
 </script>
