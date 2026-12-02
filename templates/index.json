@@ -14,6 +14,7 @@
       "blocks": {
         "slide_9Mqacm": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/BANNERS_FOR_BFCM_WEB_FINALL_-_03.jpg",
             "image_focal_point": "center center",
