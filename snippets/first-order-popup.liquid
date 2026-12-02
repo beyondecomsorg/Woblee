@@ -610,14 +610,14 @@
       overlay.setAttribute('aria-hidden', 'true');
     }
 
-    // Show only once (3 seconds after page load), unless already shown or submitted
+    // Show only once (5 seconds after page load), unless already shown or submitted
     let alreadyHandled = false;
     try {
       alreadyHandled = localStorage.getItem(STORAGE_SUBMITTED) === '1' || localStorage.getItem(STORAGE_SHOWN) === '1';
     } catch (e) {}
 
     if (!alreadyHandled) {
-      setTimeout(openPopup, 3000);
+      setTimeout(openPopup, 5000);
     }
 
     closeBtn.addEventListener('click', closePopup);
