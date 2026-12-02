@@ -2166,6 +2166,10 @@
         "padding-block-end": 0
       }
     },
+    "customised_organisation_banner": {
+      "type": "customised-organisation-banner",
+      "settings": {}
+    },
     "launch_celebration": {
       "type": "launch-celebration",
       "settings": {}
@@ -2192,6 +2196,7 @@
     "marketplace_availability",
     "17800675107a00a753",
     "1788170817aeb34265",
+    "customised_organisation_banner",
     "launch_celebration"
   ]
 }

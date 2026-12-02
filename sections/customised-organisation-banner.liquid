@@ -1,0 +1,452 @@
+{%- comment -%}
+  Homepage Banner + Enquiry Form Modal for Customised Organisation T-Shirts.
+{%- endcomment -%}
+
+<section
+  id="customised-org-banner-{{ section.id }}"
+  class="org-banner-section"
+  data-testid="customised-organisation-banner"
+>
+  <button
+    type="button"
+    class="org-banner-trigger"
+    id="org-banner-trigger-{{ section.id }}"
+    aria-haspopup="dialog"
+    aria-controls="org-enquiry-modal-{{ section.id }}"
+    aria-label="Order Premium T-Shirts, Customised to Represent Your Organisation — Open Enquiry Form"
+  >
+    {%- if section.settings.banner_image != blank -%}
+      {{
+        section.settings.banner_image
+        | image_url: width: 2000
+        | image_tag:
+          class: 'org-banner-img',
+          loading: 'lazy',
+          alt: 'Order Premium T-Shirts, Customised to Represent Your Organisation - Woblee'
+      }}
+    {%- else -%}
+      <img
+        src="{{ section.settings.banner_image_url | default: 'https://cdn.shopify.com/s/files/1/0732/1213/3527/files/customised_tee_jpg.jpg?v=1796174467' }}"
+        alt="Order Premium T-Shirts, Customised to Represent Your Organisation - Woblee"
+        class="org-banner-img"
+        loading="eager"
+      >
+    {%- endif -%}
+  </button>
+
+  <div
+    id="org-enquiry-modal-{{ section.id }}"
+    class="org-modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="org-modal-title-{{ section.id }}"
+    aria-hidden="true"
+  >
+    <div class="org-modal">
+      <button
+        type="button"
+        class="org-modal-close"
+        id="org-modal-close-{{ section.id }}"
+        aria-label="Close"
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="org-modal-header">
+        <h2 id="org-modal-title-{{ section.id }}" class="org-modal-title">
+          {{ section.settings.form_heading | default: 'Customised Organisation T-Shirts' | escape }}
+        </h2>
+        <p class="org-modal-subtitle">
+          {{ section.settings.form_subtitle | default: 'Share your requirements and our team will get back to you with a custom quote.' | escape }}
+        </p>
+      </div>
+
+      {%- assign form_id = 'org-custom-tee-form-' | append: section.id -%}
+      {%- form 'contact', id: form_id, class: 'org-form' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="org-form-status org-form-status--success" data-org-form-state="success">
+            Thank you for your enquiry! Our team will contact you shortly regarding your custom organisation T-shirts.
+          </div>
+        {%- elsif form.errors -%}
+          <div class="org-form-status org-form-status--error" data-org-form-state="error">
+            {{ form.errors | default_errors }}
+          </div>
+        {%- endif -%}
+
+        {%- unless form.posted_successfully? -%}
+          <input type="hidden" name="contact[Enquiry Type]" value="Customised Organisation T-Shirts">
+
+          <div class="org-form-grid">
+            <div class="org-field">
+              <label for="org-name-{{ section.id }}" class="org-label">Full Name *</label>
+              <input
+                type="text"
+                id="org-name-{{ section.id }}"
+                name="contact[name]"
+                class="org-input"
+                placeholder="Your full name"
+                value="{% if form.name %}{{ form.name }}{% endif %}"
+                required
+              >
+            </div>
+
+            <div class="org-field">
+              <label for="org-company-{{ section.id }}" class="org-label">Organisation / Company *</label>
+              <input
+                type="text"
+                id="org-company-{{ section.id }}"
+                name="contact[Organisation]"
+                class="org-input"
+                placeholder="Organisation name"
+                required
+              >
+            </div>
+
+            <div class="org-field">
+              <label for="org-email-{{ section.id }}" class="org-label">Email *</label>
+              <input
+                type="email"
+                id="org-email-{{ section.id }}"
+                name="contact[email]"
+                class="org-input"
+                placeholder="you@organisation.com"
+                value="{% if form.email %}{{ form.email }}{% endif %}"
+                required
+              >
+            </div>
+
+            <div class="org-field">
+              <label for="org-phone-{{ section.id }}" class="org-label">Phone Number *</label>
+              <input
+                type="tel"
+                id="org-phone-{{ section.id }}"
+                name="contact[Phone]"
+                class="org-input"
+                placeholder="+91 98765 43210"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="org-field">
+            <label for="org-qty-{{ section.id }}" class="org-label">Estimated Quantity *</label>
+            <select id="org-qty-{{ section.id }}" name="contact[Quantity]" class="org-input org-select" required>
+              <option value="" disabled selected>Select quantity range</option>
+              <option value="10 - 25 T-Shirts">10 – 25 T-Shirts</option>
+              <option value="25 - 50 T-Shirts">25 – 50 T-Shirts</option>
+              <option value="50 - 100 T-Shirts">50 – 100 T-Shirts</option>
+              <option value="100 - 250 T-Shirts">100 – 250 T-Shirts</option>
+              <option value="250+ T-Shirts">250+ T-Shirts</option>
+            </select>
+          </div>
+
+          <div class="org-field">
+            <label for="org-message-{{ section.id }}" class="org-label">Customisation Details</label>
+            <textarea
+              id="org-message-{{ section.id }}"
+              name="contact[body]"
+              class="org-input org-textarea"
+              rows="3"
+              placeholder="Logo placement, preferred colors, sizes, or delivery timeline..."
+            >{% if form.body %}{{ form.body }}{% endif %}</textarea>
+          </div>
+
+          <button type="submit" class="org-submit-btn">
+            Request a Quote
+          </button>
+        {%- endunless -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  #customised-org-banner-{{ section.id }} {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    padding: 0;
+    margin: 24px 0 16px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-banner-trigger {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: #0c4168;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-banner-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-banner-trigger:hover .org-banner-img {
+    opacity: 0.96;
+    transform: scale(1.005);
+  }
+
+  #customised-org-banner-{{ section.id }} .org-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: rgba(0, 0, 0, 0.52);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-modal-overlay.is-open {
+    display: flex;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-modal {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0;
+    padding: 32px 28px 28px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.24);
+    box-sizing: border-box;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-modal-close:hover {
+    background: #f1f5f9;
+    color: #0c4168;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-modal-header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-modal-title {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #0c4168;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-modal-subtitle {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: #475569;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #0c4168;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-input {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 0;
+    font-size: 14px;
+    color: #111111;
+    background: #ffffff;
+    box-sizing: border-box;
+    outline: none;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-input:focus {
+    border-color: #0c4168;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-textarea {
+    min-height: 78px;
+    resize: vertical;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-submit-btn {
+    width: 100%;
+    height: 46px;
+    margin-top: 4px;
+    background: #0c4168;
+    color: #ffffff;
+    border: none;
+    border-radius: 0;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-submit-btn:hover {
+    background: #08304d;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-form-status {
+    padding: 12px 14px;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-form-status--success {
+    background: #ecfdf5;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-form-status--error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+  }
+
+  @media screen and (max-width: 749px) {
+    #customised-org-banner-{{ section.id }} {
+      margin: 20px 0 12px;
+      padding-inline: 12px;
+    }
+  }
+
+  @media screen and (max-width: 639px) {
+    #customised-org-banner-{{ section.id }} .org-modal {
+      padding: 26px 18px 20px;
+    }
+
+    #customised-org-banner-{{ section.id }} .org-form-grid {
+      grid-template-columns: 1fr;
+    }
+
+    #customised-org-banner-{{ section.id }} .org-modal-title {
+      font-size: 19px;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const root = document.getElementById('customised-org-banner-{{ section.id }}');
+    if (!root) return;
+
+    const trigger = document.getElementById('org-banner-trigger-{{ section.id }}');
+    const modal = document.getElementById('org-enquiry-modal-{{ section.id }}');
+    const closeBtn = document.getElementById('org-modal-close-{{ section.id }}');
+    if (!trigger || !modal || !closeBtn) return;
+
+    function openModal() {
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    trigger.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+        closeModal();
+      }
+    });
+
+    if (root.querySelector('[data-org-form-state]')) {
+      openModal();
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Customised Tee Banner",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["index"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Banner image"
+    },
+    {
+      "type": "url",
+      "id": "banner_image_url",
+      "label": "Fallback banner image URL"
+    },
+    {
+      "type": "text",
+      "id": "form_heading",
+      "label": "Form heading",
+      "default": "Customised Organisation T-Shirts"
+    },
+    {
+      "type": "text",
+      "id": "form_subtitle",
+      "label": "Form subtitle",
+      "default": "Share your requirements and our team will get back to you with a custom quote."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Customised Tee Banner"
+    }
+  ]
+}
+{% endschema %}
