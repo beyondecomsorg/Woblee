@@ -1597,7 +1597,14 @@ media-gallery {
 }
 
 .product-badges__badge.product-badges__badge--rectangle.color-scheme-1{
-  display: none;
+  display: inline-flex;
+  background-color: #0c4168;
+  color: #ffffff;
+  border-radius: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 4px 8px;
 }
 .template-product .variant-picker .variant-option--buttons label:has(.swatch){
   margin-left: 5px;
