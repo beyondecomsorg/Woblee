@@ -7,6 +7,7 @@ import {
   debounce,
   preloadImage,
   isLowPowerDevice,
+  isMobileBreakpoint,
 } from '@theme/utilities';
 import { scrollIntoView } from '@theme/scrolling';
 import { ZoomMediaSelectedEvent } from '@theme/events';
@@ -98,11 +99,12 @@ export class ZoomDialog extends Component {
     event.preventDefault();
 
     const { dialog } = this.refs;
+    if (dialog.open) return;
+
     const sourceImage = event.target instanceof Element ? event.target.closest('li,slideshow-slide,[data-media-id]') : null;
     const sourceMediaId = sourceImage?.getAttribute('data-media-id');
 
     const visibleMedia = this.#getVisibleMedia();
-    const visibleThumbs = this.#getVisibleThumbnails();
 
     let resolvedIndex = sourceMediaId
       ? visibleMedia.findIndex((el) => el.getAttribute('data-media-id') === sourceMediaId)
@@ -112,20 +114,20 @@ export class ZoomDialog extends Component {
     }
 
     const targetImage = visibleMedia[resolvedIndex];
-    const targetThumbnail = (sourceMediaId
-      ? visibleThumbs.find((el) => el.getAttribute('data-media-id') === sourceMediaId)
-      : null) || visibleThumbs[resolvedIndex];
-
     const open = () => {
       dialog.showModal();
 
-      for (const target of [targetThumbnail, targetImage]) {
-        target?.scrollIntoView({ behavior: 'instant' });
+      if (this.#getVisibleThumbnails().length) {
+        this.selectThumbnail(resolvedIndex, { behavior: 'instant' });
+      } else if (targetImage) {
+        this.#scrollToMedia(targetImage, 'instant');
+        this.loadHighResolutionImage(targetImage);
       }
-      this.selectThumbnail(resolvedIndex, { behavior: 'instant' });
     };
 
-    if (!supportsViewTransitions() || isLowPowerDevice() || !sourceImage || !targetImage) return open();
+    if (isMobileBreakpoint() || !supportsViewTransitions() || isLowPowerDevice() || !sourceImage || !targetImage) {
+      return open();
+    }
 
     const itemTransitionName = `gallery-item-open`;
     sourceImage.style.setProperty('view-transition-name', itemTransitionName);
@@ -143,8 +145,15 @@ export class ZoomDialog extends Component {
 
     document.documentElement.style.removeProperty('--gallery-media-focal-point');
     targetImage.style.removeProperty('view-transition-name');
+  }
 
-    this.selectThumbnail(index, { behavior: 'instant' });
+  /**
+   * @param {HTMLElement} media
+   * @param {ScrollBehavior} behavior
+   */
+  #scrollToMedia(media, behavior) {
+    const gallery = isMobileBreakpoint() ? this.querySelector('.dialog-zoomed-gallery') : null;
+    scrollIntoView(media, { ancestor: gallery ?? undefined, behavior });
   }
 
   /**
@@ -211,7 +220,9 @@ export class ZoomDialog extends Component {
     const { dialog } = this.refs;
     const visibleMedia = this.#getVisibleMedia();
 
-    if (!supportsViewTransitions() || isLowPowerDevice() || !visibleMedia.length) return this.closeDialog();
+    if (isMobileBreakpoint() || !supportsViewTransitions() || isLowPowerDevice() || !visibleMedia.length) {
+      return this.closeDialog();
+    }
 
     // Find the most visible image using IntersectionObserver
     const mostVisibleElement = await getMostVisibleElement(visibleMedia);
@@ -255,6 +266,10 @@ export class ZoomDialog extends Component {
     const { dialog } = this.refs;
     dialog.close();
     window.dispatchEvent(new DialogCloseEvent());
+  }
+
+  handleMediaClick() {
+    if (!isMobileBreakpoint()) this.close();
   }
 
   /**
@@ -318,9 +333,7 @@ export class ZoomDialog extends Component {
     }
 
     if (targetImage) {
-      targetImage.scrollIntoView({
-        behavior: options.behavior,
-      });
+      this.#scrollToMedia(targetImage, options.behavior);
       this.loadHighResolutionImage(targetImage);
     }
 
@@ -363,9 +376,7 @@ export class ZoomDialog extends Component {
     const targetImage = visibleMedia[index];
 
     if (targetImage) {
-      targetImage.scrollIntoView({
-        behavior: options.behavior,
-      });
+      this.#scrollToMedia(targetImage, options.behavior);
 
       this.loadHighResolutionImage(targetImage);
     }

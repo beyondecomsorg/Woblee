@@ -356,7 +356,7 @@
       sticky-content
       {% if media_presentation == 'grid' %}
         media-gallery--{{ block_settings.media_columns }}-column
-        {% if block_settings.media_columns == "two" and block_settings.large_first_image%}media-gallery--large-first-image{% endif %}
+        {% if block_settings.media_columns == 'two' and block_settings.large_first_image%}media-gallery--large-first-image{% endif %}
       {% endif %}
       media-gallery--{{ media_presentation }}
       {% if block_settings.slideshow_mobile_controls_style == 'hint' %}
@@ -520,8 +520,7 @@
                 {% if block_settings.zoom %}
                   on:pointerenter="/preloadImage/{{ forloop.index0 }}"
                 {% endif %}
-              >
-              </button>
+              ></button>
             {%- endif -%}
             {%- liquid
               if needs_both_sizes and forloop.first
@@ -619,7 +618,7 @@
                 style="{% if block_settings.aspect_ratio == 'adapt' %} --media-preview-ratio: {{ media.preview_image.aspect_ratio | default: 1.0 }};{% endif %}"
                 ref="media[]"
                 {% if media.media_type == 'image' %}
-                  on:click="/close"
+                  on:click="/handleMediaClick"
                 {% endif %}
               >
                 {% if media.media_type == 'image' %}
@@ -806,6 +805,9 @@
   }
 
   @media screen and (max-width: 749px) {
+    .dialog-thumbnails-list {
+      background-color: transparent !important;
+    }
     /* Media gallery has a peeking slide on the right side always, and on the left side when the current slide is the last one */
     .media-gallery--hint
       :is(
@@ -834,7 +836,91 @@
   }
 
   @media screen and (max-width: 749px) {
+    zoom-dialog .dialog-zoomed-gallery__dialog[open] {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr);
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    .dialog-zoomed-gallery__dialog .dialog-thumbnails-list-container {
+      position: static;
+      grid-row: 2;
+      width: 100% !important;
+      height: auto !important;
+      background: rgba(255, 255, 255, 0.96) !important;
+      border-top: 1px solid #e2e8f0 !important;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      box-sizing: border-box !important;
+      z-index: 10 !important;
+    }
+
+    .dialog-thumbnails-list-container:not(:has(.dialog-thumbnails-list__thumbnail:not([hidden]))) {
+      display: none;
+    }
+
+    .dialog-zoomed-gallery__dialog .dialog-thumbnails-list {
+      position: relative !important;
+      inset: auto !important;
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 8px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: auto !important;
+      max-height: none !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      padding: 2px !important;
+      margin: 0 !important;
+      scrollbar-width: none !important;
+    }
+
+    .dialog-zoomed-gallery__dialog .dialog-thumbnails-list__thumbnail {
+      width: 48px !important;
+      height: 64px !important;
+      flex: 0 0 48px !important;
+      padding: 0 !important;
+      border: 1.5px solid #e2e8f0 !important;
+      border-radius: 0 !important;
+      overflow: hidden !important;
+      background: #f8fafc !important;
+    }
+
+    .dialog-zoomed-gallery__dialog .dialog-thumbnails-list__thumbnail:is([aria-selected='true']) {
+      border: 2px solid #0c4168 !important;
+      outline: none !important;
+    }
+
+    .dialog-zoomed-gallery__dialog .dialog-thumbnails-list__thumbnail img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      border-radius: 0 !important;
+    }
+
+    .dialog-zoomed-gallery__dialog .dialog-zoomed-gallery__close-button {
+      position: fixed !important;
+      top: 12px !important;
+      right: 12px !important;
+      width: 38px !important;
+      height: 38px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: rgba(255, 255, 255, 0.94) !important;
+      color: #0c4168 !important;
+      border: 1px solid #d5e0e8 !important;
+      mix-blend-mode: normal !important;
+      z-index: 20 !important;
+    }
+
     .dialog-zoomed-gallery {
+      grid-row: 1;
       /* Prevent scroll wheel or swipe scrolling */
       overscroll-behavior: none;
       scrollbar-width: none;
@@ -842,17 +928,25 @@
       scroll-snap-type: x mandatory;
       overflow-x: hidden;
       scroll-behavior: smooth;
-      height: 100%;
+      min-height: 0;
+      margin: 0 !important;
+      padding: 0 !important;
 
       &::-webkit-scrollbar {
         display: none;
       }
     }
 
-    .dialog-zoomed-gallery .product-media-container {
+    .dialog-zoomed-gallery .product-media-container:not([hidden]) {
       flex: 0 0 100%;
+      width: 100% !important;
+      height: 100% !important;
+      min-width: 0;
       scroll-snap-align: start;
       position: relative;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
     }
 
     .dialog-zoomed-gallery .product-media-container--image .product-media {
@@ -860,6 +954,9 @@
       height: 100%;
       width: 100%;
       overflow: hidden;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
     }
 
     .dialog-zoomed-gallery .product-media-container--video,
@@ -884,8 +981,9 @@
       aspect-ratio: auto;
       height: 100%;
       width: 100%;
-      overflow: scroll;
+      overflow: hidden;
       scrollbar-width: none;
+      align-items: center;
       justify-content: center;
 
       &::-webkit-scrollbar {
@@ -896,10 +994,14 @@
     .product-media__drag-zoom-wrapper .product-media__image {
       --product-media-fit: contain;
 
-      object-fit: var(--product-media-fit);
-      overflow: hidden;
-      transform: scale(var(--drag-zoom-scale))
-        translate(var(--drag-zoom-translate-x, 0), var(--drag-zoom-translate-y, 0));
+      max-width: 100% !important;
+      max-height: 100% !important;
+      width: 100%;
+      height: 100%;
+      object-fit: contain !important;
+      object-position: center;
+      transform: scale(var(--drag-zoom-scale, 1))
+        translate(var(--drag-zoom-translate-x, 0px), var(--drag-zoom-translate-y, 0px));
     }
 
     .media-gallery--hint {

@@ -1601,10 +1601,25 @@ media-gallery {
   background-color: #0c4168;
   color: #ffffff;
   border-radius: 0;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.4px;
-  padding: 4px 8px;
+  letter-spacing: 0.3px;
+  line-height: 1.2;
+  padding: 3px 7px;
+}
+
+@media screen and (max-width: 749px) {
+  .product-badges--top-left {
+    top: 6px !important;
+    left: 6px !important;
+  }
+
+  .product-badges__badge.product-badges__badge--rectangle.color-scheme-1 {
+    font-size: 8.5px !important;
+    padding: 2px 5px !important;
+    letter-spacing: 0.2px !important;
+    line-height: 1.1 !important;
+  }
 }
 .template-product .variant-picker .variant-option--buttons label:has(.swatch){
   margin-left: 5px;
