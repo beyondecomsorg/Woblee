@@ -1,0 +1,63 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "store-locator",
+      "blocks": {
+        "store_01": {
+          "type": "store",
+          "disabled": true,
+          "settings": {
+            "name": "Store 01",
+            "address": "",
+            "url": ""
+          }
+        },
+        "store_02": {
+          "type": "store",
+          "disabled": true,
+          "settings": {
+            "name": "Store 02",
+            "address": "",
+            "url": ""
+          }
+        },
+        "store_03": {
+          "type": "store",
+          "disabled": true,
+          "settings": {
+            "name": "Store 03",
+            "address": "",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "store_01",
+        "store_02",
+        "store_03"
+      ],
+      "settings": {
+        "hero_image": "shopify://shop_images/unnamed.webp",
+        "phone": "+91 9187233172",
+        "whatsapp": "+91 9187233172",
+        "map_embed_url": "https://www.google.com/maps?q=Woblee%20Designs%20Private%20Limited,%20Premise%20No-5,%20Ground%20Floor,%20The%20Prime%20Hotel,%20969,%20Babusapalya%20Main%20Rd,%20HRBR%20Layout,%20Bengaluru,%20Karnataka%20560043&output=embed",
+        "gallery_image_1": "shopify://shop_images/unnamed.webp",
+        "gallery_image_2": "shopify://shop_images/unnamed.jpg",
+        "gallery_image_3": "shopify://shop_images/unnamed_1.webp",
+        "gallery_image_4": "shopify://shop_images/unnamed_2.webp"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

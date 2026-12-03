@@ -36,47 +36,6 @@
           },
           "blocks": {}
         },
-        "announcement_a4JB6J": {
-          "type": "_announcement",
-          "name": "t:names.announcement",
-          "settings": {
-            "text": "&nbsp;Buy 2 items & get <strong>15% OFF</strong>.&nbsp;",
-            "link": "",
-            "font": "var(--font-subheading--family)",
-            "font_size": "0.875rem",
-            "weight": "",
-            "letter_spacing": "normal",
-            "case": "none"
-          },
-          "blocks": {}
-        },
-        "announcement_4Hm9Yf": {
-          "type": "_announcement",
-          "settings": {
-            "text": "&nbsp;Buy 3 items & get <strong>20% OFF.&nbsp;</strong>",
-            "link": "",
-            "font": "var(--font-body--family)",
-            "font_size": "0.875rem",
-            "weight": "",
-            "letter_spacing": "normal",
-            "case": "none"
-          },
-          "blocks": {}
-        },
-        "announcement_igBCkn": {
-          "type": "_announcement",
-          "name": "t:names.announcement",
-          "settings": {
-            "text": "Get <strong>10% OFF</strong> on your first purchase.&nbsp;",
-            "link": "",
-            "font": "var(--font-subheading--family)",
-            "font_size": "0.875rem",
-            "weight": "",
-            "letter_spacing": "normal",
-            "case": "none"
-          },
-          "blocks": {}
-        },
         "announcement_yU99TY": {
           "type": "_announcement",
           "name": "t:names.announcement",
@@ -94,9 +53,6 @@
       },
       "block_order": [
         "announcement_qRrerJ",
-        "announcement_a4JB6J",
-        "announcement_4Hm9Yf",
-        "announcement_igBCkn",
         "announcement_yU99TY"
       ],
       "custom_css": [

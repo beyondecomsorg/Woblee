@@ -2451,7 +2451,8 @@
       {
         "type": "checkbox",
         "id": "cart_progress_bar_enable",
-        "label": "Enable rewards progress bar",
+        "label": "Show discount progress bar (Cart Drawer)",
+        "info": "Uncheck to hide the discount progress bar in the cart drawer when discounts are disabled.",
         "default": true
       },
       {

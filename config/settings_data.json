@@ -91,7 +91,7 @@
     "variant_button_width": "equal-width-buttons",
     "variant_picker_size_button_gap": 8,
     "variant_picker_size_button_min_width": 44,
-    "cart_progress_bar_enable": true,
+    "cart_progress_bar_enable": false,
     "cart_progress_bar_show_empty": true,
     "cart_progress_bar_fill_color": "#0C4168",
     "cart_progress_bar_text_color": "#0C4168",

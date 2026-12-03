@@ -69,8 +69,14 @@
     </div>
   {% endif %}
 
-  <!-- Offers Carousel -->
-  {% render 'available-offers', block: block, section: section, product: target_product %}
+  {%- assign show_offers = block.settings.show_available_offers -%}
+  {%- if show_offers == null -%}
+    {%- assign show_offers = true -%}
+  {%- endif -%}
+  {%- if show_offers -%}
+    <!-- Offers Carousel -->
+    {% render 'available-offers', block: block, section: section, product: target_product %}
+  {%- endif -%}
 </div>
 
 {% style %}

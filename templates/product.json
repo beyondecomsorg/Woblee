@@ -351,6 +351,7 @@
               "settings": {
                 "prefix_text": "Hurry up!",
                 "highlight_text": "Only few left",
+                "show_available_offers": false,
                 "heading": "AVAILABLE BENEFITS",
                 "coupon_code_1": "WOBLEE10",
                 "description_1": "Get 10% OFF on your first purchase.",

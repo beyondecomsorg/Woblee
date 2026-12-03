@@ -20,24 +20,6 @@
             "text": "Cash on Delivery Available"
           }
         },
-        "promo_buy2": {
-          "type": "promo_item",
-          "settings": {
-            "text": "Buy 2 items & get 15% OFF."
-          }
-        },
-        "promo_buy3": {
-          "type": "promo_item",
-          "settings": {
-            "text": "Buy 3 items & get 20% OFF."
-          }
-        },
-        "promo_first": {
-          "type": "promo_item",
-          "settings": {
-            "text": "Get 10% OFF on your first purchase."
-          }
-        },
         "promo_shipping": {
           "type": "promo_item",
           "settings": {
@@ -47,9 +29,6 @@
       },
       "block_order": [
         "promo_cod",
-        "promo_buy2",
-        "promo_buy3",
-        "promo_first",
         "promo_shipping"
       ],
       "settings": {
