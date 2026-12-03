@@ -53,13 +53,12 @@
             "btn3_custom_text": ""
           }
         },
-        "slide_m6Aqhh": {
+        "slide_jdV8Tw": {
           "type": "slide",
-          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/Banner_1.jpg",
+            "image": "shopify://shop_images/EOSS_SALE_50_-01_jpg.jpg",
             "image_focal_point": "center center",
-            "mobile_image": "shopify://shop_images/Banner_1_Mob.jpg",
+            "mobile_image": "shopify://shop_images/WhatsApp_Image_2026-12-03_at_7.40.07_PM.jpg",
             "mobile_image_focal_point": "center center",
             "slide_link": "shopify://collections/bestsellers",
             "slide_link_new_tab": false,
@@ -94,17 +93,17 @@
             "btn3_custom_text": ""
           }
         },
-        "slide_jdV8Tw": {
+        "slide_m6Aqhh": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/EOSS_SALE_50_-01_jpg.jpg",
             "image_focal_point": "center center",
-            "mobile_image": "shopify://shop_images/WhatsApp_Image_2026-12-03_at_7.40.07_PM.jpg",
             "mobile_image_focal_point": "center center",
             "slide_link": "shopify://collections/bestsellers",
             "slide_link_new_tab": false,
+            "video": "shopify://files/videos/Untitled (2000 x 800 px) (5).mp4",
             "video_url_mp4": "",
             "video_url_webm": "",
+            "mobile_video": "shopify://files/videos/Untitled (750 x 938 px) (1).mp4",
             "mobile_video_url_mp4": "",
             "mobile_video_url_webm": "",
             "hide_content": false,
@@ -337,8 +336,8 @@
       },
       "block_order": [
         "slide_9Mqacm",
-        "slide_m6Aqhh",
         "slide_jdV8Tw",
+        "slide_m6Aqhh",
         "slide_jWfnFU",
         "slide_nYR4U9",
         "slide_B6rmj8",
