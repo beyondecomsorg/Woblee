@@ -96,11 +96,10 @@
         },
         "slide_jdV8Tw": {
           "type": "slide",
-          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/Banner_2.jpg",
+            "image": "shopify://shop_images/EOSS_SALE_50_-01_jpg.jpg",
             "image_focal_point": "center center",
-            "mobile_image": "shopify://shop_images/Banner_2_Mob.jpg",
+            "mobile_image": "shopify://shop_images/WhatsApp_Image_2026-12-03_at_7.40.07_PM.jpg",
             "mobile_image_focal_point": "center center",
             "slide_link": "shopify://collections/bestsellers",
             "slide_link_new_tab": false,
