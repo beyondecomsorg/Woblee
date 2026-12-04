@@ -26,6 +26,19 @@
         "announcement_qRrerJ": {
           "type": "_announcement",
           "settings": {
+            "text": "<strong>EOSS Sale is Live</strong>",
+            "link": "",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.875rem",
+            "weight": "",
+            "letter_spacing": "normal",
+            "case": "none"
+          },
+          "blocks": {}
+        },
+        "announcement_xjiEdg": {
+          "type": "_announcement",
+          "settings": {
             "text": "&nbsp;<strong>Cash on Delivery Available</strong>&nbsp;",
             "link": "",
             "font": "var(--font-subheading--family)",
@@ -40,7 +53,7 @@
           "type": "_announcement",
           "name": "t:names.announcement",
           "settings": {
-            "text": "Free Shipping & Easy Returns",
+            "text": "<strong>Free Shipping & Easy Returns</strong>",
             "link": "",
             "font": "var(--font-subheading--family)",
             "font_size": "0.875rem",
@@ -53,6 +66,7 @@
       },
       "block_order": [
         "announcement_qRrerJ",
+        "announcement_xjiEdg",
         "announcement_yU99TY"
       ],
       "custom_css": [
