@@ -5116,3 +5116,41 @@ body p.jm-text.jm-other-products-reviews-text{
     margin-bottom: 16px !important;
   }
 }
+
+/* Scoped full-width layout breakout for Woblee Returns & Exchanges policy page only */
+body.template-page.page-return-policy main#MainContent .section.page-width-content,
+body.template-page:has(.woblee-policy) main#MainContent .section.page-width-content {
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+body.template-page.page-return-policy main#MainContent .section.page-width-content > *,
+body.template-page:has(.woblee-policy) main#MainContent .section.page-width-content > *,
+body.template-page.page-return-policy main#MainContent .section.page-width-content > .section-content-wrapper,
+body.template-page:has(.woblee-policy) main#MainContent .section.page-width-content > .section-content-wrapper {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+body.template-page.page-return-policy main#MainContent .section.page-width-content .shopify-block.rte,
+body.template-page:has(.woblee-policy) main#MainContent .section.page-width-content .shopify-block.rte,
+body.template-page.page-return-policy main#MainContent .section.page-width-content .shopify-block.rte > rte-formatter,
+body.template-page:has(.woblee-policy) main#MainContent .section.page-width-content .shopify-block.rte > rte-formatter {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
