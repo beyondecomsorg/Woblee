@@ -135,6 +135,24 @@
             "btn3_custom_text": ""
           }
         },
+        "split_4_slide_DLqVME": {
+          "type": "split_4_slide",
+          "settings": {
+            "image": "shopify://shop_images/NEW_WEBISTE_BANNER_3_CATEGORIES_2000X800_COMPRESSED_jpg.jpg",
+            "image_focal_point": "center center",
+            "mobile_image": "shopify://shop_images/NEW_WEBISTE_BANNER_3_CATEGORIES_750X938_COMPRESSED_jpg.jpg",
+            "mobile_image_focal_point": "center center",
+            "link_1": "shopify://collections/artistic",
+            "label_1": "Artistic",
+            "link_2": "shopify://collections/graphic-copy",
+            "label_2": "Essential",
+            "link_3": "shopify://collections/statement",
+            "label_3": "Statement",
+            "link_4": "shopify://collections/artistic-copy",
+            "label_4": "Graphic",
+            "slide_link_new_tab": false
+          }
+        },
         "slide_m6Aqhh": {
           "type": "slide",
           "settings": {
@@ -345,6 +363,7 @@
         "slide_jdV8Tw",
         "slide_9Mqacm",
         "slide_Bagc3W",
+        "split_4_slide_DLqVME",
         "slide_m6Aqhh",
         "slide_jWfnFU",
         "slide_nYR4U9",
