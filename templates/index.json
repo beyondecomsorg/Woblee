@@ -155,6 +155,7 @@
         },
         "slide_m6Aqhh": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image_focal_point": "center center",
             "mobile_image_focal_point": "center center",
@@ -196,6 +197,7 @@
         },
         "slide_jWfnFU": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Banners_Desktop_2.png",
             "image_focal_point": "center center",
@@ -237,6 +239,7 @@
         },
         "slide_nYR4U9": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/2_c8b383a2-f9f6-457a-8a6a-6a29a27f12e4.png",
             "image_focal_point": "center center",
@@ -278,6 +281,7 @@
         },
         "slide_B6rmj8": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/3_23fb94dc-5c32-401a-9ae4-496d1c0f6cba.png",
             "image_focal_point": "center center",
@@ -324,7 +328,7 @@
             "image_focal_point": "center center",
             "mobile_image": "shopify://shop_images/MAN_CODEL_jpg.jpg",
             "mobile_image_focal_point": "center center",
-            "slide_link": "shopify://collections/the-man-code-1",
+            "slide_link": "shopify://collections/kids",
             "slide_link_new_tab": false,
             "video_url_mp4": "",
             "video_url_webm": "",
