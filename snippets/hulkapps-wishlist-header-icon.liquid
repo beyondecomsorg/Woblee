@@ -1,5 +1,7 @@
 {% assign headerDesign = shop.metafields.hulkapps_wishlist.hulkapps_wishlist_buttonstyle.header_icon_design %}
 
+{% assign header_icon_font_size = shop.metafields.hulkapps_wishlist.hulkapps_wishlist_buttonstyle.header_icon_size %}
+{% assign header_icon_color = shop.metafields.hulkapps_wishlist.hulkapps_wishlist_buttonstyle.header_icon_color %}
 {% if headerDesign == blank %}
     {% assign headerDesign = 'wishlist_page' %}
 {% endif %}
@@ -11,16 +13,8 @@
 {% endif %}
 
 <div class="hulk-wishlist-icon">
-    <a href="{{ wishlist_url }}" class="hulk-header-icon hulk-wishlist-drawer" aria-label="Wishlist">
-        <svg class="header-wishlist-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none">
-            <path
-                d="M10 16.5 3.8 10.4a3.9 3.9 0 0 1 5.5-5.5l.7.7.7-.7a3.9 3.9 0 0 1 5.5 5.5L10 16.5Z"
-                stroke="var(--color-foreground)"
-                stroke-width="var(--icon-stroke-width)"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-            />
-        </svg>
+    <a href="{{ wishlist_url }}" class="hulk-header-icon hulk-wishlist-drawer">
+        <i class="icon-wishlist-heart-empty" style="vertical-align: sub; font-size: {{ header_icon_font_size }}px; color: {{ header_icon_color }};"></i>
 
         {% if shop.metafields.hulkapps_wishlist.hulkapps_wishlist_general.wishlist_header_count == 'show' %}
             <span class="header-count count" data-totalwishlistitems>0</span>
