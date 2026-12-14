@@ -144,7 +144,7 @@
             "mobile_image_focal_point": "center center",
             "link_1": "shopify://collections/artistic",
             "label_1": "Artistic",
-            "link_2": "shopify://collections/graphic-copy",
+            "link_2": "shopify://collections/essentials",
             "label_2": "Essential",
             "link_3": "shopify://collections/statement",
             "label_3": "Statement",
@@ -725,7 +725,7 @@
           "type": "collection_item",
           "settings": {
             "image": "shopify://shop_images/cat-04_jpg.jpg",
-            "image_link": "shopify://collections/graphic-copy",
+            "image_link": "shopify://collections/essentials",
             "heading": "ESSENTIALS",
             "card_bg_override": "",
             "heading_color_override": "",
