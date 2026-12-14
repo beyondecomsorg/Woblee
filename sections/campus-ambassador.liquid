@@ -1,0 +1,1062 @@
+{%- comment -%}
+  Woblee Campus Ambassador Programme Page Section
+  Sections: Hero (with W-shaped hero picture), Programme Benefits, How It Works (with pictures),
+  Rewards & Incentives (updated 15 / 50 / 75+ tiers), and Application Form.
+{%- endcomment -%}
+
+<div id="campus-ambassador-{{ section.id }}" class="ca-page" data-testid="campus-ambassador-page">
+  {%- comment -%} 1. HERO BANNER (Desktop + Mobile) {%- endcomment -%}
+  <section class="ca-hero ca-hero--banner">
+    <a href="#ca-apply-{{ section.id }}" class="ca-hero-banner-link" aria-label="Apply for Woblee Campus Ambassador Programme">
+      {%- if section.settings.hero_desktop_image != blank -%}
+        {{
+          section.settings.hero_desktop_image
+          | image_url: width: 2400
+          | image_tag:
+            class: 'ca-hero-banner ca-hero-banner--desktop',
+            loading: 'eager',
+            fetchpriority: 'high',
+            alt: 'Woblee Campus Ambassador Programme'
+        }}
+      {%- else -%}
+        <img
+          src="https://cdn.shopify.com/s/files/1/0732/1213/3527/files/CAMPUS_AMBASSADOR_WEBSITE_BANNER_2000X800_COMPRESSED.png?v=1797243808"
+          alt="Woblee Campus Ambassador Programme"
+          class="ca-hero-banner ca-hero-banner--desktop"
+          width="2000"
+          height="800"
+          loading="eager"
+          fetchpriority="high"
+        >
+      {%- endif -%}
+
+      {%- if section.settings.hero_mobile_image != blank -%}
+        {{
+          section.settings.hero_mobile_image
+          | image_url: width: 1200
+          | image_tag:
+            class: 'ca-hero-banner ca-hero-banner--mobile',
+            loading: 'eager',
+            fetchpriority: 'high',
+            alt: 'Woblee Campus Ambassador Programme'
+        }}
+      {%- else -%}
+        <img
+          src="https://cdn.shopify.com/s/files/1/0732/1213/3527/files/CAMPUS_AMBASSADOR_WEBISTE_BANNER_MOBILE_VERSION_750_x_938.jpg?v=1797242966"
+          alt="Woblee Campus Ambassador Programme"
+          class="ca-hero-banner ca-hero-banner--mobile"
+          width="750"
+          height="938"
+          loading="eager"
+          fetchpriority="high"
+        >
+      {%- endif -%}
+    </a>
+  </section>
+
+  {%- comment -%} 2. PROGRAMME BENEFITS {%- endcomment -%}
+  <section id="ca-programme-{{ section.id }}" class="ca-section ca-section--cream">
+    <div class="ca-container">
+      <div class="ca-section__head">
+        <h2 class="ca-section__title">More than a title. It’s your next big thing.</h2>
+        <p class="ca-section__subtitle">
+          Bring your creativity, connect with your campus and gain hands-on experience with a fashion brand.
+        </p>
+      </div>
+
+      <div class="ca-benefits-grid">
+        <article class="ca-benefit-card">
+          <div class="ca-benefit-card__icon" aria-hidden="true">✦</div>
+          <h3>Fashion &amp; Exposure</h3>
+          <p>Represent a contemporary fashion brand and help shape its campus presence.</p>
+        </article>
+
+        <article class="ca-benefit-card">
+          <div class="ca-benefit-card__icon" aria-hidden="true">◎</div>
+          <h3>Build Your Network</h3>
+          <p>Connect with students, creators and people in the fashion and marketing space.</p>
+        </article>
+
+        <article class="ca-benefit-card">
+          <div class="ca-benefit-card__icon" aria-hidden="true">↗</div>
+          <h3>Earn &amp; Grow</h3>
+          <p>Work toward sales milestones and earn according to the programme terms.</p>
+        </article>
+
+        <article class="ca-benefit-card">
+          <div class="ca-benefit-card__icon" aria-hidden="true">★</div>
+          <h3>Get Recognised</h3>
+          <p>Build practical experience and add meaningful work to your portfolio.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} 3. HOW IT WORKS (WITH PICTURES) {%- endcomment -%}
+  <section id="ca-how-{{ section.id }}" class="ca-section ca-section--dark">
+    <div class="ca-container">
+      <div class="ca-section__head">
+        <h2 class="ca-section__title ca-section__title--light">How it works</h2>
+        <p class="ca-section__subtitle ca-section__subtitle--light">
+          Four simple steps to become part of the Woblee campus community.
+        </p>
+      </div>
+
+      <div class="ca-steps-grid">
+        <article class="ca-step-card">
+          <div class="ca-step-card__media">
+            <span class="ca-step-badge">1</span>
+            {%- if section.settings.step_1_image != blank -%}
+              {{ section.settings.step_1_image | image_url: width: 800 | image_tag: class: 'ca-step-img', loading: 'lazy', alt: 'Apply for Woblee Campus Ambassador' }}
+            {%- else -%}
+              <img src="https://cdn.shopify.com/s/files/1/0732/1213/3527/files/WhatsApp_Image_2026-12-14_at_3.26.38_PM_1.jpg?v=1797242275" alt="Apply for Woblee Campus Ambassador" class="ca-step-img" width="900" height="600" loading="lazy">
+            {%- endif -%}
+          </div>
+          <div class="ca-step-card__body">
+            <h3>Apply</h3>
+            <p>Complete the application form with your details.</p>
+          </div>
+        </article>
+
+        <article class="ca-step-card">
+          <div class="ca-step-card__media">
+            <span class="ca-step-badge">2</span>
+            {%- if section.settings.step_2_image != blank -%}
+              {{ section.settings.step_2_image | image_url: width: 800 | image_tag: class: 'ca-step-img', loading: 'lazy', alt: 'Get Selected as Woblee Ambassador' }}
+            {%- else -%}
+              <img src="https://cdn.shopify.com/s/files/1/0732/1213/3527/files/WhatsApp_Image_2026-12-14_at_3.26.38_PM_2.jpg?v=1797242275" alt="Get Selected as Woblee Ambassador" class="ca-step-img" width="900" height="600" loading="lazy">
+            {%- endif -%}
+          </div>
+          <div class="ca-step-card__body">
+            <h3>Get Selected</h3>
+            <p>Complete onboarding and receive programme guidelines.</p>
+          </div>
+        </article>
+
+        <article class="ca-step-card">
+          <div class="ca-step-card__media">
+            <span class="ca-step-badge">3</span>
+            {%- if section.settings.step_3_image != blank -%}
+              {{ section.settings.step_3_image | image_url: width: 800 | image_tag: class: 'ca-step-img', loading: 'lazy', alt: 'Represent Woblee on campus' }}
+            {%- else -%}
+              <img src="https://cdn.shopify.com/s/files/1/0732/1213/3527/files/WhatsApp_Image_2026-12-14_at_3.26.39_PM.jpg?v=1797242275" alt="Represent Woblee on campus" class="ca-step-img" width="900" height="600" loading="lazy">
+            {%- endif -%}
+          </div>
+          <div class="ca-step-card__body">
+            <h3>Represent Woblee</h3>
+            <p>Promote the brand, create content and connect with students.</p>
+          </div>
+        </article>
+
+        <article class="ca-step-card">
+          <div class="ca-step-card__media">
+            <span class="ca-step-badge">4</span>
+            {%- if section.settings.step_4_image != blank -%}
+              {{ section.settings.step_4_image | image_url: width: 800 | image_tag: class: 'ca-step-img', loading: 'lazy', alt: 'Earn and grow with Woblee' }}
+            {%- else -%}
+              <img src="https://cdn.shopify.com/s/files/1/0732/1213/3527/files/WhatsApp_Image_2026-12-14_at_3.26.38_PM.jpg?v=1797242275" alt="Earn and grow with Woblee" class="ca-step-img" width="900" height="600" loading="lazy">
+            {%- endif -%}
+          </div>
+          <div class="ca-step-card__body">
+            <h3>Earn &amp; Grow</h3>
+            <p>Achieve milestones and build your experience.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} 4. REWARDS & INCENTIVES (UPDATED TIERS) {%- endcomment -%}
+  <section id="ca-rewards-{{ section.id }}" class="ca-section ca-section--cream">
+    <div class="ca-container">
+      <div class="ca-section__head">
+        <h2 class="ca-section__title">Rewards &amp; incentives</h2>
+        <p class="ca-section__subtitle">
+          Proposed milestone structure. Final eligibility, calculation and payment terms are subject to programme confirmation.
+        </p>
+      </div>
+
+      <div class="ca-rewards-grid">
+        <article class="ca-reward-card">
+          <p class="ca-reward-card__tier">15 T-shirts sold</p>
+          <p class="ca-reward-card__window">Within 15 days</p>
+          <p class="ca-reward-card__rate">5%</p>
+          <p class="ca-reward-card__label">Incentive</p>
+        </article>
+
+        <article class="ca-reward-card">
+          <p class="ca-reward-card__tier">50 T-shirts sold</p>
+          <p class="ca-reward-card__window">Within 30 days</p>
+          <p class="ca-reward-card__rate">10%</p>
+          <p class="ca-reward-card__label">Incentive</p>
+        </article>
+
+        <article class="ca-reward-card">
+          <p class="ca-reward-card__tier">75 or more T-shirts sold</p>
+          <p class="ca-reward-card__window">Within 45 days</p>
+          <p class="ca-reward-card__rate">15%</p>
+          <p class="ca-reward-card__label">Incentive</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} 5. APPLICATION FORM {%- endcomment -%}
+  <section id="ca-apply-{{ section.id }}" class="ca-section ca-section--light">
+    <div class="ca-container">
+      <div class="ca-form-card">
+        <p class="ca-form-eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+        <h2 class="ca-form-title">Join the Woblee Campus Ambassador Programme</h2>
+        <p class="ca-form-subtitle">Tell us a little about yourself. Fields marked * are required.</p>
+
+        <form id="ca-application-form" class="ca-form" novalidate>
+          <div id="ca-form-success-{{ section.id }}" class="ca-form-success" role="status" hidden>
+            <h3>Thank you for applying!</h3>
+            <p>We’ve received your Campus Ambassador application. Our team will review your details and reach out soon.</p>
+          </div>
+
+          <div id="ca-form-error-{{ section.id }}" class="ca-form-error" role="alert" hidden></div>
+
+          <div class="ca-form-grid">
+            <div class="ca-field">
+              <label for="ca-name-{{ section.id }}">Full name *</label>
+              <input
+                type="text"
+                id="ca-name-{{ section.id }}"
+                name="contact[name]"
+                placeholder="Your full name"
+                autocomplete="name"
+                required
+              >
+            </div>
+
+            <div class="ca-field">
+              <label for="ca-email-{{ section.id }}">Email address *</label>
+              <input
+                type="email"
+                id="ca-email-{{ section.id }}"
+                name="contact[email]"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              >
+            </div>
+
+            <div class="ca-field">
+              <label for="ca-phone-{{ section.id }}">Phone number *</label>
+              <input
+                type="tel"
+                id="ca-phone-{{ section.id }}"
+                name="contact[phone]"
+                placeholder="+91"
+                inputmode="tel"
+                autocomplete="tel"
+                required
+              >
+            </div>
+
+            <div class="ca-field">
+              <label for="ca-college-{{ section.id }}">College name *</label>
+              <input
+                type="text"
+                id="ca-college-{{ section.id }}"
+                data-ca-field="College name"
+                placeholder="Your college"
+                required
+              >
+            </div>
+
+            <div class="ca-field">
+              <label for="ca-course-{{ section.id }}">Course *</label>
+              <input
+                type="text"
+                id="ca-course-{{ section.id }}"
+                data-ca-field="Course"
+                placeholder="e.g. BBA"
+                required
+              >
+            </div>
+
+            <div class="ca-field">
+              <label for="ca-year-{{ section.id }}">Year of study *</label>
+              <select id="ca-year-{{ section.id }}" data-ca-field="Year of study" required>
+                <option value="" disabled selected>Select year</option>
+                <option value="1st year">1st year</option>
+                <option value="2nd year">2nd year</option>
+                <option value="3rd year">3rd year</option>
+                <option value="4th year">4th year</option>
+                <option value="Postgraduate">Postgraduate</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ca-field ca-field--full">
+            <label for="ca-social-{{ section.id }}">Instagram / LinkedIn (optional)</label>
+            <input
+              type="text"
+              id="ca-social-{{ section.id }}"
+              data-ca-field="Instagram / LinkedIn"
+              placeholder="@yourhandle or profile URL"
+            >
+          </div>
+
+          <div class="ca-field ca-field--full">
+            <label for="ca-why-{{ section.id }}">Why would you like to join Woblee? *</label>
+            <textarea
+              id="ca-why-{{ section.id }}"
+              data-ca-field="Why join Woblee"
+              rows="4"
+              placeholder="Tell us about your interests, ideas or campus involvement."
+              required
+            ></textarea>
+          </div>
+
+          <label class="ca-checkbox">
+            <input type="checkbox" id="ca-confirm-{{ section.id }}" required>
+            <span>I confirm that the information provided is accurate and agree to be contacted about the programme. *</span>
+          </label>
+
+          <button type="submit" class="ca-btn ca-btn--accent ca-submit-btn">
+            <span class="ca-submit-label">Submit Application</span> <span class="ca-submit-arrow" aria-hidden="true">→</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  #campus-ambassador-{{ section.id }} {
+    --ca-dark: #0c4168;
+    --ca-dark-card: #093353;
+    --ca-cream: #f4f3ef;
+    --ca-white: #ffffff;
+    --ca-ink: #111111;
+    --ca-muted: #666666;
+    --ca-accent: #d4f200;
+    --ca-accent-hover: #c3df00;
+    --ca-border: #e5e4df;
+    font-family: Helvetica, Arial, sans-serif;
+    color: var(--ca-ink);
+  }
+
+  #campus-ambassador-{{ section.id }} * {
+    box-sizing: border-box;
+    border-radius: 0 !important;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Subnav inside hero */
+  #campus-ambassador-{{ section.id }} .ca-subnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 0 36px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-subnav__brand {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-subnav__links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-subnav__links a {
+    color: #d0d0d0;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-subnav__links a:hover {
+    color: #ffffff;
+  }
+
+  /* Buttons */
+  #campus-ambassador-{{ section.id }} .ca-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border: 0;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-btn--sm {
+    padding: 9px 18px;
+    font-size: 13px;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-btn--accent {
+    background: var(--ca-accent);
+    color: #111111;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-btn--accent:hover {
+    background: var(--ca-accent-hover);
+  }
+
+  /* Hero Banner */
+  #campus-ambassador-{{ section.id }} .ca-hero {
+    background: var(--ca-dark);
+    padding: 0;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-hero-banner-link {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-hero-banner {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-hero-banner--mobile {
+    display: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    #campus-ambassador-{{ section.id }} .ca-hero-banner--desktop {
+      display: none;
+    }
+
+    #campus-ambassador-{{ section.id }} .ca-hero-banner--mobile {
+      display: block;
+    }
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-hero__grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 48px;
+    padding-top: 48px;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-eyebrow {
+    margin: 0 0 14px;
+    color: var(--ca-accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-hero__title {
+    margin: 0 0 18px;
+    color: #ffffff;
+    font-size: clamp(36px, 4.4vw, 58px);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-accent {
+    color: var(--ca-accent);
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-hero__subtitle {
+    margin: 0 0 28px;
+    max-width: 440px;
+    color: #b8b8b8;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-w-card {
+    position: relative;
+    background: var(--ca-dark-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 28px 28px 22px;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-svg-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-w-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3.2;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-w-media {
+    width: 100%;
+    height: 100%;
+    background: #252525;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-w-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-w-caption {
+    margin: 18px 0 0;
+    color: #e5e5e5;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Sections */
+  #campus-ambassador-{{ section.id }} .ca-section {
+    padding: 68px 0;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-section--cream {
+    background: var(--ca-cream);
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-section--dark {
+    --ca-brand-blue: #0c4168;
+    background: var(--ca-brand-blue);
+    color: #ffffff;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-section--light {
+    background: #f7f7f5;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-section__head {
+    margin-bottom: 32px;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-section__title {
+    margin: 0 0 10px;
+    font-size: clamp(24px, 2.8vw, 34px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--ca-ink);
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-section__title--light {
+    color: #ffffff;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-section__subtitle {
+    margin: 0;
+    max-width: 560px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ca-muted);
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-section__subtitle--light {
+    color: #ffffff;
+  }
+
+  /* Benefits Grid */
+  #campus-ambassador-{{ section.id }} .ca-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-benefit-card {
+    background: var(--ca-white);
+    border: 1px solid var(--ca-border);
+    padding: 26px 22px;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-benefit-card__icon {
+    font-size: 26px;
+    line-height: 1;
+    margin-bottom: 20px;
+    color: var(--ca-ink);
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-benefit-card h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ca-ink);
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-benefit-card p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ca-muted);
+  }
+
+  /* Steps Grid (with images) */
+  #campus-ambassador-{{ section.id }} .ca-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-step-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-step-card__media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--ca-brand-blue);
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-step-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-step-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ca-brand-blue);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-step-card__body {
+    padding: 20px;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-step-card__body h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-step-card__body p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #ffffff;
+  }
+
+  /* Rewards Grid */
+  #campus-ambassador-{{ section.id }} .ca-rewards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-reward-card {
+    background: var(--ca-white);
+    border: 1px solid var(--ca-border);
+    padding: 28px 24px;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-reward-card__tier {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ca-ink);
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-reward-card__window {
+    margin: 0 0 18px;
+    font-size: 13px;
+    color: var(--ca-muted);
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-reward-card__rate {
+    margin: 0 0 4px;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--ca-ink);
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-reward-card__label {
+    margin: 0;
+    font-size: 12px;
+    color: var(--ca-muted);
+  }
+
+  /* Application Form */
+  #campus-ambassador-{{ section.id }} .ca-form-card {
+    max-width: 780px;
+    margin: 0 auto;
+    background: var(--ca-white);
+    border: 1px solid var(--ca-border);
+    padding: 40px 36px;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-form-eyebrow {
+    margin: 0 0 8px;
+    color: #7c8d00;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-form-title {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--ca-ink);
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-form-subtitle {
+    margin: 0 0 28px;
+    font-size: 13px;
+    color: var(--ca-muted);
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-field--full {
+    margin-bottom: 16px;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-field label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ca-ink);
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-field input,
+  #campus-ambassador-{{ section.id }} .ca-field select,
+  #campus-ambassador-{{ section.id }} .ca-field textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #d9d8d3;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ca-ink);
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-field input:focus,
+  #campus-ambassador-{{ section.id }} .ca-field select:focus,
+  #campus-ambassador-{{ section.id }} .ca-field textarea:focus {
+    outline: 2px solid #111111;
+    outline-offset: -1px;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 6px 0 22px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ca-muted);
+    cursor: pointer;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-checkbox input {
+    margin-top: 2px;
+    width: 15px;
+    height: 15px;
+    flex: none;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-form-success {
+    margin-bottom: 20px;
+    padding: 16px;
+    border: 1px solid #2e7d32;
+    background: #eef7ee;
+    color: #1b5e20;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-form-success h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-form-success p {
+    margin: 0;
+    font-size: 13px;
+  }
+
+  #campus-ambassador-{{ section.id }} .ca-form-error {
+    margin-bottom: 20px;
+    padding: 14px;
+    border: 1px solid #b91c1c;
+    background: #fef2f2;
+    color: #991b1b;
+    font-size: 13px;
+  }
+
+  @media screen and (max-width: 1023px) {
+    #campus-ambassador-{{ section.id }} .ca-benefits-grid,
+    #campus-ambassador-{{ section.id }} .ca-steps-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #campus-ambassador-{{ section.id }} .ca-hero {
+      padding: 0;
+    }
+
+    #campus-ambassador-{{ section.id }} .ca-section {
+      padding: 48px 0;
+    }
+
+    #campus-ambassador-{{ section.id }} .ca-benefits-grid,
+    #campus-ambassador-{{ section.id }} .ca-steps-grid,
+    #campus-ambassador-{{ section.id }} .ca-rewards-grid,
+    #campus-ambassador-{{ section.id }} .ca-form-grid {
+      grid-template-columns: 1fr;
+    }
+
+    #campus-ambassador-{{ section.id }} .ca-form-card {
+      padding: 28px 18px;
+    }
+
+    #campus-ambassador-{{ section.id }} .ca-submit-btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyi5Jc52jmcoxP-BE5yOuWBASoiKKWn9ZkXL5_XbC77W5HSOs9-NTzVK02zdvWAGp2nwA/exec';
+    var root = document.getElementById('campus-ambassador-{{ section.id }}');
+    if (!root) return;
+    var form = root.querySelector('#ca-application-form');
+    if (!form) return;
+
+    var nameEl = root.querySelector('#ca-name-{{ section.id }}');
+    var emailEl = root.querySelector('#ca-email-{{ section.id }}');
+    var phoneEl = root.querySelector('#ca-phone-{{ section.id }}');
+    var collegeEl = root.querySelector('#ca-college-{{ section.id }}');
+    var courseEl = root.querySelector('#ca-course-{{ section.id }}');
+    var yearEl = root.querySelector('#ca-year-{{ section.id }}');
+    var socialEl = root.querySelector('#ca-social-{{ section.id }}');
+    var reasonEl = root.querySelector('#ca-why-{{ section.id }}');
+    var confirmEl = root.querySelector('#ca-confirm-{{ section.id }}');
+    var successEl = root.querySelector('#ca-form-success-{{ section.id }}');
+    var errorEl = root.querySelector('#ca-form-error-{{ section.id }}');
+    var submitBtn = form.querySelector('.ca-submit-btn');
+    var submitLabel = form.querySelector('.ca-submit-label');
+    var isSubmitting = false;
+
+    function showError(msg, focusEl) {
+      if (errorEl) {
+        errorEl.textContent = msg;
+        errorEl.hidden = false;
+      }
+      if (successEl) successEl.hidden = true;
+      if (focusEl && typeof focusEl.focus === 'function') focusEl.focus();
+    }
+
+    form.addEventListener('input', function() {
+      if (errorEl && !errorEl.hidden) errorEl.hidden = true;
+    });
+
+    form.addEventListener('change', function() {
+      if (errorEl && !errorEl.hidden) errorEl.hidden = true;
+    });
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (isSubmitting || (submitBtn && submitBtn.disabled)) return;
+
+      if (errorEl) errorEl.hidden = true;
+
+      if (!form.reportValidity()) return;
+
+      var fullName = (nameEl?.value || '').trim();
+      var email = (emailEl?.value || '').trim();
+      var phone = (phoneEl?.value || '').trim();
+      var collegeName = (collegeEl?.value || '').trim();
+      var course = (courseEl?.value || '').trim();
+      var yearOfStudy = (yearEl?.value || '').trim();
+      var socialProfile = (socialEl?.value || '').trim();
+      var reason = (reasonEl?.value || '').trim();
+      var consent = Boolean(confirmEl && confirmEl.checked);
+
+      if (!fullName) {
+        showError('Please enter your full name.', nameEl);
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        showError('Please enter a valid email address.', emailEl);
+        return;
+      }
+      if (!phone) {
+        showError('Please enter your phone number.', phoneEl);
+        return;
+      }
+      if (!collegeName) {
+        showError('Please enter your college name.', collegeEl);
+        return;
+      }
+      if (!course) {
+        showError('Please enter your course.', courseEl);
+        return;
+      }
+      if (!yearOfStudy) {
+        showError('Please select your year of study.', yearEl);
+        return;
+      }
+      if (!reason) {
+        showError('Please tell us why you would like to join Woblee.', reasonEl);
+        return;
+      }
+      if (!consent) {
+        showError('Please confirm that the information provided is accurate.', confirmEl);
+        return;
+      }
+
+      isSubmitting = true;
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = 'Submitting...';
+     
+      var payload = {
+        full_name: fullName,
+        email: email,
+        phone: phone,
+        college_name: collegeName,
+        course: course,
+        year_of_study: yearOfStudy,
+        social_profile: socialProfile,
+        reason: reason,
+        consent: consent
+      };
+
+      try {
+        var response = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error('Submission failed. Please try again.');
+        }
+
+        var result = await response.json();
+        if (!result || result.success !== true) {
+          throw new Error((result && result.message) ? result.message : 'Submission failed. Please try again.');
+        }
+
+        form.reset();
+        if (successEl) {
+          successEl.hidden = false;
+          successEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      } catch (err) {
+        showError('Could not submit your application right now. Please try again.');
+      } finally {
+        isSubmitting = false;
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = 'Submit Application';
+      }
+    });
+  })();  
+</script>
+
+{% schema %}
+{
+  "name": "Campus Ambassador Page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_eyebrow",
+      "label": "Hero eyebrow",
+      "default": "WOBLEE CAMPUS AMBASSADOR PROGRAMME"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subtitle",
+      "label": "Hero subtitle",
+      "default": "Represent Woblee, express your style, build your network and earn while doing what you love."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_desktop_image",
+      "label": "Hero desktop banner (2000 x 800)"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_mobile_image",
+      "label": "Hero mobile banner (750 x 938)"
+    },
+    {
+      "type": "image_picker",
+      "id": "step_1_image",
+      "label": "How it works — Step 1 image (Apply)"
+    },
+    {
+      "type": "image_picker",
+      "id": "step_2_image",
+      "label": "How it works — Step 2 image (Get Selected)"
+    },
+    {
+      "type": "image_picker",
+      "id": "step_3_image",
+      "label": "How it works — Step 3 image (Represent Woblee)"
+    },
+    {
+      "type": "image_picker",
+      "id": "step_4_image",
+      "label": "How it works — Step 4 image (Earn & Grow)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Campus Ambassador Page"
+    }
+  ]
+}
+{% endschema %}

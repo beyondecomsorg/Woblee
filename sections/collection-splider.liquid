@@ -14,11 +14,7 @@
     {% endif %}
 
     <div class="fcs-slider-outer">
-      <button class="fcs-arrow fcs-arrow--prev" aria-label="Previous">
-        <svg width="10" height="18" viewBox="0 0 10 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M9 1L1 9L9 17" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
+      <button class="fcs-arrow fcs-arrow--prev woblee-slider-arrow woblee-slider-arrow--overlay woblee-slider-arrow--previous" aria-label="Previous"></button>
 
       <div class="fcs-track-container">
         <div class="fcs-track" id="fcs-track-{{ section.id }}">
@@ -108,11 +104,7 @@
         </div>
       </div>
 
-      <button class="fcs-arrow fcs-arrow--next" aria-label="Next">
-        <svg width="10" height="18" viewBox="0 0 10 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M1 1L9 9L1 17" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
+      <button class="fcs-arrow fcs-arrow--next woblee-slider-arrow woblee-slider-arrow--overlay" aria-label="Next"></button>
     </div>
 
     {% if section.settings.show_view_all %}
@@ -175,16 +167,9 @@
 
   --fcs-card-gap: {{ section.settings.card_gap_desktop }}px;
   --fcs-card-gap-mobile: {{ section.settings.card_gap_mobile }}px;
-  --fcs-arrow-size: {{ section.settings.arrow_size_desktop }}px;
-  --fcs-arrow-size-mobile: {{ section.settings.arrow_size_mobile }}px;
   --fcs-card-width: {{ section.settings.card_width_desktop }}px;
   --fcs-card-width-tablet: {{ section.settings.card_width_tablet }}px;
   --fcs-card-width-mobile: {{ section.settings.card_width_mobile }}px;
-  --fcs-arrow-offset: {{ section.settings.arrow_offset_desktop }}px;
-  --fcs-arrow-offset-tablet: {{ section.settings.arrow_offset_tablet }}px;
-  --fcs-arrow-color: {{ section.settings.arrow_color }};
-  --fcs-arrow-bg: {{ section.settings.arrow_bg_color }};
-  --fcs-arrow-radius: {{ section.settings.arrow_border_radius }}px;
 
   --fcs-image-ratio: {{ section.settings.image_ratio_desktop }};
   --fcs-image-ratio-mobile: {{ section.settings.image_ratio_mobile }};
@@ -249,39 +234,7 @@
 
 /* Arrow Buttons */
 .fcs-arrow {
-  flex-shrink: 0;
-  width: var(--fcs-arrow-size);
-  height: var(--fcs-arrow-size);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--fcs-arrow-bg);
-  border: none;
-  cursor: pointer;
-  color: var(--fcs-arrow-color);
-  padding: 0;
-  position: absolute;
-  top: calc(var(--image-height, 250px) / 2);
-  transform: translateY(-50%);
-  z-index: 10;
-  transition: var(--wb-transition);
-  border-radius: var(--fcs-arrow-radius);
-}
-
-.fcs-arrow:hover {
-  opacity: 1;
-}
-
-.fcs-arrow svg path {
-  stroke-width: 2.5px;
-}
-
-.fcs-arrow--prev {
-  left: var(--fcs-arrow-offset, 15px);
-}
-
-.fcs-arrow--next {
-  right: var(--fcs-arrow-offset, 15px);
+  --woblee-arrow-center: calc(var(--image-height, 250px) / 2);
 }
 
 .fcs-arrow.fcs-arrow--hidden {
@@ -467,14 +420,6 @@
 
 /* Tablet */
 @media (max-width: 1100px) {
-  .fcs-arrow--prev {
-    left: var(--fcs-arrow-offset-tablet, 10px);
-  }
-
-  .fcs-arrow--next {
-    right: var(--fcs-arrow-offset-tablet, 10px);
-  }
-
   #fcs-{{ section.id }} {
     --fcs-card-width: var(--fcs-card-width-tablet);
   }
@@ -486,7 +431,6 @@
     --fcs-card-width: var(--fcs-card-width-mobile);
     --fcs-card-gap: var(--fcs-card-gap-mobile);
     --fcs-image-ratio: var(--fcs-image-ratio-mobile);
-    --fcs-arrow-size: var(--fcs-arrow-size-mobile);
   }
   .fcs-section{
     padding-top: {{ section.settings.section_padding_top_mobile }}px !important;
@@ -496,14 +440,6 @@
   .fcs-heading {
     font-size: var(--fcs-heading-size-mobile);
     text-align: {{ section.settings.heading_alignment_mobile }};
-  }
-
-  .fcs-arrow--prev {
-    left: 10px;
-  }
-
-  .fcs-arrow--next {
-    right: 10px;
   }
 
 .timeline-tabs{

@@ -366,6 +366,12 @@
               },
               "blocks": {}
             },
+            "pdp_best_offer": {
+              "type": "pdp-best-offer",
+              "name": "Best offer",
+              "settings": {},
+              "blocks": {}
+            },
             "pdp_product_benefits": {
               "type": "_pdp-product-benefits",
               "name": "Product benefits",
@@ -557,6 +563,7 @@
             "pdp_live_viewer_banner",
             "pdp_sales_demand_banner",
             "pdp_items_remaining_banner",
+            "pdp_best_offer",
             "pdp_product_benefits",
             "accordion_iWQwkW"
           ]

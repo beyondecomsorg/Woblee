@@ -14,23 +14,10 @@
       <div class="product-extended-gallery__slider-container">
         <button
           type="button"
-          class="product-extended-gallery__arrow product-extended-gallery__arrow--prev"
+          class="product-extended-gallery__arrow product-extended-gallery__arrow--prev woblee-slider-arrow woblee-slider-arrow--overlay woblee-slider-arrow--previous"
           aria-label="{{ 'actions.previous' | t | default: 'Previous' }}"
           title="Previous"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            width="22"
-            height="22"
-            stroke="currentColor"
-            stroke-width="2.5"
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-        </button>
+        ></button>
 
         <div
           class="product-extended-gallery__grid"
@@ -75,23 +62,10 @@
 
         <button
           type="button"
-          class="product-extended-gallery__arrow product-extended-gallery__arrow--next"
+          class="product-extended-gallery__arrow product-extended-gallery__arrow--next woblee-slider-arrow woblee-slider-arrow--overlay"
           aria-label="{{ 'actions.next' | t | default: 'Next' }}"
           title="Next"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            width="22"
-            height="22"
-            stroke="currentColor"
-            stroke-width="2.5"
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
+        ></button>
       </div>
 
       <div class="product-extended-gallery__dots" aria-hidden="true"></div>
@@ -406,51 +380,6 @@
     aspect-ratio: 3 / 4;
   }
 
-  /* Navigation Arrows */
-  .product-extended-gallery__arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    z-index: 1;
-    color: #111111;
-    transition: opacity 0.25s ease, transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-    opacity: 1;
-    padding: 0;
-  }
-
-  .product-extended-gallery__arrow--prev {
-    left: 16px;
-  }
-
-  .product-extended-gallery__arrow--next {
-    right: 16px;
-  }
-
-  .product-extended-gallery__arrow:hover {
-    background-color: #ffffff;
-    transform: translateY(-50%) scale(1.08);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
-  }
-
-  .product-extended-gallery__arrow:active {
-    transform: translateY(-50%) scale(0.96);
-  }
-
-  .product-extended-gallery__arrow svg {
-    display: block;
-    pointer-events: none;
-  }
-
   /* Navigation Dots */
   .product-extended-gallery__dots {
     display: flex;
@@ -497,23 +426,6 @@
       aspect-ratio: 3 / 4;
     }
 
-    .product-extended-gallery__arrow {
-      width: 38px;
-      height: 38px;
-    }
-
-    .product-extended-gallery__arrow--prev {
-      left: 8px;
-    }
-
-    .product-extended-gallery__arrow--next {
-      right: 8px;
-    }
-
-    .product-extended-gallery__arrow svg {
-      width: 18px;
-      height: 18px;
-    }
   }
 
   /* Hide empty section after moving wrapper */

@@ -1,0 +1,125 @@
+/* Carousel navigation shared by Shopify slideshows, Splide, Flickity and custom sliders. */
+:root {
+  --woblee-arrow-size: 44px;
+  --woblee-arrow-icon-size: 18px;
+  --woblee-arrow-inset: 12px;
+  --woblee-arrow-gap: 12px;
+  --woblee-arrow-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='m6.5 3 6 6-6 6' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+@media screen and (max-width: 749px) {
+  :root {
+    --woblee-arrow-size: 30px;
+    --woblee-arrow-icon-size: 14px;
+  }
+}
+
+button:is(.woblee-slider-arrow, .splide__arrow, .flickity-prev-next-button):not([hidden]) {
+  width: var(--woblee-arrow-size);
+  height: var(--woblee-arrow-size);
+  min-width: var(--woblee-arrow-size);
+  min-height: var(--woblee-arrow-size);
+  flex: 0 0 auto;
+  padding: 0;
+  border-radius: 0 !important;
+  border: 0;
+  background: transparent;
+  color: #0c4168;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+button:is(.woblee-slider-arrow, .splide__arrow, .flickity-prev-next-button):not([hidden]):hover:not(:disabled, [aria-disabled='true']) {
+  color: #185c87;
+}
+
+button:is(.woblee-slider-arrow, .splide__arrow, .flickity-prev-next-button):focus-visible {
+  outline: 2px solid #0c4168;
+  outline-offset: 2px;
+}
+
+:is(.splide__arrow, .flickity-prev-next-button) > svg {
+  display: none;
+}
+
+:is(.woblee-slider-arrow, .splide__arrow, .flickity-prev-next-button)::before {
+  content: '';
+  flex: 0 0 auto;
+  width: var(--woblee-arrow-icon-size);
+  height: var(--woblee-arrow-icon-size);
+  font-size: var(--woblee-arrow-icon-size);
+  line-height: 1;
+  background: currentColor;
+  mask: var(--woblee-arrow-chevron) center / contain no-repeat;
+  pointer-events: none;
+}
+
+:is(.woblee-slider-arrow--previous, .splide__arrow--prev, .flickity-prev-next-button.previous)::before,
+:is(.splide__arrows--rtl .splide__arrow--next, .flickity-rtl .flickity-prev-next-button.next)::before {
+  scale: -1 1;
+}
+
+:is(.splide__arrows--rtl .splide__arrow--prev, .flickity-rtl .flickity-prev-next-button.previous)::before {
+  scale: 1;
+}
+
+/* Overlay arrows center on their media. Grouped controls use their own anchored row. */
+.woblee-slider-arrow--overlay {
+  position: absolute;
+  top: var(--woblee-arrow-center, 50%);
+  transform: translateY(-50%);
+  z-index: var(--layer-heightened);
+}
+
+button:is(.woblee-slider-arrow--overlay.woblee-slider-arrow--previous, .splide__arrow--prev, .flickity-prev-next-button.previous) {
+  left: var(--woblee-arrow-inset);
+}
+
+button:is(.woblee-slider-arrow--overlay:not(.woblee-slider-arrow--previous), .splide__arrow--next, .flickity-prev-next-button.next) {
+  right: var(--woblee-arrow-inset);
+}
+
+button:is(.splide__arrows--rtl .splide__arrow--prev, .flickity-rtl .flickity-prev-next-button.previous) {
+  left: auto;
+  right: var(--woblee-arrow-inset);
+}
+
+button:is(.splide__arrows--rtl .splide__arrow--next, .flickity-rtl .flickity-prev-next-button.next) {
+  right: auto;
+  left: var(--woblee-arrow-inset);
+}
+
+:is(.features-slider, .feature-showcase) .splide__arrows {
+  gap: var(--woblee-arrow-gap);
+}
+
+:is(.features-slider, .feature-showcase) .splide__arrow {
+  position: static;
+  transform: none;
+}
+
+button.splide__arrow:not(:disabled) {
+  opacity: 1;
+}
+
+main .woblee-slider-arrow.slideshow-control:is(:disabled, [aria-disabled='true']),
+button.woblee-slider-arrow.slideshow-control--style-none {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.woblee-slider-arrow, .splide__arrow, .flickity-prev-next-button) {
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :is(.woblee-slider-arrow, .splide__arrow, .flickity-prev-next-button)::before {
+    forced-color-adjust: none;
+  }
+}

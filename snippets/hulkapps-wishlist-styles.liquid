@@ -5,9 +5,7 @@
 
 {% stylesheet %}
   /* ============================================================
-     COLLECTION CARD — Wishlist Button (TOP-RIGHT, circular)
-     Positioned at the top-right corner of the product image
-     with 14px spacing from the edges.
+     COLLECTION CARD — Wishlist Button
   ============================================================ */
 
   .hulk-wishlist-card-btn-wrapper {
@@ -15,20 +13,21 @@
     inset: 0;
     z-index: var(--layer-raised);
     pointer-events: none;
-  }  /* ─── Wishlist button: fixed circle shape (no hover pill expansion) ─── */
+  }
+
   .grid-wishlist-btn.wishlist-btn {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
 
-    /* Circular base — matching quick-add size */
     background: linear-gradient(var(--color-background) 0 100%) padding-box;
     padding: 0 !important;
     border-radius: 50% !important;
-    border: 2px solid hsl(0 0% 0% / 0.15);
-    height: var(--button-size-md, 44px) !important;
-    width: var(--button-size-md, 44px) !important;
-    min-width: var(--button-size-md, 44px) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    height: var(--product-card-action-size, 32px) !important;
+    width: var(--product-card-action-size, 32px) !important;
+    min-width: var(--product-card-action-size, 32px) !important;
     cursor: pointer;
     overflow: hidden;
     color: var(--color-foreground);
@@ -36,10 +35,9 @@
     text-decoration: none;
     backdrop-filter: blur(20px) saturate(180%);
 
-    /* ✅ TOP-RIGHT placement */
     position: absolute !important;
-    top: 14px !important;
-    right: 14px !important;
+    top: var(--product-card-action-inset, 8px) !important;
+    right: var(--product-card-action-inset, 8px) !important;
     bottom: auto !important;
     left: auto !important;
 
@@ -75,7 +73,7 @@
   /* ─── Heart glyph: reset font-metric offsets ─────────────────── */
   .grid-wishlist-btn.wishlist-btn .icon-wishlist-heart-empty {
     display: block !important;
-    font-size: 17px !important;
+    font-size: var(--product-card-action-icon-size, 15px) !important;
     line-height: 1 !important;
     vertical-align: middle !important;
     margin: 0 !important;
@@ -83,6 +81,13 @@
     width: auto !important;
     height: auto !important;
     color: rgb(12 65 104 / 1.0) !important;
+  }
+
+  .grid-wishlist-btn.wishlist-btn .hulk-wishlist-custom-icon {
+    width: var(--product-card-action-icon-size, 15px);
+    height: var(--product-card-action-icon-size, 15px);
+    margin: 0 !important;
+    object-fit: contain;
   }
 
   .grid-wishlist-btn.wishlist-btn .icon-wishlist-heart-empty:before {

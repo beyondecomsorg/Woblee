@@ -211,58 +211,6 @@
 }
 
 /* =========================
-   ARROWS
-========================= */
-
-.ai-explore-arrow-{{ ai_gen_id }} {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-
-  width: 54px;
-  height: 54px;
-
-  color: var(--wb-color-lime);
-
-  border-radius: 50%;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  cursor: pointer;
-
-
-  z-index: 20;
-}
-
-.ai-explore-arrow-{{ ai_gen_id }} svg {
-  width: 24px;
-  height: 24px;
-  fill: var(--wb-color-lime);
-}
-
-.ai-explore-arrow-{{ ai_gen_id }}:hover {
-}
-
-.ai-explore-arrow-{{ ai_gen_id }}:hover svg {
-  fill: var(--wb-color-blue);
-}
-
-.ai-explore-arrow-left-{{ ai_gen_id }} {
-  left: -10px;
-}
-
-.ai-explore-arrow-right-{{ ai_gen_id }} {
-  right: 10px;
-}
-
-.ai-explore-arrow-{{ ai_gen_id }}:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
-/* =========================
    PLACEHOLDER
 ========================= */
 
@@ -285,25 +233,12 @@
 /* =========================
    MOBILE
 ========================= */
-.custom-ai-section [class*="ai-explore-arrow-"] {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: transparent;
-  border: none;
-}
-
 @media screen and (max-width: 768px) {
 
   .ai-explore-section-{{ ai_gen_id }} {
     flex-direction: column;
     padding: 20px 0;
     gap: 30px;
-  }
-
-  .custom-ai-section [class*="ai-explore-arrow-"]{
-  height: 30px;
-  width: 30px;
   }
 
   .ai-explore-header-{{ ai_gen_id }} {
@@ -349,32 +284,8 @@
     font-size: 22px;
   }
 
-  .ai-explore-arrow-{{ ai_gen_id }} {
-    width: 42px;
-    height: 42px;
-  }
-
-  .ai-explore-arrow-left-{{ ai_gen_id }} {
-    left: 4px;
-  }
-
-  .ai-explore-arrow-right-{{ ai_gen_id }} {
-    right: 4px;
-  }
-
 }
 
-.custom-ai-section [class*="ai-explore-arrow-"] svg {
-  width: 40px;
-  height: 40px;
-  fill: #ffffffff;
-}
-
-
-
-.custom-ai-section [class*="ai-explore-arrow-"]:focus-visible {
-  outline: none;
-}
 .custom-ai-section [class*="ai-explore-arrow-"][disabled] {
   opacity: 0.45;
   cursor: not-allowed;
@@ -397,14 +308,10 @@
 
   <div class="ai-explore-carousel-wrapper-{{ ai_gen_id }}">
     <button
-      class="ai-explore-arrow-{{ ai_gen_id }} ai-explore-arrow-left-{{ ai_gen_id }}"
+      class="ai-explore-arrow-{{ ai_gen_id }} ai-explore-arrow-left-{{ ai_gen_id }} woblee-slider-arrow woblee-slider-arrow--overlay woblee-slider-arrow--previous"
       aria-label="Previous cards"
       data-direction="left"
-    >
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
-      </svg>
-    </button>
+    ></button>
 
     <div class="ai-explore-carousel-container-{{ ai_gen_id }}">
       <div class="ai-explore-cards-row-{{ ai_gen_id }}">
@@ -457,14 +364,10 @@
     </div>
 
     <button
-      class="ai-explore-arrow-{{ ai_gen_id }} ai-explore-arrow-right-{{ ai_gen_id }}"
+      class="ai-explore-arrow-{{ ai_gen_id }} ai-explore-arrow-right-{{ ai_gen_id }} woblee-slider-arrow woblee-slider-arrow--overlay"
       aria-label="Next cards"
       data-direction="right"
-    >
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-        <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
-      </svg>
-    </button>
+    ></button>
   </div>
 </explore-carousel-{{ ai_gen_id }}>
 

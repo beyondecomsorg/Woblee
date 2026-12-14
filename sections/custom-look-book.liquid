@@ -36,12 +36,8 @@
           {% endif %}
 
           <div class="tds-nav">
-            <button type="button" class="tds-nav-btn" data-prev aria-label="Previous card">
-              ‹
-            </button>
-            <button type="button" class="tds-nav-btn" data-next aria-label="Next card">
-              ›
-            </button>
+            <button type="button" class="tds-nav-btn woblee-slider-arrow woblee-slider-arrow--previous" data-prev aria-label="Previous card"></button>
+            <button type="button" class="tds-nav-btn woblee-slider-arrow" data-next aria-label="Next card"></button>
           </div>
         </div>
       </div>
@@ -268,25 +264,6 @@
     #three-d-showcase-{{ section.id }} .tds-nav {
       display: inline-flex;
       gap: 10px;
-    }
-
-    #three-d-showcase-{{ section.id }} .tds-nav-btn {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 1px solid rgba(22, 32, 43, 0.12);
-      background: rgba(255, 255, 255, 0.84);
-      color: #16202b;
-      font-size: 24px;
-      cursor: pointer;
-      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
-      box-shadow: 0 10px 24px rgba(31, 45, 61, 0.08);
-    }
-
-    #three-d-showcase-{{ section.id }} .tds-nav-btn:hover {
-      transform: translateY(-2px);
-      background: #fff;
-      box-shadow: 0 14px 30px rgba(31, 45, 61, 0.12);
     }
 
     #three-d-showcase-{{ section.id }} .tds-stage-wrap {

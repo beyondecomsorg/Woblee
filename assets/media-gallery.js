@@ -1,5 +1,6 @@
 import { Component } from '@theme/component';
 import { ThemeEvents } from '@theme/events';
+import { Scroller } from '@theme/scrolling';
 
 /**
  * A custom element that renders a media gallery with dynamic variant-specific image filtering.
@@ -8,15 +9,23 @@ import { ThemeEvents } from '@theme/events';
  * @property {import('./zoom-dialog').ZoomDialog} [zoomDialogComponent] - The zoom dialog component.
  * @property {import('./slideshow').Slideshow} [slideshow] - The slideshow component.
  * @property {HTMLElement[]} [media] - The media elements.
+ * @property {HTMLElement} [desktopGrid] - The desktop media strip.
+ * @property {HTMLElement} [desktopGridArrows] - The desktop arrow container.
+ * @property {HTMLButtonElement} [previousGridArrow] - The previous desktop media button.
+ * @property {HTMLButtonElement} [nextGridArrow] - The next desktop media button.
  *
  * @extends Component<Refs>
  */
 export class MediaGallery extends Component {
   #controller = new AbortController();
+  /** @type {Scroller | undefined} */
+  #desktopScroller;
+  #desktopGridResizeObserver = new ResizeObserver(() => this.#updateDesktopGridArrows());
 
   connectedCallback() {
     super.connectedCallback();
 
+    this.#controller = new AbortController();
     const { signal } = this.#controller;
     const target = this.closest('.shopify-section, dialog') || document;
 
@@ -33,6 +42,8 @@ export class MediaGallery extends Component {
       signal,
     });
 
+    this.#setupDesktopGridArrows();
+
     // Run initial variant image filtering on load
     queueMicrotask(() => {
       this.filterGalleryForCurrentVariant();
@@ -43,6 +54,56 @@ export class MediaGallery extends Component {
   disconnectedCallback() {
     super.disconnectedCallback();
     this.#controller.abort();
+    this.#desktopScroller?.destroy();
+    this.#desktopScroller = undefined;
+    this.#desktopGridResizeObserver.disconnect();
+  }
+
+  updatedCallback() {
+    super.updatedCallback();
+    this.#setupDesktopGridArrows();
+  }
+
+  #setupDesktopGridArrows() {
+    const { desktopGrid } = this.refs;
+    if (desktopGrid && this.#desktopScroller?.element === desktopGrid) {
+      this.#updateDesktopGridArrows();
+      return;
+    }
+
+    this.#desktopScroller?.destroy();
+    this.#desktopScroller = undefined;
+    this.#desktopGridResizeObserver.disconnect();
+    if (!desktopGrid) return;
+
+    this.#desktopScroller = new Scroller(desktopGrid, {
+      onScroll: this.#updateDesktopGridArrows,
+      onScrollEnd: this.#updateDesktopGridArrows,
+    });
+    this.#desktopGridResizeObserver.observe(desktopGrid);
+    this.#updateDesktopGridArrows();
+  }
+
+  #updateDesktopGridArrows = () => {
+    const { desktopGrid, desktopGridArrows, previousGridArrow, nextGridArrow } = this.refs;
+    if (!desktopGrid || !desktopGridArrows || !previousGridArrow || !nextGridArrow) return;
+
+    const maximum = desktopGrid.scrollWidth - desktopGrid.clientWidth;
+    const offset = Math.abs(desktopGrid.scrollLeft);
+    desktopGridArrows.hidden = desktopGrid.clientWidth === 0 || maximum <= 1;
+    previousGridArrow.disabled = offset <= 1;
+    nextGridArrow.disabled = maximum - offset <= 1;
+  };
+
+  /** @param {number} direction */
+  moveDesktopGrid(direction) {
+    const grid = this.refs.desktopGrid;
+    const firstItem = grid?.querySelector('li:not([hidden])');
+    if (!grid || !firstItem || this.refs.desktopGridArrows?.hidden) return;
+
+    const { columnGap, direction: writingDirection } = getComputedStyle(grid);
+    const step = firstItem.getBoundingClientRect().width + parseFloat(columnGap);
+    this.#desktopScroller?.by(step * direction * (writingDirection === 'rtl' ? -1 : 1));
   }
 
   #handleVariantUpdate = (event) => {
@@ -381,6 +442,11 @@ export class MediaGallery extends Component {
         const li = gridMap.get(id);
         if (li) gridContainer.appendChild(li);
       });
+
+      if (gridContainer === this.refs.desktopGrid) {
+        gridContainer.scrollLeft = 0;
+        this.#updateDesktopGridArrows();
+      }
     }
 
     // 5. Filter and reorder Zoom Dialog Media and Thumbnails (all matching images)

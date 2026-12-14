@@ -16,9 +16,6 @@
     --overlay-color: {{ section.settings.overlay_color }};
     --overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
     --card-radius: {{ section.settings.card_radius }}px;
-    --arrow-bg: {{ section.settings.arrow_bg }};
-    --arrow-color: {{ section.settings.arrow_color }};
-    --arrow-size: {{ section.settings.arrow_size }}px;
     --content-width: {{ section.settings.content_width }}%;
     --card-gap: {{ section.settings.card_gap }}px;
     --padding-top: {{ section.settings.padding_top }}px;
@@ -337,21 +334,6 @@
   font-weight: 400;
 }
 
-/* Flickity arrow overrides */
-.collection-carousel-flickity .flickity-button {
-  background: var(--arrow-bg);
-  width: var(--arrow-size);
-  height: var(--arrow-size);
-}
-
-.collection-carousel-flickity .flickity-button-icon {
-  fill: #0c4168;
-}
-
-.collection-carousel-flickity .flickity-button:focus {
-  box-shadow: none;
-}
-
 .collection-carousel-flickity .flickity-page-dots {
   bottom: -28px;
 }
@@ -449,11 +431,6 @@
     display: flex;
   }
 }
-.flickity-prev-next-button .flickity-button-icon{
-  height: 18px;
-  width: 18px;
-}
-
 {% endstyle %}
 <script>
 (function () {

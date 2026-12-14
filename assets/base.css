@@ -999,7 +999,6 @@ body:has(.header[transparent]) #header-group > *:not(.header-section) {
 }
 
 .product-grid__item {
-  border: var(--product-card-border-width) solid rgb(var(--color-border-rgb) / var(--product-card-border-opacity));
   position: relative;
 }
 
@@ -1017,6 +1016,29 @@ body:has(.header[transparent]) #header-group > *:not(.header-section) {
   padding-block: var(--padding-block-start) var(--padding-block-end);
   padding-inline: var(--padding-inline-start) var(--padding-inline-end);
   overflow: hidden;
+}
+
+.product-card {
+  --product-card-action-size: 32px;
+  --product-card-action-inset: 8px;
+  --product-card-action-icon-size: 15px;
+
+  @media screen and (max-width: 749px) {
+    --product-card-action-size: var(--button-size-sm);
+    --product-card-action-icon-size: min(15px, var(--icon-size-xs));
+  }
+}
+
+.product-card .product-card__content,
+.product-card .card-gallery {
+  border: 0;
+}
+
+@media screen and (min-width: 750px) {
+  .product-card__content.product-grid__card {
+    gap: min(6px, var(--product-card-gap));
+    padding-block: min(8px, var(--padding-block-start)) min(8px, var(--padding-block-end));
+  }
 }
 
 [product-grid-view='zoom-out'] .product-grid__card {
@@ -5153,4 +5175,40 @@ body.template-page:has(.woblee-policy) main#MainContent .section.page-width-cont
   margin-right: 0 !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
+}
+
+/* Woblee - Global Sharp Corner Design (no rounded corners across storefront) */
+#header-group *,
+main#MainContent *,
+footer *,
+.shopify-section *,
+dialog *,
+.dialog-modal *,
+.drawer *,
+.cart-drawer *,
+.quick-add-modal *,
+.woblee-policy,
+.woblee-policy *,
+#woblee-first-order-popup *,
+.wishlist-btn,
+.wishlist-btn *,
+.splide__pagination__page,
+.splide__arrow,
+.slideshow-control,
+.product-card,
+.product-card *,
+.card,
+.card *,
+.badge,
+.pill,
+body .price-item__discount,
+body .product-grid__item .price-item__discount,
+button:not([class*="gokwik"]):not([class*="kwik"]),
+input:not([type="radio"]):not([class*="gokwik"]):not([class*="kwik"]),
+select:not([class*="gokwik"]):not([class*="kwik"]),
+textarea:not([class*="gokwik"]):not([class*="kwik"]),
+img:not([class*="gokwik"]):not([class*="kwik"]),
+.button,
+.btn {
+  border-radius: 0 !important;
 }

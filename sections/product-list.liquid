@@ -155,7 +155,7 @@
     display: none !important;
   }
 
-  /* Carousel Navigation Arrows - Matching Woblee square/elevated styling */
+  /* Respect the section setting for showing navigation arrows. */
   {% if section.settings.icons_style == 'none' %}
     #product-list-{{ section.id }} slideshow-arrows {
       display: none !important;
@@ -216,54 +216,6 @@
       font-size: 11px !important;
       padding: 10px !important;
     }
-  }
-
-  #product-list-{{ section.id }} slideshow-arrows {
-    mix-blend-mode: normal !important;
-  }
-
-  #product-list-{{ section.id }} .slideshow-control {
-    background-color: rgba(255, 255, 255, 0.94) !important;
-    color: #0c4168 !important;
-    border: 1px solid #d5e0e8 !important;
-    border-radius: 0px !important;
-    width: 40px !important;
-    height: 40px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    box-shadow: 0 4px 12px rgba(12, 65, 104, 0.14) !important;
-    opacity: 1 !important;
-    cursor: pointer !important;
-    transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
-  }
-
-  #product-list-{{ section.id }} .slideshow-control:hover {
-    opacity: 1 !important;
-    transform: scale(1.05) !important;
-    background-color: #0c4168 !important;
-    color: #ffffff !important;
-    border-color: #0c4168 !important;
-    box-shadow: 0 6px 16px rgba(12, 65, 104, 0.22) !important;
-  }
-
-  #product-list-{{ section.id }} .slideshow-control svg {
-    stroke: #0c4168 !important;
-    stroke-width: 2.2px !important;
-    fill: none !important;
-    width: 18px !important;
-    height: 18px !important;
-    transition: stroke 0.2s ease !important;
-  }
-
-  #product-list-{{ section.id }} .slideshow-control:hover svg {
-    stroke: #ffffff !important;
-  }
-
-  #product-list-{{ section.id }} .slideshow-control[disabled],
-  #product-list-{{ section.id }} .slideshow-control:disabled,
-  #product-list-{{ section.id }} .slideshow-control[aria-disabled="true"] {
-    display: none !important;
   }
 
   /* Product Card Styling - Match Bestsellers Exactly */
@@ -543,16 +495,12 @@
       background-color: #ecfdf5 !important;
       border: 1px solid #bbf7d0 !important;
       padding: 2px 6px !important;
-      border-radius: 2px !important;
+      border-radius: 0px !important;
       line-height: 1.1 !important;
       letter-spacing: 0.3px !important;
       white-space: nowrap !important;
     }
 
-    #product-list-{{ section.id }} .slideshow-control {
-      width: 32px !important;
-      height: 32px !important;
-    }
   }
 {% endstyle %}
 

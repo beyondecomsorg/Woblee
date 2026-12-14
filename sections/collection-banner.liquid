@@ -157,13 +157,6 @@
     --btn2-width-mobile: {{ section.settings.btn2_width_mobile }}px;
     --btn2-height-mobile: {{ section.settings.btn2_height_mobile }}px;
 
-    --arrow-color: {{ section.settings.arrow_color }};
-    --arrow-hover-color: {{ section.settings.arrow_hover_color }};
-    --arrow-bg: {{ section.settings.arrow_bg }};
-    --arrow-hover-bg: {{ section.settings.arrow_hover_bg }};
-    --arrow-size: {{ section.settings.arrow_size }}px;
-    --arrow-size-mobile: {{ section.settings.arrow_size_mobile }}px;
-    --arrow-br: {{ section.settings.arrow_border_radius }}px;
 
     --dot-color: {{ section.settings.dot_color }};
     --dot-active-color: {{ section.settings.dot_active_color }};
@@ -372,43 +365,6 @@
     border-color: var(--btn2-hover-border);
   }
 
-  .hero-slideshow__arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 10;
-    background: var(--arrow-bg);
-    color: var(--arrow-color);
-    border: none;
-    cursor: pointer;
-    padding: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s ease;
-    width: var(--arrow-size);
-    height: var(--arrow-size);
-    border-radius: var(--arrow-br);
-  }
-
-  .hero-slideshow__arrow:hover {
-    background: var(--arrow-hover-bg);
-    color: var(--arrow-hover-color);
-  }
-
-  .hero-slideshow__arrow svg {
-    width: 50%;
-    height: 50%;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .hero-slideshow__arrow--prev { left: 2%; }
-  .hero-slideshow__arrow--next { right: 2%; }
-
   .hero-slideshow__dots {
     position: absolute;
     bottom: 5%;
@@ -468,10 +424,6 @@
     .hero-slideshow__subtext {
       font-size: var(--desc-size-mobile);
       line-height: var(--desc-lh-mobile);
-    }
-    .hero-slideshow__arrow {
-      width: var(--arrow-size-mobile);
-      height: var(--arrow-size-mobile);
     }
     .hero-slideshow__btn--1 {
       width: var(--btn1-width-mobile);
@@ -612,24 +564,16 @@
 
     {%- if slide_count > 1 -%}
       <button
-        class="hero-slideshow__arrow hero-slideshow__arrow--prev"
+        class="hero-slideshow__arrow hero-slideshow__arrow--prev woblee-slider-arrow woblee-slider-arrow--overlay woblee-slider-arrow--previous"
         aria-label="Previous slide"
         id="hsPrev-{{ section.id }}"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <polyline points="15 18 9 12 15 6"></polyline>
-        </svg>
-      </button>
+      ></button>
 
       <button
-        class="hero-slideshow__arrow hero-slideshow__arrow--next"
+        class="hero-slideshow__arrow hero-slideshow__arrow--next woblee-slider-arrow woblee-slider-arrow--overlay"
         aria-label="Next slide"
         id="hsNext-{{ section.id }}"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <polyline points="9 18 15 12 9 6"></polyline>
-        </svg>
-      </button>
+      ></button>
 
       <div
         class="hero-slideshow__dots"

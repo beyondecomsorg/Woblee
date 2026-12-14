@@ -1,0 +1,239 @@
+{%- liquid
+  assign offer_product = closest.product | default: product
+  assign first_image = block.settings.first_image | default: offer_product.featured_image
+  assign second_image = block.settings.second_image | default: offer_product.images[1]
+  assign offer_collection = collections['bestsellers']
+  assign explore_url = block.settings.explore_url | default: offer_collection.url | default: routes.all_products_collection_url
+  assign terms_id = 'BestOfferTerms-' | append: section.id | append: '-' | append: block.id
+-%}
+
+<div class="pdp-best-offer" {{ block.shopify_attributes }}>
+  <div class="pdp-best-offer__card">
+    {% if block.settings.badge != blank %}
+      <span class="pdp-best-offer__badge">{{ block.settings.badge | escape }}</span>
+    {% endif %}
+
+    {% if first_image or second_image %}
+      <div class="pdp-best-offer__photos" aria-hidden="true">
+        {% if first_image %}
+          {{ first_image | image_url: width: 72, height: 72, crop: 'center' | image_tag: alt: '', loading: 'lazy' }}
+        {% endif %}
+        {% if second_image %}
+          {{ second_image | image_url: width: 72, height: 72, crop: 'center' | image_tag: alt: '', loading: 'lazy' }}
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="pdp-best-offer__copy">
+      <div class="pdp-best-offer__headline">
+        <span>{{ block.settings.price_label | escape }} <strong>{{ block.settings.offer_price | escape }}</strong></span>
+        {% if block.settings.terms != blank %}
+          <button type="button" class="pdp-best-offer__info" popovertarget="{{ terms_id }}" aria-label="Offer details">
+            {{ 'icon-info.svg' | inline_asset_content }}
+          </button>
+          <div class="pdp-best-offer__terms" id="{{ terms_id }}" popover>
+            {{ block.settings.terms | escape | newline_to_br }}
+          </div>
+        {% endif %}
+      </div>
+      <p class="pdp-best-offer__deal">{{ block.settings.offer_text | escape }}</p>
+    </div>
+
+    <a class="pdp-best-offer__explore" href="{{ explore_url }}">
+      {{- block.settings.explore_label | escape -}}
+      <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+  {% if block.settings.checkout_text != blank %}
+    <div class="pdp-best-offer__checkout">
+      <div class="pdp-best-offer__payments" aria-hidden="true">
+        <img src="{{ 'offer-phonepe.svg' | asset_url }}" width="21" height="21" alt="" loading="lazy">
+        <img src="{{ 'offer-google-pay.svg' | asset_url }}" width="21" height="21" alt="" loading="lazy">
+        <img src="{{ 'offer-paytm.svg' | asset_url }}" width="21" height="21" alt="" loading="lazy">
+      </div>
+      <span>{{ block.settings.checkout_text | escape }}</span>
+    </div>
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .quick-add-modal .pdp-best-offer {
+    display: none;
+  }
+
+  .pdp-best-offer {
+    --offer-ink: #0c4168;
+    --offer-accent: #397aa9;
+    --offer-tint: #edf6fb;
+    width: 100%;
+    padding-block: 18px 12px;
+    color: var(--offer-ink);
+  }
+
+  #MainContent .pdp-best-offer__card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 92px;
+    /* margin-inline-end: 15px; */
+    padding: 19px 12px 14px 14px;
+    border: 1px solid var(--offer-accent);
+    background: linear-gradient(180deg, var(--offer-tint), #fff);
+    box-shadow: 3px 3px 0 var(--offer-accent);
+  }
+
+  #MainContent .pdp-best-offer__badge {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 17px;
+    translate: 0 -55%;
+    padding: 5px 10px;
+    border: 1px solid var(--offer-accent);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+  }
+
+  .pdp-best-offer__photos,
+  .pdp-best-offer__payments {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  #MainContent .pdp-best-offer__photos img {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #fff;
+    object-fit: cover;
+  }
+
+  .pdp-best-offer__photos img + img { margin-inline-start: -15px; }
+
+  .pdp-best-offer__copy { min-width: 0; }
+
+  .pdp-best-offer__headline {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .pdp-best-offer__headline strong { font-size: 1.12em; }
+
+  .pdp-best-offer__info {
+    display: grid;
+    place-items: center;
+    appearance: none;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .pdp-best-offer__info svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  #MainContent .pdp-best-offer__terms {
+    width: min(24rem, calc(100% - 32px));
+    margin: auto;
+    padding: 16px;
+    border: 1px solid var(--offer-accent);
+    background: #fff;
+    color: var(--offer-ink);
+    box-shadow: 0 6px 24px rgb(12 65 104 / 18%);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .pdp-best-offer__deal {
+    margin: 4px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  #MainContent .pdp-best-offer__explore {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 6px;
+    min-height: 37px;
+    margin-inline-start: auto;
+    padding-inline: 12px;
+    border: 1px solid var(--offer-accent);
+    background: #fff;
+    color: var(--offer-ink);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  #MainContent .pdp-best-offer__explore:hover { background: var(--offer-tint); }
+
+  #MainContent .pdp-best-offer__checkout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 45px;
+    margin-block-start: 39px;
+    padding: 8px 10px;
+    background: var(--offer-tint);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  #MainContent .pdp-best-offer__payments img {
+    width: 21px;
+    height: 21px;
+    border: 1px solid #fff;
+    background: #fff;
+    object-fit: contain;
+  }
+
+  .pdp-best-offer__payments img + img { margin-inline-start: -3px; }
+
+  @media screen and (max-width: 420px) {
+    #MainContent .pdp-best-offer__card { margin-inline-end: 3px; padding-inline: 9px; gap: 7px; }
+    .pdp-best-offer__headline { font-size: 16px; }
+    .pdp-best-offer__deal { font-size: 12px; }
+    #MainContent .pdp-best-offer__explore { font-size: 13px; padding-inline: 8px; }
+    #MainContent .pdp-best-offer__checkout { font-size: clamp(13px, 3.85vw, 15px); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Best offer",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "badge", "label": "Badge", "default": "Best Offer" },
+    { "type": "text", "id": "price_label", "label": "Price label", "default": "Get at" },
+    { "type": "text", "id": "offer_price", "label": "Offer price", "default": "₹400" },
+    { "type": "text", "id": "offer_text", "label": "Offer text", "default": "BUY 3 & GET 20% OFF" },
+    { "type": "textarea", "id": "terms", "label": "Offer details", "default": "Buy 3 eligible items to get 20% off. Final pricing is shown at checkout." },
+    { "type": "text", "id": "explore_label", "label": "Link label", "default": "Explore" },
+    { "type": "url", "id": "explore_url", "label": "Explore link" },
+    { "type": "image_picker", "id": "first_image", "label": "First product thumbnail" },
+    { "type": "image_picker", "id": "second_image", "label": "Second product thumbnail" },
+    { "type": "text", "id": "checkout_text", "label": "Checkout banner text", "default": "Get Extra Discount At Checkout" }
+  ],
+  "presets": [{ "name": "Best offer", "category": "t:categories.product" }]
+}
+{% endschema %}

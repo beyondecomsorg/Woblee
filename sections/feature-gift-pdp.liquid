@@ -175,41 +175,7 @@
   top: -70px;
   right: 0;
   display: flex;
-  gap: 12px;
   direction: ltr !important;
-}
-
-.features-slider .splide__arrow {
-  position: static !important;
-  transform: none !important;
-  width: 30px;
-  height: 30px;
-  border: 1px solid #d9d9d9;
-  background: #fff;
-
-  opacity: 1;
-  box-shadow: none;
-}
-
-.features-slider .splide__arrow:hover {
-  background: #f5f5f5;
-}
-
-/* Reset all theme transforms */
-.features-slider .splide__arrow svg {
-  fill: #0c4168;
-  width: 12px;
-  height: 12px;
-  transform: none !important;
-}
-
-/* Force correct directions */
-.features-slider .splide__arrow--prev svg {
-  transform: rotate(180deg) !important;
-}
-
-.features-slider .splide__arrow--next svg {
-  transform: rotate(0deg) !important;
 }
 
 .features-slider .splide__pagination {
@@ -414,11 +380,6 @@
     display: none !important;
   }
 
-  .features-slider .splide__arrow svg {
-    height: 12px;
-    width: 12px;
-  }
-
   #features-grid-{{ section.id }} {
     padding-top: 30px !important;
     padding-bottom: 30px !important;
@@ -438,10 +399,6 @@
     top: -20px;
   }
 
-  .features-slider .splide__arrow {
-    width: 25px;
-    height: 25px;
-  }
 }
 </style>
 

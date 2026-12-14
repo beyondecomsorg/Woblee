@@ -10,6 +10,10 @@
     display: none;
   }
 
+  .media-gallery__grid-container {
+    display: contents;
+  }
+
   media-gallery.media-gallery--grid .media-gallery__grid .product-media-container {
     /* Needed for safari to stretch to full grid height */
     height: 100%;
@@ -22,6 +26,48 @@
   }
 
   @media screen and (min-width: 750px) {
+    .media-gallery__grid-container:has(.media-gallery__grid-arrows) {
+      display: block;
+      position: relative;
+    }
+
+    media-gallery.media-gallery--grid .media-gallery__grid[ref='desktopGrid'] {
+      justify-content: safe center;
+    }
+
+    .media-gallery__grid-arrows {
+      --woblee-arrow-size: 36px;
+      --woblee-arrow-icon-size: 16px;
+
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .media-gallery__grid-arrows button.woblee-slider-arrow {
+      background: rgb(255 255 255 / 88%);
+      pointer-events: auto;
+    }
+
+    .media-gallery__grid-arrows button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .media-gallery__grid-arrows:dir(rtl) .woblee-slider-arrow--previous {
+      left: auto;
+      right: var(--woblee-arrow-inset);
+    }
+
+    .media-gallery__grid-arrows:dir(rtl) .woblee-slider-arrow:not(.woblee-slider-arrow--previous) {
+      left: var(--woblee-arrow-inset);
+      right: auto;
+    }
+
+    .media-gallery__grid-arrows:dir(rtl) .woblee-slider-arrow::before {
+      transform: scaleX(-1);
+    }
+
     .media-gallery--two-column .media-gallery__grid {
       grid-template-columns: repeat(2, 1fr);
     }
@@ -102,80 +148,11 @@ media-gallery:where(.media-gallery--grid) .media-gallery__grid::-webkit-scrollba
     display: none !important;
   }
 
-  /* Main product image navigation arrows */
-  media-gallery slideshow-arrows {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 14px;
-    pointer-events: none;
-    z-index: var(--layer-heightened, 4);
-    mix-blend-mode: normal !important;
-  }
-
-  media-gallery slideshow-arrows .slideshow-control {
-    pointer-events: auto !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    width: 42px !important;
-    height: 42px !important;
-    min-width: 42px !important;
-    min-height: 42px !important;
-    border-radius: 50% !important;
-    background-color: rgba(255, 255, 255, 0.95) !important;
-    color: #111111 !important;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16) !important;
-    border: 1px solid rgba(0, 0, 0, 0.08) !important;
-    cursor: pointer;
-    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-    padding: 0 !important;
-  }
-
-  media-gallery slideshow-arrows .slideshow-control:hover {
-    background-color: #ffffff !important;
-    transform: scale(1.08);
-    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.22) !important;
-  }
-
-  media-gallery slideshow-arrows .slideshow-control:active {
-    transform: scale(0.95);
-  }
-
-  media-gallery slideshow-arrows .slideshow-control svg,
-  media-gallery slideshow-arrows .slideshow-control .svg-wrapper {
-    width: 20px !important;
-    height: 20px !important;
-    color: #111111 !important;
-    display: block;
-  }
-
   @media screen and (max-width: 749px) {
     media-gallery .slideshow-controls__dots,
     media-gallery .media-gallery__mobile-controls:has(.slideshow-controls__dots),
     media-gallery slideshow-controls:has(.slideshow-controls__dots) {
       display: none !important;
-    }
-
-    media-gallery slideshow-arrows {
-      padding: 0 10px;
-    }
-
-    media-gallery slideshow-arrows .slideshow-control {
-      width: 40px !important;
-      height: 40px !important;
-      min-width: 40px !important;
-      min-height: 40px !important;
-    }
-
-    media-gallery slideshow-arrows .slideshow-control svg,
-    media-gallery slideshow-arrows .slideshow-control .svg-wrapper {
-      width: 18px !important;
-      height: 18px !important;
     }
   }
 {% endstylesheet %}

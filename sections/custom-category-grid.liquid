@@ -152,9 +152,7 @@
   </h3>
 
   <div class="shop-mobile-slider-container">
-    <button type="button" class="shop-mobile-arrow shop-mobile-arrow--left" aria-label="Previous slide">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 28px; height: 28px;"><polyline points="15 18 9 12 15 6"></polyline></svg>
-    </button>
+    <button type="button" class="shop-mobile-arrow shop-mobile-arrow--left woblee-slider-arrow woblee-slider-arrow--overlay woblee-slider-arrow--previous" aria-label="Previous slide"></button>
     <div class="shop-mobile-track" id="shopMobileTrack">
 
       {% for i in (1..8) %}
@@ -205,9 +203,7 @@
       {% endfor %}
 
     </div>
-    <button type="button" class="shop-mobile-arrow shop-mobile-arrow--right" aria-label="Next slide">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 28px; height: 28px;"><polyline points="9 18 15 12 9 6"></polyline></svg>
-    </button>
+    <button type="button" class="shop-mobile-arrow shop-mobile-arrow--right woblee-slider-arrow woblee-slider-arrow--overlay" aria-label="Next slide"></button>
   </div>
 
 </div>
@@ -388,9 +384,6 @@ h3.t4s-section-title.t4s-title.shop-bnd{
     transition:all .25s ease;
   }
 
-  .shop-mobile-arrow {
-    display: none;
-  }
   .shop-mobile-slider-container {
     position: relative;
     width: 100%;
@@ -404,39 +397,6 @@ h3.t4s-section-title.t4s-title.shop-bnd{
   padding: 0 !important;
 }
 
-  .shop-mobile-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 32px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-    border: 0;
-    box-shadow: none;
-    color: #ffffff;
-    padding: 0;
-    z-index: 4;
-    cursor: pointer;
-    outline: none;
-    -webkit-tap-highlight-color: transparent;
-    transition: opacity 0.25s, transform 0.25s;
-  }
-
-  .shop-mobile-arrow:active {
-    opacity: 0.5;
-    transform: translateY(-50%) scale(0.85);
-  }
-
-  .shop-mobile-arrow--left {
-    left: 12px;
-  }
-
-  .shop-mobile-arrow--right {
-    right: 12px;
-  }
 }
 
 </style>
