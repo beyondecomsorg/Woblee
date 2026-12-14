@@ -16,9 +16,9 @@
           "type": "slide",
           "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/BANNERS_FOR_BFCM_WEB_FINALL_-_03.jpg",
+            "image": "shopify://shop_images/MAN_CODE-01.jpg",
             "image_focal_point": "center center",
-            "mobile_image": "shopify://shop_images/BFCM_BANNERS_MOBILE_-_02.jpg",
+            "mobile_image": "shopify://shop_images/MAN_CODE-02.jpg",
             "mobile_image_focal_point": "center center",
             "slide_link": "shopify://collections/bestsellers",
             "slide_link_new_tab": false,
