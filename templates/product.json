@@ -369,7 +369,17 @@
             "pdp_best_offer": {
               "type": "pdp-best-offer",
               "name": "Best offer",
-              "settings": {},
+              "disabled": true,
+              "settings": {
+                "badge": "Best Offer",
+                "price_label": "Get at",
+                "offer_price": "₹400",
+                "offer_text": "BUY 3 & GET 20% OFF",
+                "terms": "Buy 3 eligible items to get 20% off. Final pricing is shown at checkout.",
+                "explore_label": "Explore",
+                "explore_url": "",
+                "checkout_text": "Get Extra Discount At Checkout"
+              },
               "blocks": {}
             },
             "pdp_product_benefits": {
@@ -382,31 +392,40 @@
                   "settings": {
                     "heading": "Cash on Delivery Available",
                     "icon": "cash-on-delivery"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "returns": {
                   "type": "_pdp-benefit",
                   "settings": {
                     "heading": "Easy 14 Day Return / Exchange",
                     "icon": "returns"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "made-in-india": {
                   "type": "_pdp-benefit",
                   "settings": {
                     "heading": "Designed + Made in India with Love",
                     "icon": "made-in-india"
-                  }
+                  },
+                  "blocks": {}
                 },
                 "cotton": {
                   "type": "_pdp-benefit",
                   "settings": {
                     "heading": "Crafted with 100% High GSM Cotton",
                     "icon": "cotton"
-                  }
+                  },
+                  "blocks": {}
                 }
               },
-              "block_order": ["cash-on-delivery", "returns", "made-in-india", "cotton"]
+              "block_order": [
+                "cash-on-delivery",
+                "returns",
+                "made-in-india",
+                "cotton"
+              ]
             },
             "accordion_iWQwkW": {
               "type": "accordion",
