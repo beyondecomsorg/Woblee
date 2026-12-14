@@ -148,7 +148,7 @@
             "label_2": "Essential",
             "link_3": "shopify://collections/statement",
             "label_3": "Statement",
-            "link_4": "shopify://collections/artistic-copy",
+            "link_4": "shopify://collections/graphic",
             "label_4": "Graphic",
             "slide_link_new_tab": false
           }
@@ -695,7 +695,7 @@
           "type": "collection_item",
           "settings": {
             "image": "shopify://shop_images/cat-02_jpg.jpg",
-            "image_link": "shopify://collections/artistic-copy",
+            "image_link": "shopify://collections/graphic",
             "heading": "GRAPHIC",
             "card_bg_override": "",
             "heading_color_override": "",
