@@ -10,75 +10,20 @@
 {
   "sections": {
     "main": {
-      "type": "main-page",
-      "blocks": {
-        "heading": {
-          "type": "text",
-          "name": "Title",
-          "disabled": true,
-          "settings": {
-            "text": "<h1>{{ closest.page.title }}</h1>",
-            "width": "100%",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "color": "var(--color-foreground)",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "page-content": {
-          "type": "page-content",
-          "settings": {},
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "heading",
-        "page-content"
-      ],
+      "type": "campus-ambassador",
       "settings": {
-        "content_direction": "column",
-        "gap": 32,
-        "color_scheme": "",
-        "padding-block-start": 0,
-        "padding-block-end": 80
-      }
-    },
-    "faq_section_hfCHWn": {
-      "type": "faq-section",
-      "disabled": true,
-      "name": "Custom FAQ Center",
-      "settings": {
-        "heading": "Frequently Asked Questions",
-        "max_width": 1200,
-        "background_color": "#ffffff",
-        "text_color": "#121212",
-        "divider_color": "#e2e2e2",
-        "active_color": "#121212",
-        "open_first": true,
-        "anim_speed": 0.3,
-        "padding_top": 80,
-        "padding_bottom": 80,
-        "padding_top_mobile": 40,
-        "padding_bottom_mobile": 40
+        "hero_eyebrow": "WOBLEE CAMPUS AMBASSADOR PROGRAMME",
+        "hero_subtitle": "Represent Woblee, express your style, build your network and earn while doing what you love.",
+        "hero_desktop_image": "shopify://shop_images/CAMPUS_AMBASSADOR_WEBSITE_BANNER_2000X800_COMPRESSED.png",
+        "hero_mobile_image": "shopify://shop_images/CAMPUS_AMBASSADOR_WEBISTE_BANNER_MOBILE_VERSION_750_x_938.jpg",
+        "step_1_image": "shopify://shop_images/WhatsApp_Image_2026-12-14_at_3.26.38_PM_1.jpg",
+        "step_2_image": "shopify://shop_images/WhatsApp_Image_2026-12-14_at_3.26.38_PM.jpg",
+        "step_3_image": "shopify://shop_images/WhatsApp_Image_2026-12-14_at_3.26.39_PM.jpg",
+        "step_4_image": "shopify://shop_images/WhatsApp_Image_2026-12-14_at_3.26.38_PM_2.jpg"
       }
     }
   },
   "order": [
-    "main",
-    "faq_section_hfCHWn"
+    "main"
   ]
 }

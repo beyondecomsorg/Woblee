@@ -166,104 +166,6 @@
 
 }
 
-.hs-section .splide__arrow {
-
-  width: 56px;
-
-  height: 56px;
-
-  border-radius: 50%;
-
-  color: #000;
-
-  opacity: 1;
-
-  background: transparent;
-
-  transition: all 0.3s ease;
-
-}
-
-
-
-.hs-section .splide__arrow svg {
-
-  width: 18px;
-
-  height: 18px;
-
-  fill: #000;
-
-  transition: all 0.3s ease;
-
-}
-
-
-
-.hs-section .splide__arrow:hover {
-
-  {% comment %} background: #0C4168;
-
-  border-color: #0C4168;
-
-  box-shadow: 0 8px 25px rgba(12, 65, 104, 0.35); {% endcomment %}
-
-}
-
-
-
-.hs-section .splide__arrow:hover svg {
-
-  fill: #fff;
-
-}
-
-
-
-.hs-section .splide__arrow:focus-visible {
-
-  outline: none;
-
-  box-shadow:
-
-    0 0 0 4px rgba(12, 65, 104, 0.15),
-
-    0 8px 25px rgba(12, 65, 104, 0.35);
-
-}
-
-{% comment %} .hs-section .splide__arrow {
-
-  animation: arrowPulse 3s infinite;
-
-} {% endcomment %}
-
-
-
-@keyframes arrowPulse {
-
-  0% {
-
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-
-  }
-
-  50% {
-
-    box-shadow: 0 4px 28px rgba(12,65,104,0.20);
-
-  }
-
-  100% {
-
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-
-  }
-
-}
-
-
-
 .hs-section {
 
   position: relative;
@@ -452,6 +354,39 @@
 
   -webkit-tap-highlight-color: transparent;
 
+}
+
+.hs-slide__split-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.hs-slide__split-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hs-slide__split-link--empty {
+  pointer-events: none;
+  cursor: default;
+}
+
+@media screen and (max-width: 767px) {
+  .hs-slide__split-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
 }
 
 
@@ -830,44 +765,6 @@
 
 
 
-.hs-section .splide__arrow {
-
-  opacity: 1;
-
-  width: 48px;
-
-  height: 48px;
-
-  z-index: 10;
-
-}
-
-
-
-.hs-section .splide__arrow svg {
-
-  fill: var(--brand-lime);
-
-}
-
-
-
-{% comment %} .hs-section .splide__arrow:hover {
-
-  background: var(--brand-lime);
-
-} {% endcomment %}
-
-
-
-.hs-section .splide__arrow:hover svg {
-
-  fill: var(--brand-blue);
-
-}
-
-
-
 .hs-section .splide__pagination {
 
   z-index: 10;
@@ -1220,14 +1117,6 @@
 
 
 
-  .hs-section .splide__arrow {
-
-    width: 40px;
-
-    height: 40px;
-
-  }
-
 
 
   .hs-section .splide__pagination {
@@ -1458,9 +1347,28 @@
 
           >
 
-            <div class="hs-slide{% if slide_link != blank %} hs-slide--has-link{% endif %}">
+            <div class="hs-slide{% if slide_link != blank %} hs-slide--has-link{% endif %}{% if block.type == 'split_4_slide' %} hs-slide--split-4{% endif %}">
 
-              {% if slide_link != blank %}
+              {% if block.type == 'split_4_slide' %}
+                <div class="hs-slide__split-links">
+                  {% for i in (1..4) %}
+                    {% assign link_key = 'link_' | append: i %}
+                    {% assign label_key = 'label_' | append: i %}
+                    {% assign area_link = b[link_key] %}
+                    {% assign area_label = b[label_key] | default: 'Collection link ' | append: i %}
+                    {% if area_link != blank %}
+                      <a
+                        href="{{ area_link }}"
+                        class="hs-slide__split-link"
+                        aria-label="{{ area_label | escape }}"
+                        {% if b.slide_link_new_tab %}target="_blank" rel="noopener"{% endif %}
+                      ></a>
+                    {% else %}
+                      <span class="hs-slide__split-link hs-slide__split-link--empty" aria-hidden="true"></span>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              {% elsif slide_link != blank %}
 
                 <a
 
@@ -1764,6 +1672,7 @@
 
               {% comment %} Caption {% endcomment %}
 
+              {% if block.type == 'slide' %}
               {% unless b.hide_content %}
 
                 {% assign block_caption_pos = b.caption_position | default: b.button_position | default: s.caption_position | default: 'bottom_left' %}
@@ -1917,6 +1826,7 @@
                 </div>
 
               {% endunless %}
+              {% endif %}
 
 
 
@@ -3859,6 +3769,121 @@
 
       ]
 
+    },
+    {
+      "type": "split_4_slide",
+      "name": "4-Link Split Slide",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Desktop Image (4 columns)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Desktop image",
+          "info": "1 composite image with 4 side-by-side areas (e.g. 2000 x 800 px)."
+        },
+        {
+          "type": "select",
+          "id": "image_focal_point",
+          "label": "Desktop image focal point",
+          "options": [
+            { "value": "top left", "label": "Top left" },
+            { "value": "top center", "label": "Top center" },
+            { "value": "top right", "label": "Top right" },
+            { "value": "center left", "label": "Centre left" },
+            { "value": "center center", "label": "Centre" },
+            { "value": "center right", "label": "Centre right" },
+            { "value": "bottom left", "label": "Bottom left" },
+            { "value": "bottom center", "label": "Bottom center" },
+            { "value": "bottom right", "label": "Bottom right" }
+          ],
+          "default": "center center"
+        },
+        {
+          "type": "header",
+          "content": "Mobile Image (2x2 grid)"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile image",
+          "info": "1 composite image with 2x2 grid (1: top-left, 2: top-right, 3: bottom-left, 4: bottom-right)."
+        },
+        {
+          "type": "select",
+          "id": "mobile_image_focal_point",
+          "label": "Mobile image focal point",
+          "options": [
+            { "value": "top left", "label": "Top left" },
+            { "value": "top center", "label": "Top center" },
+            { "value": "top right", "label": "Top right" },
+            { "value": "center left", "label": "Centre left" },
+            { "value": "center center", "label": "Centre" },
+            { "value": "center right", "label": "Centre right" },
+            { "value": "bottom left", "label": "Bottom left" },
+            { "value": "bottom center", "label": "Bottom center" },
+            { "value": "bottom right", "label": "Bottom right" }
+          ],
+          "default": "center center"
+        },
+        {
+          "type": "header",
+          "content": "4 Clickable Links"
+        },
+        {
+          "type": "url",
+          "id": "link_1",
+          "label": "Link 1 (Desktop: 1st / Mobile: Top-Left)"
+        },
+        {
+          "type": "text",
+          "id": "label_1",
+          "label": "Link 1 label (accessibility)",
+          "default": "Artistic"
+        },
+        {
+          "type": "url",
+          "id": "link_2",
+          "label": "Link 2 (Desktop: 2nd / Mobile: Top-Right)"
+        },
+        {
+          "type": "text",
+          "id": "label_2",
+          "label": "Link 2 label (accessibility)",
+          "default": "Essential"
+        },
+        {
+          "type": "url",
+          "id": "link_3",
+          "label": "Link 3 (Desktop: 3rd / Mobile: Bottom-Left)"
+        },
+        {
+          "type": "text",
+          "id": "label_3",
+          "label": "Link 3 label (accessibility)",
+          "default": "Statement"
+        },
+        {
+          "type": "url",
+          "id": "link_4",
+          "label": "Link 4 (Desktop: 4th / Mobile: Bottom-Right)"
+        },
+        {
+          "type": "text",
+          "id": "label_4",
+          "label": "Link 4 label (accessibility)",
+          "default": "Graphic"
+        },
+        {
+          "type": "checkbox",
+          "id": "slide_link_new_tab",
+          "label": "Open links in new tab",
+          "default": false
+        }
+      ]
     }
 
   ],

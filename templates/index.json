@@ -53,47 +53,6 @@
             "btn3_custom_text": ""
           }
         },
-        "slide_Bagc3W": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/NEW_WEBISTE_BANNER_1_THE_MAN_CODE_2000X800_COMPRESSED_jpg.jpg",
-            "image_focal_point": "center center",
-            "mobile_image": "shopify://shop_images/NEW_WEBISTE_BANNER_1_THE_MAN_CODE_750X938_COMPRESSED_jpg.jpg",
-            "mobile_image_focal_point": "center center",
-            "slide_link": "shopify://collections/the-man-code-1",
-            "slide_link_new_tab": false,
-            "video_url_mp4": "",
-            "video_url_webm": "",
-            "mobile_video_url_mp4": "",
-            "mobile_video_url_webm": "",
-            "video_end_time": 0,
-            "hide_content": false,
-            "hide_text_overlay": false,
-            "eyebrow": "",
-            "heading": "",
-            "subtext": "",
-            "caption_position": "bottom_left",
-            "button_position": "middle_left",
-            "mobile_caption_bottom": 0,
-            "mobile_button_position_h": "default",
-            "mobile_caption_left": 50,
-            "btn1_label": "",
-            "btn1_link": "",
-            "btn1_new_tab": false,
-            "btn1_custom_bg": "",
-            "btn1_custom_text": "",
-            "btn2_label": "",
-            "btn2_link": "",
-            "btn2_new_tab": false,
-            "btn2_custom_bg": "",
-            "btn2_custom_text": "",
-            "btn3_label": "",
-            "btn3_link": "",
-            "btn3_new_tab": false,
-            "btn3_custom_bg": "",
-            "btn3_custom_text": ""
-          }
-        },
         "slide_jdV8Tw": {
           "type": "slide",
           "settings": {
@@ -335,6 +294,47 @@
             "btn2_custom_text": "",
             "btn3_label": "kids",
             "btn3_link": "shopify://collections/kids-colors",
+            "btn3_new_tab": false,
+            "btn3_custom_bg": "",
+            "btn3_custom_text": ""
+          }
+        },
+        "slide_Bagc3W": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/NEW_WEBISTE_BANNER_1_THE_MAN_CODE_2000X800_COMPRESSED_jpg.jpg",
+            "image_focal_point": "center center",
+            "mobile_image": "shopify://shop_images/NEW_WEBISTE_BANNER_1_THE_MAN_CODE_750X938_COMPRESSED_jpg.jpg",
+            "mobile_image_focal_point": "center center",
+            "slide_link": "shopify://collections/the-man-code-1",
+            "slide_link_new_tab": false,
+            "video_url_mp4": "",
+            "video_url_webm": "",
+            "mobile_video_url_mp4": "",
+            "mobile_video_url_webm": "",
+            "video_end_time": 0,
+            "hide_content": false,
+            "hide_text_overlay": false,
+            "eyebrow": "",
+            "heading": "",
+            "subtext": "",
+            "caption_position": "bottom_left",
+            "button_position": "middle_left",
+            "mobile_caption_bottom": 0,
+            "mobile_button_position_h": "default",
+            "mobile_caption_left": 50,
+            "btn1_label": "",
+            "btn1_link": "",
+            "btn1_new_tab": false,
+            "btn1_custom_bg": "",
+            "btn1_custom_text": "",
+            "btn2_label": "",
+            "btn2_link": "",
+            "btn2_new_tab": false,
+            "btn2_custom_bg": "",
+            "btn2_custom_text": "",
+            "btn3_label": "",
+            "btn3_link": "",
             "btn3_new_tab": false,
             "btn3_custom_bg": "",
             "btn3_custom_text": ""
@@ -2335,9 +2335,8 @@
     "customised_organisation_banner": {
       "type": "customised-organisation-banner",
       "settings": {
-        "banner_image_url": "",
-        "form_heading": "Customised Organisation T-Shirts",
-        "form_subtitle": "Share your requirements and our team will get back to you with a custom quote."
+        "form_heading": "Custom Teamwear for Your Organisation",
+        "form_subtitle": "Share a few details and we'll call you to understand your requirements, then build your quote and design mockups."
       }
     },
     "launch_celebration": {

@@ -980,7 +980,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #ffffff !important;
+    color: var(--color-foreground);
     transition: color var(--header-content-transition-timing);
     min-width: 44px;
     height: 44px;
@@ -988,19 +988,12 @@
     text-decoration: none;
   }
 
-  .hulk-header-icon i,
-  .hulk-header-icon svg,
   .hulk-header-icon span {
     color: #e9e9e9 !important;
   }
 
   .hulk-header-icon:hover {
     opacity: var(--opacity-hover-icons, 0.75);
-  }
-
-  .hulk-header-icon .icon-wishlist-heart-empty {
-    font-size: 20px;
-    line-height: 1;
   }
 
   .hulk-header-icon .header-count.count {
@@ -1113,9 +1106,7 @@
     #header-component .header__icon--menu svg,
     #header-component .search-action:not(.search-action--hidden-on-drawer) svg,
     #header-component .account-button svg,
-    #header-component .header-actions__cart-icon svg,
-    #header-component .hulk-wishlist-header-action svg,
-    #header-component .hulk-header-icon svg {
+    #header-component .header-actions__cart-icon svg {
       width: 20px !important;
       height: 20px !important;
       display: block !important;
@@ -1123,17 +1114,9 @@
       color: #ffffff !important;
     }
 
-    /* Set uniform font icon size for Wishlist */
-    #header-component .hulk-wishlist-header-action i,
-    #header-component .hulk-header-icon i {
-      font-size: 20px !important;
-      width: 20px !important;
-      height: 20px !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      line-height: 1 !important;
-      color: #bebebe !important;
+    #header-component .header-wishlist-icon {
+      width: 24px;
+      height: 24px;
     }
 
     #header-component shopify-account {
@@ -1145,19 +1128,35 @@
       justify-content: center !important;
     }
 
-    /* Reposition and normalize bubbles/counts relative to the 32px wide containers */
-    #header-component .header-actions__cart-icon .cart-bubble {
-      width: 14px !important;
-      height: 14px !important;
-      min-width: 14px !important;
-      min-height: 14px !important;
-      top: 3px !important;
-      right: -1px !important;
+    #header-component .header-actions__cart-icon .cart-bubble:not(.visually-hidden) {
+      width: max-content;
+      min-width: 10px;
+      height: 10px;
+      aspect-ratio: auto;
+      padding-inline: 2px;
+      top: 5px;
+      right: 1px;
     }
+
+    #header-component .header-actions__cart-icon .cart-bubble:not(.visually-hidden):has(.cart-bubble__text-count:empty) {
+      min-width: 6px;
+      height: 6px;
+      padding: 0;
+      top: 8px;
+      right: 4px;
+    }
+
     #header-component .header-actions__cart-icon .cart-bubble__text {
-      font-size: 8px !important;
-      line-height: 1 !important;
+      color: #0c4168;
+      font-size: 8px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
+
+    #header-component .header-actions__cart-icon--has-cart svg {
+      mask: none;
+    }
+
     #header-component .hulk-header-icon .header-count.count {
       top: 3px !important;
       right: -1px !important;
@@ -1200,11 +1199,6 @@
       min-width: 30px !important;
     }
 
-    /* Adjust cart and wishlist bubble positions for 30px container */
-    #header-component .header-actions__cart-icon .cart-bubble {
-      top: 3px !important;
-      right: -2px !important;
-    }
     #header-component .hulk-header-icon .header-count.count {
       top: 3px !important;
       right: -2px !important;
@@ -1233,24 +1227,45 @@
   }
 
   .header-actions__cart-icon {
-    --cart-bubble-size: 20px;
-    --cart-bubble-top: 4.5px;
-    --cart-bubble-right: 2.5px;
+    --cart-bubble-size: 14px;
+    --cart-bubble-top: 5px;
+    --cart-bubble-right: 2px;
 
     position: relative;
   }
 
   .header-actions__cart-icon .cart-bubble {
     position: absolute;
-    width: var(--cart-bubble-size, 20px);
+    width: max-content;
+    min-width: var(--cart-bubble-size, 14px);
+    height: var(--cart-bubble-size, 14px);
+    aspect-ratio: auto;
+    padding-inline: 3px;
     top: var(--cart-bubble-top);
     right: var(--cart-bubble-right);
+    border-radius: 0;
+  }
+
+  .header-actions__cart-icon .cart-bubble__background {
+    background-color: #ffffff;
+    border-radius: 0;
+  }
+
+  .header-actions__cart-icon .cart-bubble__text {
+    color: #0c4168;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
   }
 
   @media screen and (min-width: 750px) {
     .header-actions__cart-icon--text.header-actions__cart-icon .cart-bubble {
       position: relative;
       top: 0;
+    }
+
+    .header-actions__cart-icon.header-actions__cart-icon--has-cart svg {
+      mask: none;
     }
   }
 
