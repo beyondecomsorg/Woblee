@@ -281,9 +281,9 @@
         "slide_VNKUdd": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/MAN_CODE-05_jpg.jpg",
+            "image": "shopify://shop_images/MAN_CODE-05_jpg_4df60ae7-df10-47d6-a19f-345a4696cd19.jpg",
             "image_focal_point": "center center",
-            "mobile_image": "shopify://shop_images/MAN_CODEL_jpg.jpg",
+            "mobile_image": "shopify://shop_images/MAN_CODE-07_jpg.jpg",
             "mobile_image_focal_point": "center center",
             "slide_link": "shopify://collections/kids",
             "slide_link_new_tab": false,
