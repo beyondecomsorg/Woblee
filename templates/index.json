@@ -138,9 +138,9 @@
         "split_4_slide_DLqVME": {
           "type": "split_4_slide",
           "settings": {
-            "image": "shopify://shop_images/NEW_WEBISTE_BANNER_3_CATEGORIES_2000X800_COMPRESSED_jpg.jpg",
+            "image": "shopify://shop_images/NEW_WEBISTE_BANNER_3_CATEGORIES_2000X800_DISCOVER_BUTTON_COMPRESSED_jpg.jpg",
             "image_focal_point": "center center",
-            "mobile_image": "shopify://shop_images/NEW_WEBISTE_BANNER_3_CATEGORIES_750X938_COMPRESSED_jpg.jpg",
+            "mobile_image": "shopify://shop_images/NEW_WEBISTE_BANNER_3_CATEGORIES_750X938_DISCOVER_BUTTON_COMPRESSED_jpg.jpg",
             "mobile_image_focal_point": "center center",
             "link_1": "shopify://collections/artistic",
             "label_1": "Artistic",
