@@ -240,9 +240,9 @@
         "slide_nYR4U9": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/MAN_CODE-03.jpg",
+            "image": "shopify://shop_images/truck_jpg.jpg",
             "image_focal_point": "center center",
-            "mobile_image": "shopify://shop_images/MAN_CODE-04.jpg",
+            "mobile_image": "shopify://shop_images/truck_mobile_jpg.jpg",
             "mobile_image_focal_point": "center center",
             "slide_link": "shopify://collections/nab",
             "slide_link_new_tab": false,
