@@ -278,48 +278,6 @@
             "btn3_custom_text": ""
           }
         },
-        "slide_B6rmj8": {
-          "type": "slide",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/Why_Our_Tees_Feel_Better_24d2abd1-9261-40c5-a021-b7ea0443268a.png",
-            "image_focal_point": "center center",
-            "mobile_image": "shopify://shop_images/Why_Our_Tees_Feel_Better_-2_1644405a-ed6c-4919-83d4-dac256560980.png",
-            "mobile_image_focal_point": "center center",
-            "slide_link": "",
-            "slide_link_new_tab": false,
-            "video_url_mp4": "",
-            "video_url_webm": "",
-            "mobile_video_url_mp4": "",
-            "mobile_video_url_webm": "",
-            "video_end_time": 0,
-            "hide_content": false,
-            "hide_text_overlay": false,
-            "eyebrow": "",
-            "heading": "",
-            "subtext": "",
-            "caption_position": "bottom_left",
-            "button_position": "middle_left",
-            "mobile_caption_bottom": 0,
-            "mobile_button_position_h": "default",
-            "mobile_caption_left": 50,
-            "btn1_label": "Men",
-            "btn1_link": "shopify://collections/whites-men",
-            "btn1_new_tab": false,
-            "btn1_custom_bg": "",
-            "btn1_custom_text": "",
-            "btn2_label": "woMEN",
-            "btn2_link": "shopify://collections/whites-women",
-            "btn2_new_tab": false,
-            "btn2_custom_bg": "",
-            "btn2_custom_text": "",
-            "btn3_label": "",
-            "btn3_link": "",
-            "btn3_new_tab": false,
-            "btn3_custom_bg": "",
-            "btn3_custom_text": ""
-          }
-        },
         "slide_VNKUdd": {
           "type": "slide",
           "settings": {
@@ -360,6 +318,47 @@
             "btn3_custom_bg": "",
             "btn3_custom_text": ""
           }
+        },
+        "slide_B6rmj8": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Why_Our_Tees_Feel_Better_24d2abd1-9261-40c5-a021-b7ea0443268a.png",
+            "image_focal_point": "center center",
+            "mobile_image": "shopify://shop_images/Why_Our_Tees_Feel_Better_-2_1644405a-ed6c-4919-83d4-dac256560980.png",
+            "mobile_image_focal_point": "center center",
+            "slide_link": "",
+            "slide_link_new_tab": false,
+            "video_url_mp4": "",
+            "video_url_webm": "",
+            "mobile_video_url_mp4": "",
+            "mobile_video_url_webm": "",
+            "video_end_time": 0,
+            "hide_content": false,
+            "hide_text_overlay": false,
+            "eyebrow": "",
+            "heading": "",
+            "subtext": "",
+            "caption_position": "bottom_left",
+            "button_position": "middle_left",
+            "mobile_caption_bottom": 0,
+            "mobile_button_position_h": "default",
+            "mobile_caption_left": 50,
+            "btn1_label": "Men",
+            "btn1_link": "shopify://collections/whites-men",
+            "btn1_new_tab": false,
+            "btn1_custom_bg": "",
+            "btn1_custom_text": "",
+            "btn2_label": "woMEN",
+            "btn2_link": "shopify://collections/whites-women",
+            "btn2_new_tab": false,
+            "btn2_custom_bg": "",
+            "btn2_custom_text": "",
+            "btn3_label": "",
+            "btn3_link": "",
+            "btn3_new_tab": false,
+            "btn3_custom_bg": "",
+            "btn3_custom_text": ""
+          }
         }
       },
       "block_order": [
@@ -370,8 +369,8 @@
         "slide_m6Aqhh",
         "slide_jWfnFU",
         "slide_nYR4U9",
-        "slide_B6rmj8",
-        "slide_VNKUdd"
+        "slide_VNKUdd",
+        "slide_B6rmj8"
       ],
       "name": "Hero Slideshow Custom",
       "settings": {
