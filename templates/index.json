@@ -682,7 +682,7 @@
         "collection_item_3c4Dti": {
           "type": "collection_item",
           "settings": {
-            "image": "shopify://shop_images/cat12-01_jpg.jpg",
+            "image": "shopify://shop_images/WEBSITE_BANNER_SUB_CATEGORIES_-_ARTISTIC_-_COMPRESSED_jpg.jpg",
             "image_link": "shopify://collections/artistic",
             "heading": "ARTISTIC",
             "card_bg_override": "",
@@ -697,7 +697,7 @@
         "collection_item_W9xTnk": {
           "type": "collection_item",
           "settings": {
-            "image": "shopify://shop_images/cat-02_jpg.jpg",
+            "image": "shopify://shop_images/WEBSITE_BANNER_SUB_CATEGORIES_-_GRAPHIC_-_COMPRESSED_jpg.jpg",
             "image_link": "shopify://collections/artistic-copy",
             "heading": "GRAPHIC",
             "card_bg_override": "",
@@ -712,7 +712,7 @@
         "collection_item_GJtwzb": {
           "type": "collection_item",
           "settings": {
-            "image": "shopify://shop_images/cat-031_jpg.jpg",
+            "image": "shopify://shop_images/WEBSITE_BANNER_SUB_CATEGORIES_-_STATEMENT_-_COMPRESSED_jpg.jpg",
             "image_link": "shopify://collections/statement",
             "heading": "STATEMENT",
             "card_bg_override": "",
@@ -727,7 +727,7 @@
         "collection_item_EGfkLq": {
           "type": "collection_item",
           "settings": {
-            "image": "shopify://shop_images/cat-04_jpg.jpg",
+            "image": "shopify://shop_images/WEBSITE_BANNER_SUB_CATEGORIES_-_ESSENTIAL_-_COMPRESSED_jpg.jpg",
             "image_link": "shopify://collections/graphic-copy",
             "heading": "ESSENTIALS",
             "card_bg_override": "",
