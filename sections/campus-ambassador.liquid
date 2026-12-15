@@ -990,6 +990,13 @@
           throw new Error((result && result.message) ? result.message : 'Submission failed. Please try again.');
         }
 
+        if (typeof window.fbq === 'function') {
+          window.fbq('trackCustom', 'CampusAmbassadorApplicationSubmitted', {
+            form_name: 'Campus Ambassador',
+            page_path: '/pages/campus-ambassador'
+          });
+        }
+
         form.reset();
         if (successEl) {
           successEl.hidden = false;
