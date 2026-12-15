@@ -214,7 +214,8 @@
 .ecg-image-wrap {
   display: block;
   overflow: hidden;
-  aspect-ratio: var(--ecg-img-ratio);
+  /* Let the banner determine its own height so contain does not create letterbox space. */
+  aspect-ratio: auto;
   background: #f3f3f3;
   position: relative;
   border-radius: var(--ecg-img-radius) var(--ecg-img-radius) 0 0;
@@ -239,8 +240,10 @@
 /* ── Image ────────────────────────────────────────────────── */
 .ecg-img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  /* Keep the complete banner visible instead of cropping its left and right edges. */
+  object-fit: contain;
+  object-position: center center;
   display: block;
   {% if section.settings.image_hover_zoom %}
   transition: transform 0.65s ease;
