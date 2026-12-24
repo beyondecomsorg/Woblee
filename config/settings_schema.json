@@ -2574,5 +2574,16 @@
         "default": "🎉 MAXIMUM DISCOUNT UNLOCKED: 10% OFF!"
       }
     ]
+  },
+  {
+    "name": "Festive Snow Effect",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "snow_effect_enable",
+        "label": "Enable Christmas snow effect",
+        "default": true
+      }
+    ]
   }
 ]

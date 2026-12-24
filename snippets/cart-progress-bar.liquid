@@ -1,11 +1,11 @@
 {%- doc -%}
   Cart Rewards Milestone Progress Bar
-  Redesigned to match the clean UX structure of Reference 2:
-  - Header: MAXIMUM DISCOUNT UNLOCKED: 20% OFF + FREE SHIPPING (or dynamic progress message)
-  - Milestones: 10% (BUY 1 / +10% OFF) -> 15% (BUY 2 / +15% OFF) -> 20% (BUY 3 / +20% OFF)
-  - Horizontal progress line with circular percentage badges
+  Tiered cart-value discount milestones:
+  - Buy ₹999  -> ₹100 additional discount
+  - Buy ₹1,499 -> ₹250 additional discount
+  - Buy ₹2,499 -> ₹500 additional discount
+  - Horizontal progress line with circular discount badges
   - Woblee brand primary color (#0C4168)
-  - Compact, clean container with no heavy drop shadows
 {%- enddoc -%}
 
 {%- liquid
@@ -26,46 +26,55 @@
     assign should_render = false
   endif
 
-  assign item_count = cart.item_count | default: 0
+  assign cart_subtotal_paise = cart.items_subtotal_price | default: 0
+  assign cart_subtotal = cart_subtotal_paise | divided_by: 100.0
 
-  assign tier1_label = settings.cart_progress_bar_tier1_label | default: 'BUY 1'
-  assign tier1_sublabel = settings.cart_progress_bar_tier1_sublabel | default: '+ 10% OFF'
+  assign tier1_threshold = 999
+  assign tier2_threshold = 1499
+  assign tier3_threshold = 2499
 
-  assign tier2_label = settings.cart_progress_bar_tier2_label | default: 'BUY 2'
-  assign tier2_sublabel = settings.cart_progress_bar_tier2_sublabel | default: '+ 15% OFF'
+  assign tier1_label = settings.cart_progress_bar_tier1_label | default: 'BUY ₹999'
+  assign tier1_sublabel = settings.cart_progress_bar_tier1_sublabel | default: '₹100 OFF'
 
-  assign tier3_label = settings.cart_progress_bar_tier3_label | default: 'BUY 3'
-  assign tier3_sublabel = settings.cart_progress_bar_tier3_sublabel | default: '+ 20% OFF'
+  assign tier2_label = settings.cart_progress_bar_tier2_label | default: 'BUY ₹1,499'
+  assign tier2_sublabel = settings.cart_progress_bar_tier2_sublabel | default: '₹250 OFF'
+
+  assign tier3_label = settings.cart_progress_bar_tier3_label | default: 'BUY ₹2,499'
+  assign tier3_sublabel = settings.cart_progress_bar_tier3_sublabel | default: '₹500 OFF'
 
   assign tier1_unlocked = false
   assign tier2_unlocked = false
   assign tier3_unlocked = false
 
-  if item_count >= 1
+  if cart_subtotal >= tier1_threshold
     assign tier1_unlocked = true
   endif
-  if item_count >= 2
+  if cart_subtotal >= tier2_threshold
     assign tier2_unlocked = true
   endif
-  if item_count >= 3
+  if cart_subtotal >= tier3_threshold
     assign tier3_unlocked = true
   endif
 
-  # Progress Fill Percentage across the horizontal line
+  # Progress Fill Percentage across the horizontal line (0% at Tier 1, 50% at Tier 2, 100% at Tier 3)
   assign progress_pct = 0
-  if item_count == 1
-    assign progress_pct = 0
-  elsif item_count == 2
-    assign progress_pct = 50
-  elsif item_count >= 3
+  if cart_subtotal >= tier3_threshold
     assign progress_pct = 100
+  elsif cart_subtotal >= tier2_threshold
+    assign span = tier3_threshold | minus: tier2_threshold
+    assign above = cart_subtotal | minus: tier2_threshold
+    assign progress_pct = above | times: 50.0 | divided_by: span | plus: 50 | round
+  elsif cart_subtotal >= tier1_threshold
+    assign span = tier2_threshold | minus: tier1_threshold
+    assign above = cart_subtotal | minus: tier1_threshold
+    assign progress_pct = above | times: 50.0 | divided_by: span | round
   endif
 -%}
 
 {%- if should_render -%}
 <cart-progress-bar
   class="cart-progress-bar"
-  data-cart-item-count="{{ item_count }}"
+  data-cart-subtotal="{{ cart_subtotal_paise }}"
   style="--cpb-progress-width: {{ progress_pct }}%;"
 >
   <div class="cart-progress-bar__outer-box">
@@ -73,25 +82,30 @@
       <!-- Top Motivational Headline -->
       <div class="cart-progress-bar__message" role="status" aria-live="polite">
         <div class="cart-progress-bar__msg-title">
-          {% if item_count >= 3 %}
+          {% if cart_subtotal >= tier3_threshold %}
             MAXIMUM DISCOUNT UNLOCKED:
-          {% elsif item_count == 2 %}
-            BUY 1 MORE PRODUCT TO UNLOCK:
-          {% elsif item_count == 1 %}
-            BUY 1 MORE PRODUCT TO UNLOCK:
+          {% elsif cart_subtotal >= tier2_threshold %}
+            {% assign remaining = tier3_threshold | minus: cart_subtotal | ceil %}
+            ₹250 OFF UNLOCKED! ADD ₹{{ remaining }} MORE FOR:
+          {% elsif cart_subtotal >= tier1_threshold %}
+            {% assign remaining = tier2_threshold | minus: cart_subtotal | ceil %}
+            ₹100 OFF UNLOCKED! ADD ₹{{ remaining }} MORE FOR:
+          {% elsif cart_subtotal > 0 %}
+            {% assign remaining = tier1_threshold | minus: cart_subtotal | ceil %}
+            ADD ₹{{ remaining }} MORE TO UNLOCK:
           {% else %}
-            ADD 1 PRODUCT TO UNLOCK:
+            SHOP FOR ₹999 TO UNLOCK:
           {% endif %}
         </div>
         <div class="cart-progress-bar__msg-sub">
-          {% if item_count >= 3 %}
-            20% OFF + FREE SHIPPING
-          {% elsif item_count == 2 %}
-            20% OFF + FREE SHIPPING
-          {% elsif item_count == 1 %}
-            15% OFF YOUR ORDER
+          {% if cart_subtotal >= tier3_threshold %}
+            ₹500 ADDITIONAL DISCOUNT
+          {% elsif cart_subtotal >= tier2_threshold %}
+            ₹500 ADDITIONAL DISCOUNT
+          {% elsif cart_subtotal >= tier1_threshold %}
+            ₹250 ADDITIONAL DISCOUNT
           {% else %}
-            10% OFF YOUR ORDER
+            ₹100 ADDITIONAL DISCOUNT
           {% endif %}
         </div>
       </div>
@@ -104,23 +118,23 @@
           <div class="cart-progress-bar__fill-line"></div>
         </div>
 
-        <!-- Milestone 1: Buy 1 -> 10% -->
+        <!-- Milestone 1: Buy ₹999 -> ₹100 OFF -->
         <div class="cart-progress-bar__milestone milestone-1{% if tier1_unlocked %} is-unlocked{% endif %}">
-          <div class="cart-progress-bar__circle">10%</div>
+          <div class="cart-progress-bar__circle">₹100</div>
           <span class="cart-progress-bar__label">{{ tier1_label }}</span>
           <span class="cart-progress-bar__target">{{ tier1_sublabel }}</span>
         </div>
 
-        <!-- Milestone 2: Buy 2 -> 15% -->
+        <!-- Milestone 2: Buy ₹1,499 -> ₹250 OFF -->
         <div class="cart-progress-bar__milestone milestone-2{% if tier2_unlocked %} is-unlocked{% endif %}">
-          <div class="cart-progress-bar__circle">15%</div>
+          <div class="cart-progress-bar__circle">₹250</div>
           <span class="cart-progress-bar__label">{{ tier2_label }}</span>
           <span class="cart-progress-bar__target">{{ tier2_sublabel }}</span>
         </div>
 
-        <!-- Milestone 3: Buy 3 -> 20% -->
+        <!-- Milestone 3: Buy ₹2,499 -> ₹500 OFF -->
         <div class="cart-progress-bar__milestone milestone-3{% if tier3_unlocked %} is-unlocked{% endif %}">
-          <div class="cart-progress-bar__circle">20%</div>
+          <div class="cart-progress-bar__circle">₹500</div>
           <span class="cart-progress-bar__label">{{ tier3_label }}</span>
           <span class="cart-progress-bar__target">{{ tier3_sublabel }}</span>
         </div>
@@ -207,11 +221,11 @@
   /* Connecting Track Line */
   .cart-progress-bar__track-line {
     position: absolute;
-    top: 14px;
+    top: 15px;
     left: 20px;
     right: 20px;
     height: 2px;
-    background-color: #0c4168;
+    background-color: rgba(12, 65, 104, 0.22);
     border-radius: 0px;
     z-index: 1;
   }
@@ -233,13 +247,13 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    width: 62px;
+    width: 72px;
   }
 
   /* Circular Badge */
   .cart-progress-bar__circle {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     background-color: #ffffff;
     border: 2px solid #0c4168;
@@ -248,7 +262,7 @@
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    font-size: 10px !important;
+    font-size: 9.5px !important;
     font-weight: 700 !important;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
     transition: all 0.25s ease;
@@ -296,15 +310,15 @@
       padding: 9px 8px 7px 8px;
     }
     .cart-progress-bar__milestone {
-      width: 58px;
+      width: 66px;
     }
     .cart-progress-bar__circle {
-      width: 26px;
-      height: 26px;
-      font-size: 9.5px;
+      width: 30px;
+      height: 30px;
+      font-size: 9px !important;
     }
     .cart-progress-bar__track-line {
-      top: 13px;
+      top: 14px;
       left: 20px;
       right: 20px;
     }
@@ -314,12 +328,31 @@
 <script>
   if (!customElements.get('cart-progress-bar')) {
     class CartProgressBar extends HTMLElement {
+      static TIER1 = 999;
+      static TIER2 = 1499;
+      static TIER3 = 2499;
+
       connectedCallback() {
         this.#bindEvents();
-        const initialCount = parseInt(this.dataset.cartItemCount, 10);
-        if (!isNaN(initialCount)) {
-          this.updateState(initialCount);
+        const initialSubtotal = parseInt(this.dataset.cartSubtotal, 10);
+        if (!isNaN(initialSubtotal)) {
+          this.updateState(initialSubtotal);
         }
+      }
+
+      disconnectedCallback() {
+        const events = [
+          'cart:update',
+          'cart:updated',
+          'cart-update',
+          'cart:add',
+          'cart-add',
+          'cart:change',
+          'dialog:open',
+          'cart-drawer:open',
+          'CartUpdateEvent',
+        ];
+        events.forEach((evt) => document.removeEventListener(evt, this.#handleCartEvent));
       }
 
       #bindEvents() {
@@ -332,62 +365,71 @@
           'cart:change',
           'dialog:open',
           'cart-drawer:open',
+          'CartUpdateEvent',
         ];
         events.forEach((evt) => document.addEventListener(evt, this.#handleCartEvent));
-        document.addEventListener('CartUpdateEvent', this.#handleCartEvent);
+      }
+
+      #extractSubtotalPaise(detail) {
+        if (!detail) return undefined;
+        const candidates = [
+          detail.resource?.items_subtotal_price,
+          detail.resource?.total_price,
+          detail.cart?.items_subtotal_price,
+          detail.cart?.total_price,
+          detail.data?.items_subtotal_price,
+          detail.data?.total_price,
+          detail.items_subtotal_price,
+          detail.total_price,
+        ];
+        return candidates.find((v) => typeof v === 'number');
       }
 
       #handleCartEvent = (event) => {
-        const detail = event?.detail;
-        let count = undefined;
+        const subtotalPaise = this.#extractSubtotalPaise(event?.detail);
 
-        if (detail) {
-          if (typeof detail.itemCount === 'number') {
-            count = detail.itemCount;
-          } else if (typeof detail.item_count === 'number') {
-            count = detail.item_count;
-          } else if (typeof detail.data?.itemCount === 'number') {
-            count = detail.data.itemCount;
-          } else if (typeof detail.data?.item_count === 'number') {
-            count = detail.data.item_count;
-          } else if (typeof detail.cart?.item_count === 'number') {
-            count = detail.cart.item_count;
-          } else if (typeof detail.resource?.item_count === 'number') {
-            count = detail.resource.item_count;
-          }
-        }
-
-        if (typeof count === 'number') {
-          this.updateState(count);
+        if (typeof subtotalPaise === 'number') {
+          this.updateState(subtotalPaise);
         } else {
           fetch('/cart.js')
             .then((res) => res.json())
             .then((cart) => {
-              if (cart && typeof cart.item_count === 'number') {
-                this.updateState(cart.item_count);
+              if (!cart) return;
+              const paise =
+                typeof cart.items_subtotal_price === 'number'
+                  ? cart.items_subtotal_price
+                  : cart.total_price;
+              if (typeof paise === 'number') {
+                this.updateState(paise);
               }
             })
             .catch(() => {});
         }
       };
 
-      updateState(itemCount) {
-        const count = typeof itemCount === 'number' ? itemCount : parseInt(this.dataset.cartItemCount, 10) || 0;
-        this.dataset.cartItemCount = count;
+      updateState(subtotalPaise) {
+        const paise =
+          typeof subtotalPaise === 'number'
+            ? subtotalPaise
+            : parseInt(this.dataset.cartSubtotal, 10) || 0;
+        this.dataset.cartSubtotal = paise;
 
-        const tier1Unlocked = count >= 1;
-        const tier2Unlocked = count >= 2;
-        const tier3Unlocked = count >= 3;
+        const total = paise / 100;
+        const { TIER1, TIER2, TIER3 } = CartProgressBar;
+
+        const tier1Unlocked = total >= TIER1;
+        const tier2Unlocked = total >= TIER2;
+        const tier3Unlocked = total >= TIER3;
 
         let progressPct = 0;
-        if (count === 1) {
-          progressPct = 0;
-        } else if (count === 2) {
-          progressPct = 50;
-        } else if (count >= 3) {
+        if (total >= TIER3) {
           progressPct = 100;
+        } else if (total >= TIER2) {
+          progressPct = 50 + ((total - TIER2) / (TIER3 - TIER2)) * 50;
+        } else if (total >= TIER1) {
+          progressPct = ((total - TIER1) / (TIER2 - TIER1)) * 50;
         }
-        this.style.setProperty('--cpb-progress-width', `${progressPct}%`);
+        this.style.setProperty('--cpb-progress-width', `${Math.round(progressPct)}%`);
 
         const updateMilestone = (selector, isUnlocked) => {
           const m = this.querySelector(selector);
@@ -399,18 +441,24 @@
         updateMilestone('.milestone-2', tier2Unlocked);
         updateMilestone('.milestone-3', tier3Unlocked);
 
-        let titleText = 'ADD 1 PRODUCT TO UNLOCK:';
-        let subText = '10% OFF YOUR ORDER';
+        let titleText = 'SHOP FOR ₹999 TO UNLOCK:';
+        let subText = '₹100 ADDITIONAL DISCOUNT';
 
-        if (count >= 3) {
+        if (total >= TIER3) {
           titleText = 'MAXIMUM DISCOUNT UNLOCKED:';
-          subText = '20% OFF + FREE SHIPPING';
-        } else if (count === 2) {
-          titleText = 'BUY 1 MORE PRODUCT TO UNLOCK:';
-          subText = '20% OFF + FREE SHIPPING';
-        } else if (count === 1) {
-          titleText = 'BUY 1 MORE PRODUCT TO UNLOCK:';
-          subText = '15% OFF YOUR ORDER';
+          subText = '₹500 ADDITIONAL DISCOUNT';
+        } else if (total >= TIER2) {
+          const remaining = Math.ceil(TIER3 - total);
+          titleText = `₹250 OFF UNLOCKED! ADD ₹${remaining} MORE FOR:`;
+          subText = '₹500 ADDITIONAL DISCOUNT';
+        } else if (total >= TIER1) {
+          const remaining = Math.ceil(TIER2 - total);
+          titleText = `₹100 OFF UNLOCKED! ADD ₹${remaining} MORE FOR:`;
+          subText = '₹250 ADDITIONAL DISCOUNT';
+        } else if (total > 0) {
+          const remaining = Math.ceil(TIER1 - total);
+          titleText = `ADD ₹${remaining} MORE TO UNLOCK:`;
+          subText = '₹100 ADDITIONAL DISCOUNT';
         }
 
         const titleEl = this.querySelector('.cart-progress-bar__msg-title');

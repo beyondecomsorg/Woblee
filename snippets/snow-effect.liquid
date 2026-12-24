@@ -1,0 +1,200 @@
+{%- doc -%}
+  Festive Snowfall Effect Overlay
+  - Lightweight HTML5 Canvas animation (60fps, pointer-events: none)
+  - Visible on both light/white and dark backgrounds via icy-blue tint + soft shadow
+  - Respects prefers-reduced-motion and pauses when tab is hidden
+  - Toggleable via Theme Settings -> Festive Snow Effect
+{%- enddoc -%}
+
+{%- liquid
+  assign snow_enabled = settings.snow_effect_enable
+  if snow_enabled == null
+    assign snow_enabled = true
+  endif
+-%}
+
+{%- if snow_enabled -%}
+  <canvas
+    id="woblee-snow-canvas"
+    aria-hidden="true"
+  ></canvas>
+
+  <style>
+    #woblee-snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9998;
+      display: block;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #woblee-snow-canvas {
+        display: none !important;
+      }
+    }
+  </style>
+
+  <script>
+    (function () {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+
+      const canvas = document.getElementById('woblee-snow-canvas');
+      if (!canvas) return;
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      let flakes = [];
+      let rafId = null;
+      let lastTime = 0;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createFlake(randomY) {
+        const isCrystal = Math.random() < 0.28;
+        const radius = isCrystal ? 3.2 + Math.random() * 3.2 : 1.5 + Math.random() * 2.6;
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -12,
+          r: radius,
+          vy: 28 + Math.random() * 38, // px per second
+          vx: (Math.random() - 0.5) * 14,
+          swayAmp: 10 + Math.random() * 18,
+          swayFreq: 0.6 + Math.random() * 1.1,
+          phase: Math.random() * Math.PI * 2,
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.9,
+          opacity: 0.45 + Math.random() * 0.45,
+          isCrystal,
+        };
+      }
+
+      function initFlakes() {
+        const targetCount = width < 768 ? 42 : 78;
+        flakes = [];
+        for (let i = 0; i < targetCount; i++) {
+          flakes.push(createFlake(true));
+        }
+      }
+
+      function drawCrystal(x, y, r, rotation, opacity) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+        ctx.globalAlpha = opacity;
+        ctx.strokeStyle = '#7cb3de';
+        ctx.lineWidth = 1.15;
+        ctx.lineCap = 'round';
+        ctx.shadowColor = 'rgba(12, 65, 104, 0.25)';
+        ctx.shadowBlur = 3;
+
+        for (let i = 0; i < 3; i++) {
+          ctx.rotate(Math.PI / 3);
+          ctx.beginPath();
+          ctx.moveTo(-r, 0);
+          ctx.lineTo(r, 0);
+          ctx.stroke();
+        }
+
+        // Inner white highlight
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawDot(x, y, r, opacity) {
+        ctx.save();
+        ctx.globalAlpha = opacity;
+        ctx.shadowColor = 'rgba(12, 65, 104, 0.28)';
+        ctx.shadowBlur = 3;
+        ctx.fillStyle = '#d8ecfa';
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(x - r * 0.2, y - r * 0.2, r * 0.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function tick(now) {
+        if (!lastTime) lastTime = now;
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        ctx.clearRect(0, 0, width, height);
+        const t = now / 1000;
+
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.y += f.vy * dt;
+          f.x += (f.vx + Math.sin(t * f.swayFreq + f.phase) * f.swayAmp) * dt;
+          f.rotation += f.rotSpeed * dt;
+
+          if (f.y > height + 14) {
+            flakes[i] = createFlake(false);
+            continue;
+          }
+          if (f.x > width + 14) f.x = -12;
+          if (f.x < -14) f.x = width + 12;
+
+          if (f.isCrystal) {
+            drawCrystal(f.x, f.y, f.r, f.rotation, f.opacity);
+          } else {
+            drawDot(f.x, f.y, f.r, f.opacity);
+          }
+        }
+
+        rafId = window.requestAnimationFrame(tick);
+      }
+
+      function start() {
+        if (rafId !== null) return;
+        lastTime = 0;
+        rafId = window.requestAnimationFrame(tick);
+      }
+
+      function stop() {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      resize();
+      initFlakes();
+      start();
+
+      window.addEventListener('resize', () => {
+        resize();
+        initFlakes();
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stop();
+        } else {
+          start();
+        }
+      });
+    })();
+  </script>
+{%- endif -%}
