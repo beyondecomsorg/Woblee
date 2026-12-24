@@ -1246,9 +1246,64 @@
         "explore_color": "#ffffff"
       }
     },
+    "marketplace_availability": {
+      "type": "marketplace-availability",
+      "blocks": {
+        "marketplace_amazon": {
+          "type": "marketplace",
+          "settings": {
+            "title": "Amazon",
+            "preset_logo": "amazon",
+            "custom_logo": "shopify://shop_images/Amazon_Wordmark_on_White-1.png",
+            "link": "",
+            "open_new_tab": true
+          }
+        },
+        "marketplace_flipkart": {
+          "type": "marketplace",
+          "settings": {
+            "title": "Flipkart",
+            "preset_logo": "flipkart",
+            "custom_logo": "shopify://shop_images/Flipkart_Logo_on_White_Background-2.png",
+            "link": "",
+            "open_new_tab": true
+          }
+        },
+        "marketplace_meesho": {
+          "type": "marketplace",
+          "settings": {
+            "title": "Myntra",
+            "preset_logo": "custom",
+            "custom_logo": "shopify://shop_images/Myntra_Multicolor_Ribbon_Logo-3.png",
+            "link": "",
+            "open_new_tab": true
+          }
+        }
+      },
+      "block_order": [
+        "marketplace_amazon",
+        "marketplace_flipkart",
+        "marketplace_meesho"
+      ],
+      "settings": {
+        "heading": "Also Available On",
+        "subheading": "",
+        "heading_color": "#0c4168",
+        "heading_size_desktop": 40,
+        "heading_size_mobile": 24,
+        "card_background": "#ffffff",
+        "card_border_color": "#0c41681f",
+        "card_hover_border": "#0c416847",
+        "card_border_radius": 8,
+        "background_color": "#ffffff",
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 52,
+        "padding_top_mobile": 24,
+        "padding_bottom_mobile": 32
+      }
+    },
     "grid_section_home_PhPMpC": {
       "type": "grid-section-home",
-      "disabled": true,
       "blocks": {
         "image_card_GLW9gf": {
           "type": "image_card",
@@ -1313,6 +1368,7 @@
         "image_card_zwbwJE",
         "image_card_Xy8bEM"
       ],
+      "disabled": true,
       "name": "Lifestyle Grid (2x2)",
       "settings": {
         "heading": "",
@@ -2006,62 +2062,6 @@
         "layout_gap": 40
       }
     },
-    "marketplace_availability": {
-      "type": "marketplace-availability",
-      "blocks": {
-        "marketplace_amazon": {
-          "type": "marketplace",
-          "settings": {
-            "title": "Amazon",
-            "preset_logo": "amazon",
-            "custom_logo": "shopify://shop_images/Amazon_Wordmark_on_White-1.png",
-            "link": "",
-            "open_new_tab": true
-          }
-        },
-        "marketplace_flipkart": {
-          "type": "marketplace",
-          "settings": {
-            "title": "Flipkart",
-            "preset_logo": "flipkart",
-            "custom_logo": "shopify://shop_images/Flipkart_Logo_on_White_Background-2.png",
-            "link": "",
-            "open_new_tab": true
-          }
-        },
-        "marketplace_meesho": {
-          "type": "marketplace",
-          "settings": {
-            "title": "Myntra",
-            "preset_logo": "custom",
-            "custom_logo": "shopify://shop_images/Myntra_Multicolor_Ribbon_Logo-3.png",
-            "link": "",
-            "open_new_tab": true
-          }
-        }
-      },
-      "block_order": [
-        "marketplace_amazon",
-        "marketplace_flipkart",
-        "marketplace_meesho"
-      ],
-      "settings": {
-        "heading": "Also Available On",
-        "subheading": "",
-        "heading_color": "#0c4168",
-        "heading_size_desktop": 40,
-        "heading_size_mobile": 24,
-        "card_background": "#ffffff",
-        "card_border_color": "#0c41681f",
-        "card_hover_border": "#0c416847",
-        "card_border_radius": 8,
-        "background_color": "#ffffff",
-        "padding_top_desktop": 40,
-        "padding_bottom_desktop": 52,
-        "padding_top_mobile": 24,
-        "padding_bottom_mobile": 32
-      }
-    },
     "usp_marquee_strip": {
       "type": "promotion-marquee",
       "blocks": {
@@ -2369,7 +2369,6 @@
   "order": [
     "custom_hero_section_jrfcFp",
     "product_list_aak7xm",
-    "marketplace_availability",
     "marquee_izzYrQ",
     "custom_editorial_CCz9Yx",
     "collection_carousel_pro_pAhcyP",
@@ -2377,6 +2376,7 @@
     "custom_category_icons_fa4BTq",
     "video_banner_JUrcTL",
     "custom_editorial_seaction_mHFt7p",
+    "marketplace_availability",
     "grid_section_home_PhPMpC",
     "custom_category_grid_dyNMWU",
     "custom_bottom_bar_966ULH",
