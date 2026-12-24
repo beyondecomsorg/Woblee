@@ -320,6 +320,7 @@
         },
         "slide_B6rmj8": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Why_Our_Tees_Feel_Better_24d2abd1-9261-40c5-a021-b7ea0443268a.png",
             "image_focal_point": "center center",
