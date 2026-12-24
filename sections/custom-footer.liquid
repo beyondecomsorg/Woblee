@@ -478,9 +478,10 @@
 
     <div class="custom-footer__bottom-inner page-width">
       <div class="custom-footer__copyright-wrap">
-        {% if section.settings.footer_logo != blank %}
+        {%- assign active_footer_logo = settings.logo | default: section.settings.footer_logo -%}
+        {% if active_footer_logo != blank %}
           {{
-            section.settings.footer_logo
+            active_footer_logo
             | image_url: width: 200
             | image_tag: loading: 'lazy', class: 'custom-footer__bottom-logo', alt: shop.name
           }}

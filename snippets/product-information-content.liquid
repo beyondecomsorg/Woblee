@@ -1002,25 +1002,31 @@ function openModal(title, content) {
     .product-information:not(.quick-add-modal__content .product-information) .product-information__media {
       grid-column: 1 / -1;
       grid-row: 1;
+    }
+
+    body.template-product #MainContent,
+    body.template-product #MainContent > .shopify-section:first-child,
+    .template-product #MainContent .product-information,
+    .template-product #MainContent .product-information .product-information__grid,
+    .product-information:not(.quick-add-modal__content .product-information) .product-information__media,
+    .template-product #MainContent .product-information :is(media-gallery, slideshow-component, slideshow-container, slideshow-slides, slideshow-slide, .product-media-container, .product-media) {
       padding-top: 0 !important;
       margin-top: 0 !important;
       padding-inline: 0 !important;
       margin-inline: 0 !important;
-      width: 100% !important;
-    }
-
-    .template-product #MainContent .product-information {
-      padding-top: 0 !important;
-      margin-top: 0 !important;
-      padding-inline: 0 !important;
     }
 
     .template-product #MainContent .product-information :is(media-gallery, slideshow-component, slideshow-container, slideshow-slides) {
-      padding-top: 0 !important;
-      margin-top: 0 !important;
-      padding-inline: 0 !important;
-      margin-inline: 0 !important;
       width: 100% !important;
+      height: auto !important;
+      aspect-ratio: auto !important;
+    }
+
+    .template-product #MainContent .product-information .product-media img {
+      display: block !important;
+      width: 100% !important;
+      height: auto !important;
+      object-fit: cover !important;
     }
 
     .product-information:not(.quick-add-modal__content .product-information) .product-details {
