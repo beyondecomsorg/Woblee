@@ -42,6 +42,7 @@
   </header>
 
   <div class="woblee-locator__container woblee-locator__content">
+    {% comment %}
     <section class="woblee-locator__details" aria-labelledby="locator-store-{{ section.id }}">
       <div class="woblee-locator__visit">
         <h2 id="locator-store-{{ section.id }}">{{ store_name }}</h2>
@@ -84,6 +85,7 @@
         {%- endif -%}
       </div>
     </section>
+    {% endcomment %}
 
     <section class="woblee-locator__map" aria-labelledby="locator-map-{{ section.id }}">
       <div class="woblee-locator__map-header">
@@ -121,6 +123,7 @@
       </ul>
     </section>
 
+    {% comment %}
     {%- if section.blocks.size > 0 -%}
       <section class="woblee-locator__stores" aria-labelledby="locator-stores-{{ section.id }}">
         <h2 id="locator-stores-{{ section.id }}">Other Stores</h2>
@@ -156,6 +159,7 @@
         </div>
       </section>
     {%- endif -%}
+    {% endcomment %}
   </div>
 </div>
 
