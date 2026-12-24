@@ -1004,16 +1004,23 @@ function openModal(title, content) {
       grid-row: 1;
       padding-top: 0 !important;
       margin-top: 0 !important;
+      padding-inline: 0 !important;
+      margin-inline: 0 !important;
+      width: 100% !important;
     }
 
     .template-product #MainContent .product-information {
       padding-top: 0 !important;
       margin-top: 0 !important;
+      padding-inline: 0 !important;
     }
 
-    .template-product #MainContent .product-information :is(media-gallery, slideshow-component) {
+    .template-product #MainContent .product-information :is(media-gallery, slideshow-component, slideshow-container, slideshow-slides) {
       padding-top: 0 !important;
       margin-top: 0 !important;
+      padding-inline: 0 !important;
+      margin-inline: 0 !important;
+      width: 100% !important;
     }
 
     .product-information:not(.quick-add-modal__content .product-information) .product-details {
