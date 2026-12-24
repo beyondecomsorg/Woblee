@@ -1,8 +1,61 @@
 
 
-{% capture children %}
+{% capture raw_children %}
   {% content_for 'blocks' %}
 {% endcapture %}
+
+{%- if template.name == 'product' and raw_children contains 'jdgm-review-widget' -%}
+  {% capture children %}
+    <details class="pdp-reviews-dropdown">
+      <summary class="pdp-reviews-dropdown__summary">
+        <span class="pdp-reviews-dropdown__title">CUSTOMER REVIEWS</span>
+        <span class="pdp-reviews-dropdown__arrow" aria-hidden="true">
+          {{- 'icon-caret.svg' | inline_asset_content -}}
+        </span>
+      </summary>
+      <div class="pdp-reviews-dropdown__body">
+        {{ raw_children }}
+      </div>
+    </details>
+
+    <style>
+      .pdp-reviews-dropdown {
+        width: 100%;
+        border-top: 1px solid #e2e8f0;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .pdp-reviews-dropdown__summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 4px;
+        cursor: pointer;
+        list-style: none;
+        font-weight: 700;
+        font-size: 16px;
+        color: #0c4168;
+        letter-spacing: 0.4px;
+      }
+      .pdp-reviews-dropdown__summary::-webkit-details-marker {
+        display: none;
+      }
+      .pdp-reviews-dropdown__arrow {
+        display: inline-flex;
+        width: 16px;
+        height: 16px;
+        transition: transform 0.2s ease;
+      }
+      .pdp-reviews-dropdown[open] .pdp-reviews-dropdown__arrow {
+        transform: rotate(180deg);
+      }
+      .pdp-reviews-dropdown__body {
+        padding-bottom: 16px;
+      }
+    </style>
+  {% endcapture %}
+{%- else -%}
+  {% assign children = raw_children %}
+{%- endif -%}
 
 {% render 'section', section: section, children: children %}
 

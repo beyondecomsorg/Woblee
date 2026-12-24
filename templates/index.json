@@ -1247,6 +1247,7 @@
     },
     "grid_section_home_PhPMpC": {
       "type": "grid-section-home",
+      "disabled": true,
       "blocks": {
         "image_card_GLW9gf": {
           "type": "image_card",
@@ -2367,6 +2368,7 @@
   "order": [
     "custom_hero_section_jrfcFp",
     "product_list_aak7xm",
+    "marketplace_availability",
     "marquee_izzYrQ",
     "custom_editorial_CCz9Yx",
     "collection_carousel_pro_pAhcyP",
@@ -2382,7 +2384,6 @@
     "section_2_BrdHkP",
     "rotating_text_X4Hpjk",
     "tab_section_PXmk7b",
-    "marketplace_availability",
     "usp_marquee_strip",
     "17800675107a00a753",
     "1788170817aeb34265",

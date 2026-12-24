@@ -1002,6 +1002,18 @@ function openModal(title, content) {
     .product-information:not(.quick-add-modal__content .product-information) .product-information__media {
       grid-column: 1 / -1;
       grid-row: 1;
+      padding-top: 0 !important;
+      margin-top: 0 !important;
+    }
+
+    .template-product #MainContent .product-information {
+      padding-top: 0 !important;
+      margin-top: 0 !important;
+    }
+
+    .template-product #MainContent .product-information :is(media-gallery, slideshow-component) {
+      padding-top: 0 !important;
+      margin-top: 0 !important;
     }
 
     .product-information:not(.quick-add-modal__content .product-information) .product-details {
@@ -1014,6 +1026,49 @@ function openModal(title, content) {
       grid-row: 3;
       margin-top: 0px;
     }
+  }
+
+  .template-product #MainContent .product-information .product-details .text-block h1 {
+    margin-top: 16px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .template-product #MainContent .product-information .product-details .group-block {
+    padding-inline: 0 !important;
+    margin-top: 0 !important;
+  }
+
+  .template-product #MainContent .product-information .product-details > .group-block > .group-block-content {
+    gap: 16px !important;
+    margin-top: 0 !important;
+  }
+
+  .template-product #MainContent .product-information .product-details .group-block-content.layout-panel-flex--column {
+    gap: 12px !important;
+    margin-top: 0 !important;
+  }
+
+  .template-product #MainContent .product-information .product-details .group-block-content.layout-panel-flex--row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    margin-top: 0 !important;
+    padding-inline: 0 !important;
+  }
+
+  .template-product #MainContent .product-information .product-details product-price {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .template-product #MainContent .product-information .product-details :is(.price__sale, .price__regular) {
+    display: inline-flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   /* Desktop styles */

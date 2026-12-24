@@ -51,7 +51,7 @@
             "custom_width_mobile": 100,
             "height": "fit",
             "details_position": "flex-start",
-            "gap": 40,
+            "gap": 16,
             "sticky_details_desktop": true,
             "inherit_color_scheme": true,
             "color_scheme": "",
@@ -62,7 +62,7 @@
             "border_width": 1,
             "border_opacity": 100,
             "border_radius": 0,
-            "padding-block-start": 40,
+            "padding-block-start": 20,
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0,
@@ -112,6 +112,7 @@
                 "group_reviews_header": {
                   "type": "group",
                   "name": "Reviews Header",
+                  "disabled": true,
                   "settings": {
                     "content_direction": "row",
                     "vertical_on_mobile": false,
@@ -280,8 +281,8 @@
                 "variant_style": "buttons",
                 "show_swatches": true,
                 "alignment": "left",
-                "padding-block-start": 16,
-                "padding-block-end": 16,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
               },
@@ -348,6 +349,7 @@
             "pdp_items_remaining_banner": {
               "type": "pdp-items-remaining-banner",
               "name": "Items Remaining Urgency",
+              "disabled": true,
               "settings": {
                 "prefix_text": "Hurry up!",
                 "highlight_text": "Only few left",
@@ -385,6 +387,7 @@
             "pdp_product_benefits": {
               "type": "_pdp-product-benefits",
               "name": "Product benefits",
+              "disabled": true,
               "settings": {},
               "blocks": {
                 "cash-on-delivery": {
@@ -678,6 +681,7 @@
     },
     "feature_gift_pdp_38caQd": {
       "type": "feature-gift-pdp",
+      "disabled": true,
       "blocks": {
         "feature_item_VCJ7mR": {
           "type": "feature_item",
@@ -784,6 +788,7 @@
     },
     "custom_bottom_bar_ABkAHw": {
       "type": "custom-bottom-bar",
+      "disabled": true,
       "blocks": {
         "feature_9QpgQx": {
           "type": "feature",

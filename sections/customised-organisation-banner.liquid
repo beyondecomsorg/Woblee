@@ -55,7 +55,16 @@
         aria-haspopup="dialog"
         aria-controls="org-enquiry-modal-{{ section.id }}"
       >
-        Design for your Team <span aria-hidden="true">-&gt;</span>
+        <span>Design for your Team</span>
+        <svg class="org-banner-trigger__arrow" width="18" height="18" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path
+            d="M1 7H13M13 7L7 1M13 7L7 13"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
       </button>
     </div>
   </div>
@@ -340,10 +349,10 @@
   }
 
   #customised-org-banner-{{ section.id }} .org-banner-trigger {
-    display: grid;
-    grid-auto-flow: column;
-    place-content: center;
-    gap: 0.25em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     width: 100%;
     min-height: max(44px, 4.75cqw);
     padding: 0.4em 0.65em;
@@ -355,8 +364,17 @@
     cursor: pointer;
   }
 
+  #customised-org-banner-{{ section.id }} .org-banner-trigger__arrow {
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+  }
+
   #customised-org-banner-{{ section.id }} .org-banner-trigger:hover {
     background: #f0f7fa;
+  }
+
+  #customised-org-banner-{{ section.id }} .org-banner-trigger:hover .org-banner-trigger__arrow {
+    transform: translateX(4px);
   }
 
   #customised-org-banner-{{ section.id }} .org-banner-trigger:focus-visible {

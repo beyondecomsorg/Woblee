@@ -2,6 +2,10 @@
 {%- liquid
   assign qv_product = closest.product | default: product
   assign qv_design_details = qv_product.metafields.custom.technique
+  assign qv_fg_images = qv_product.metafields.custom.product_features_images.value
+  assign qv_fg_headings = qv_product.metafields.custom.product_features_text.value
+  assign qv_fg_subheadings = qv_product.metafields.custom.product_features_subheading.value
+  assign qv_fg_paragraphs = qv_product.metafields.custom.product_features_paragraph.value
   assign qv_wash_care = block.settings.wash_care
 
   assign qv_has_overview = false
@@ -10,7 +14,7 @@
   endif
 
   assign qv_has_design = false
-  if qv_design_details != blank
+  if qv_design_details != blank or qv_fg_headings != blank and qv_fg_headings.size > 0
     assign qv_has_design = true
   endif
 
@@ -54,7 +58,49 @@
           </span>
         </summary>
         <div class="details-content">
-          {{ qv_design_details | metafield_tag }}
+          {% if qv_design_details != blank %}
+            <div class="pdp-design-technique">{{ qv_design_details | metafield_tag }}</div>
+          {% endif %}
+          {% if qv_fg_headings != blank and qv_fg_headings.size > 0 %}
+            <div class="pdp-design-features-list">
+              {% for heading in qv_fg_headings %}
+                {%- assign i = forloop.index0 -%}
+                {%- assign fg_image = nil -%}
+                {%- for img in qv_fg_images -%}
+                  {%- if forloop.index0 == i -%}
+                    {%- assign fg_image = img -%}
+                    {%- break -%}
+                  {%- endif -%}
+                {%- endfor -%}
+                {%- assign fg_subheading = qv_fg_subheadings[i] -%}
+                {%- assign fg_paragraph = qv_fg_paragraphs[i] -%}
+                <div class="pdp-design-feature-item" style="display:flex;gap:12px;align-items:flex-start;margin-top:12px;">
+                  {% if fg_image != blank %}
+                    <div style="width:48px;height:48px;flex-shrink:0;overflow:hidden;">
+                      {% if fg_image.image %}
+                        <img src="{{ fg_image.image | image_url: width: 150 }}" alt="{{ heading | escape }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+                      {% elsif fg_image.url %}
+                        <img src="{{ fg_image.url }}" alt="{{ heading | escape }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+                      {% else %}
+                        <img src="{{ fg_image | image_url: width: 150 }}" alt="{{ heading | escape }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                  <div>
+                    {% if heading != blank %}
+                      <div style="font-weight:700;color:#0c4168;font-size:13px;text-transform:uppercase;">{{ heading }}</div>
+                    {% endif %}
+                    {% if fg_subheading != blank %}
+                      <div style="font-weight:600;color:#0c4168;font-size:12px;">{{ fg_subheading }}</div>
+                    {% endif %}
+                    {% if fg_paragraph != blank %}
+                      <div style="font-size:13px;color:#444;margin-top:2px;">{{ fg_paragraph }}</div>
+                    {% endif %}
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
         </div>
       </details>
     {%- endcapture -%}
