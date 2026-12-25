@@ -528,6 +528,35 @@
     border-bottom: 1px solid #e2e8f0 !important;
     margin-bottom: 8px !important;
   }
+
+  /*
+   * Keep the drawer grid and thumbnail in sync at every phone width.
+   * The base cart grid can make its first track smaller than the drawer's
+   * fixed 60px thumbnail, which causes the thumbnail to overlap the title on
+   * compact phones (especially 320px and narrower viewports).
+   */
+  .cart-drawer .cart-items__table-row,
+  .cart-drawer .cart-items__table-row--full-width-variants {
+    grid-template-columns: clamp(2.5rem, 22cqi, 60px) minmax(0, 1fr) minmax(4.5rem, auto) !important;
+    column-gap: clamp(8px, 3cqi, 12px) !important;
+  }
+
+  .cart-drawer .cart-items__details,
+  .cart-drawer .cart-items__product-info,
+  .cart-drawer .cart-items__title,
+  .cart-drawer .cart-items__unit-price-wrapper,
+  .cart-drawer .cart-items__price {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .cart-drawer .cart-items__title,
+  .cart-drawer .cart-items__variants,
+  .cart-drawer .cart-items__properties {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
   .cart-drawer .cart-items__table-row:has(+ .cart-items__nested-line) {
     border-bottom: none !important;
     margin-bottom: 0 !important;
@@ -538,12 +567,14 @@
     padding-bottom: 4px !important;
   }
   .cart-drawer .cart-items__media {
-    width: 60px !important;
+    width: 100% !important;
     max-width: 60px !important;
-    flex: 0 0 60px !important;
+    min-width: 0 !important;
+    flex: 0 1 60px !important;
   }
   .cart-drawer .cart-items__media-container {
-    width: 60px !important;
+    width: 100% !important;
+    max-width: 60px !important;
     aspect-ratio: 3 / 4 !important;
     height: auto !important;
     border-radius: 4px !important;
@@ -599,6 +630,8 @@
     display: flex !important;
     align-items: center !important;
     gap: 8px !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
   }
   .cart-drawer .quantity-selector {
     border: 1px solid #e2e8f0 !important;
@@ -648,6 +681,34 @@
     border: none !important;
     cursor: pointer !important;
     margin-left: 2px !important;
+  }
+
+  @media screen and (max-width: 359px) {
+    .cart-drawer .cart-items__table-row,
+    .cart-drawer .cart-items__table-row--full-width-variants {
+      grid-template-columns: clamp(2.5rem, 22cqi, 52px) minmax(0, 1fr) minmax(4rem, auto) !important;
+      column-gap: 8px !important;
+    }
+
+    .cart-drawer .cart-items__media-container {
+      aspect-ratio: 1 / 1.2 !important;
+    }
+
+    .cart-drawer .quantity-selector {
+      width: 76px !important;
+    }
+
+    .cart-drawer .quantity-selector button {
+      width: 22px !important;
+    }
+
+    .cart-drawer .quantity-selector input {
+      width: 26px !important;
+    }
+
+    .cart-drawer .cart-items__quantity-controls {
+      gap: 4px !important;
+    }
   }
   .cart-drawer .cart-items__remove svg {
     width: 14px !important;
