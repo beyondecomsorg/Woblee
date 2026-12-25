@@ -217,7 +217,11 @@ margin-top: 0 !important;
   outline-offset: 3px;
 }
 
-.woblee-locator__map { overflow: hidden; }
+.woblee-locator__map {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
 
 .woblee-locator__map-header {
   display: flex;
@@ -234,11 +238,21 @@ margin-top: 0 !important;
 
 .woblee-locator__map iframe {
   display: block;
-  width: 100%;
+  width: 100% !important;
+  min-width: 100%;
+  max-width: none;
+  box-sizing: border-box;
   height: clamp(19rem, 47vw, 32rem);
   border: 0;
   border-top: 1px solid var(--locator-line);
   background: var(--locator-tint);
+}
+
+/* Keep the Google embed viewport the same width as the locator card. */
+.woblee-locator__map > iframe {
+  display: block;
+  inline-size: 100% !important;
+  block-size: clamp(22rem, 58vw, 36rem);
 }
 
 .woblee-locator :is(.woblee-locator__gallery-grid, .woblee-locator__store-grid) {
@@ -323,6 +337,10 @@ margin-top: 0 !important;
 
 @media (max-width: 419px) {
   .woblee-locator__gallery-grid { grid-template-columns: minmax(0, 1fr); }
+
+  .woblee-locator__map > iframe {
+    block-size: 24rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
