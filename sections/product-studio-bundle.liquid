@@ -1,0 +1,19 @@
+{%- comment -%}
+  Fetched by assets/product-studio.js through the product recommendations URL.
+  Not meant to be added to a template, so it has no preset.
+{%- endcomment -%}
+{%- if recommendations.performed -%}
+  {%- for item in recommendations.products -%}
+    {%- if item.available -%}
+      {%- render 'product-studio-bundle-row', item: item -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product studio bundle",
+  "enabled_on": { "templates": ["product"] },
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,47 @@
+{%- doc -%}
+  One "bought together" product for the product-studio section.
+
+  @param {object} item - The suggested product
+{%- enddoc -%}
+
+{%- assign first_variant = item.selected_or_first_available_variant -%}
+<div class="pds__bundle-row" data-pds-bundle-row>
+  <input
+    type="checkbox"
+    class="pds__bundle-check"
+    aria-label="Add {{ item.title | escape }} to your order"
+    {% if item.has_only_default_variant %}
+      data-variant-id="{{ first_variant.id }}"
+      data-price="{{ first_variant.price }}"
+    {% endif %}
+  >
+  {%- if item.featured_image -%}
+    {{
+      item.featured_image
+      | image_url: width: 168
+      | image_tag: loading: 'lazy', alt: '', widths: '56, 112, 168', sizes: '56px'
+    }}
+  {%- else -%}
+    <span></span>
+  {%- endif -%}
+  <div class="pds__bundle-info">
+    <a href="{{ item.url }}">{{ item.title | escape }}</a>
+    <span>
+      {{ item.price | money }}
+      {%- if item.compare_at_price > item.price %} <s>{{ item.compare_at_price | money }}</s>{% endif -%}
+    </span>
+    {%- unless item.has_only_default_variant -%}
+      <select aria-label="Choose an option for {{ item.title | escape }}">
+        <option value="">Choose option</option>
+        {%- for variant in item.variants -%}
+          {%- if variant.available -%}
+            <option value="{{ variant.id }}" data-price="{{ variant.price }}">
+              {{- variant.title | escape -}}
+              {%- if item.price_varies %} · {{ variant.price | money | strip_html }}{% endif -%}
+            </option>
+          {%- endif -%}
+        {%- endfor -%}
+      </select>
+    {%- endunless -%}
+  </div>
+</div>

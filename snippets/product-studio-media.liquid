@@ -1,0 +1,40 @@
+{%- doc -%}
+  One gallery item for the product-studio section.
+
+  @param {object} media - Product media
+  @param {boolean} eager - Whether to load the image immediately
+  @param {string} title - Product title, used as the alt text fallback
+{%- enddoc -%}
+
+{%- assign alt = media.alt | default: title -%}
+<div class="pds__media" data-media-id="{{ media.id }}">
+  {%- case media.media_type -%}
+    {%- when 'image' -%}
+      {%- liquid
+        assign loading = 'lazy'
+        assign priority = 'auto'
+        if eager
+          assign loading = 'eager'
+          assign priority = 'high'
+        endif
+      -%}
+      <button type="button" data-pds-zoom="{{ media | image_url: width: 2400 }}" aria-label="Zoom image: {{ alt | escape }}">
+        {{
+          media
+          | image_url: width: 1600
+          | image_tag:
+            loading: loading,
+            fetchpriority: priority,
+            alt: alt,
+            widths: '360, 540, 720, 900, 1200, 1600',
+            sizes: '(min-width: 990px) 33vw, (min-width: 750px) 60vw, 100vw'
+        }}
+      </button>
+    {%- when 'video' -%}
+      {{ media | video_tag: controls: true, muted: true, playsinline: true, preload: 'metadata' }}
+    {%- when 'external_video' -%}
+      {{ media | external_video_tag: loading: 'lazy' }}
+    {%- else -%}
+      {{ media | media_tag }}
+  {%- endcase -%}
+</div>

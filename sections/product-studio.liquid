@@ -1,0 +1,1461 @@
+{%- comment -%}
+  Product studio: card-based product page used by templates/product.studio.json.
+  Self-contained on purpose: it shares the theme's cart events, size chart dialog
+  and wishlist snippet, but none of the product-information styles.
+{%- endcomment -%}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign form_id = 'ProductStudioForm-' | append: section.id
+
+  assign size_chart_cm = ''
+  assign size_chart_inches = ''
+  if product.metafields.custom.size_chart != blank
+    assign size_chart_cm = product.metafields.custom.size_chart | image_url: width: 1400
+  endif
+  if product.metafields.custom.size_chart_inches != blank
+    assign size_chart_inches = product.metafields.custom.size_chart_inches | image_url: width: 1400
+  endif
+-%}
+
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
+
+<product-studio
+  class="pds"
+  style="--pds-accent: {{ section.settings.accent }}; --pds-accent-text: {{ section.settings.accent_text }}; --pds-canvas: {{ section.settings.canvas }};"
+  data-product-id="{{ product.id }}"
+  data-section-id="{{ section.id }}"
+  data-cart-total="{{ cart.total_price }}"
+  data-money-format="{{ shop.money_format | strip_html | escape }}"
+  data-text-add="{{ 'products.product.add_to_cart' | t | escape }}"
+  data-text-sold-out="{{ 'products.product.sold_out' | t | escape }}"
+  data-text-unavailable="{{ 'products.product.unavailable' | t | escape }}"
+>
+  <script type="application/json" data-pds-variants>
+    [
+      {%- for variant in product.variants -%}
+        {
+          "id": {{ variant.id }},
+          "options": {{ variant.options | json }},
+          "available": {{ variant.available }},
+          "price": {{ variant.price }},
+          "priceText": {{ variant.price | money | strip_html | json }},
+          "compare": {{ variant.compare_at_price | default: 0 }},
+          "compareText": {% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | strip_html | json }}{% else %}null{% endif %},
+          "mediaId": {{ variant.featured_media.id | json }}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  </script>
+
+  <div class="pds__layout{% if product.media.size == 0 %} pds__layout--no-media{% endif %}">
+    {%- if product.media.size > 0 -%}
+      <div class="pds__gallery-wrap">
+        <div
+          class="pds__gallery{% if product.media.size == 1 %} pds__gallery--single{% endif %}"
+          data-pds-gallery
+          role="group"
+          aria-label="{{ product.title | escape }} images"
+          tabindex="0"
+        >
+          {%- if current_variant.featured_media -%}
+            {%- assign first_media = current_variant.featured_media -%}
+          {%- else -%}
+            {%- assign first_media = product.featured_media -%}
+          {%- endif -%}
+          {%- render 'product-studio-media', media: first_media, eager: true, title: product.title -%}
+          {%- for media in product.media -%}
+            {%- if media.id != first_media.id -%}
+              {%- render 'product-studio-media', media: media, eager: false, title: product.title -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        {%- if product.media.size > 1 -%}
+          <div class="pds__carousel-ui" aria-hidden="true">
+            <span class="pds__carousel-count"><span data-pds-slide>1</span> / {{ product.media.size }}</span>
+            <span class="pds__carousel-bar"><span data-pds-progress></span></span>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="pds__sidebar">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'buy' -%}
+            <div class="pds__card" {{ block.shopify_attributes }}>
+              <div class="pds__head">
+                <h1 class="pds__title">{{ product.title | escape }}</h1>
+                <div class="pds__tools">
+                  {%- render 'hulkapps-wishlist-product-btn', product: product -%}
+                  {%- if block.settings.show_share -%}
+                    <button
+                      type="button"
+                      class="pds__icon-btn"
+                      data-pds-share
+                      data-url="{{ shop.url }}{{ product.url }}"
+                      data-title="{{ product.title | escape }}"
+                      aria-label="Share this product"
+                    >
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.4 10.7 7.2-4.3M8.4 13.3l7.2 4.3"/></svg>
+                    </button>
+                  {%- endif -%}
+                </div>
+              </div>
+
+              {%- liquid
+                assign rating = product.metafields.reviews.rating.value.rating
+                assign rating_max = product.metafields.reviews.rating.value.scale_max | default: 5
+                assign rating_count = product.metafields.reviews.rating_count.value
+              -%}
+              {%- if rating != blank and rating_count > 0 -%}
+                {%- assign rating_percent = rating | times: 100.0 | divided_by: rating_max -%}
+                <p class="pds__rating">
+                  <span class="pds__stars" style="--pds-rating: {{ rating_percent }}%;" aria-hidden="true">★★★★★</span>
+                  <span>
+                    <span class="visually-hidden">Rated {{ rating }} out of {{ rating_max }},</span>
+                    {{ rating_count }}
+                    {{ rating_count | pluralize: 'review', 'reviews' }}
+                  </span>
+                </p>
+              {%- endif -%}
+
+              <p class="pds__price">
+                <span class="visually-hidden">Price</span>
+                <span data-pds-price>{{ current_variant.price | money }}</span>
+                <s data-pds-compare {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}>
+                  {{- current_variant.compare_at_price | money -}}
+                </s>
+                <span class="pds__discount" data-pds-discount {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}>
+                  {%- if current_variant.compare_at_price > current_variant.price -%}
+                    {{- current_variant.compare_at_price | minus: current_variant.price | times: 100 | divided_by: current_variant.compare_at_price }}% off
+                  {%- endif -%}
+                </span>
+              </p>
+
+              {%- form 'product', product, id: form_id, class: 'pds__form', novalidate: 'novalidate' -%}
+                <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+                {%- unless product.has_only_default_variant -%}
+                  {%- for option in product.options_with_values -%}
+                    {%- liquid
+                      assign option_name = option.name | downcase
+                      assign is_size = false
+                      if option_name contains 'size'
+                        assign is_size = true
+                      endif
+                      assign preselect = true
+                      if is_size and option.values.size > 1 and product.selected_variant == blank
+                        assign preselect = false
+                      endif
+                      assign longest = 0
+                      for value in option.values
+                        if value.size > longest
+                          assign longest = value.size
+                        endif
+                      endfor
+                    -%}
+                    <fieldset
+                      class="pds__option{% if option.values.size == 1 %} pds__option--single{% endif %}{% if longest > 5 %} pds__option--wide{% endif %}"
+                      data-pds-option="{{ forloop.index0 }}"
+                      data-name="{{ option.name | escape }}"
+                    >
+                      <legend class="visually-hidden">{{ option.name | escape }}</legend>
+                      <div class="pds__row">
+                        <span class="pds__label" aria-hidden="true">
+                          {{- option.name | escape -}}
+                          {%- unless is_size and option.values.size > 1 %}<span class="pds__label-value" data-pds-option-value>{{ option.selected_value }}</span>{% endunless -%}
+                        </span>
+                        {%- if is_size and size_chart_cm != '' or is_size and size_chart_inches != '' -%}
+                          <button
+                            type="button"
+                            class="variant-option__size-chart-btn pds__link"
+                            aria-haspopup="dialog"
+                            aria-controls="size-chart-dialog"
+                            data-size-chart-url="{{ size_chart_cm | default: size_chart_inches }}"
+                            data-size-chart-cm="{{ size_chart_cm }}"
+                            data-size-chart-inches="{{ size_chart_inches }}"
+                          >
+                            Size guide
+                          </button>
+                        {%- endif -%}
+                      </div>
+                      <div class="pds__pills">
+                        {%- for value in option.values -%}
+                          <label class="pds__pill">
+                            <input
+                              type="radio"
+                              name="pds-{{ section.id }}-{{ option.position }}"
+                              value="{{ value | escape }}"
+                              {% if preselect and option.selected_value == value %}
+                                checked
+                              {% endif %}
+                            >
+                            <span>
+                              {%- if value.swatch -%}
+                                {%- liquid
+                                  assign swatch_background = value.swatch.color
+                                  if value.swatch.image
+                                    assign swatch_url = value.swatch.image | image_url: width: 48
+                                    assign swatch_background = 'url(' | append: swatch_url | append: ')'
+                                  endif
+                                -%}
+                                <i class="pds__swatch" style="background: {{ swatch_background }} center / cover;"></i>
+                              {%- endif -%}
+                              {{- value | escape -}}
+                            </span>
+                          </label>
+                        {%- endfor -%}
+                      </div>
+                    </fieldset>
+                  {%- endfor -%}
+                {%- endunless -%}
+
+                {%- if block.settings.offer_minimum > 0 and block.settings.offer_reward != blank -%}
+                  {%- assign offer_minimum = block.settings.offer_minimum | times: 100 -%}
+                  <div class="pds__offer" data-pds-offer="{{ offer_minimum }}" data-reward="{{ block.settings.offer_reward | escape }}">
+                    <p data-pds-offer-text>Spend {{ offer_minimum | money }} to get {{ block.settings.offer_reward | escape }}</p>
+                    <span class="pds__offer-bar" aria-hidden="true"><span data-pds-offer-fill></span></span>
+                  </div>
+                {%- endif -%}
+
+                <p class="pds__error" data-pds-error role="alert" hidden></p>
+
+                <div class="pds__actions{% unless current_variant.available %} is-sold-out{% endunless %}">
+                  <label class="visually-hidden" for="{{ form_id }}-quantity">{{ 'products.product.quantity' | t }}</label>
+                  <div class="pds__quantity">
+                    <button type="button" data-pds-step="-1" aria-label="Decrease quantity">−</button>
+                    <input
+                      id="{{ form_id }}-quantity"
+                      type="number"
+                      name="quantity"
+                      inputmode="numeric"
+                      value="{{ current_variant.quantity_rule.min | default: 1 }}"
+                      min="{{ current_variant.quantity_rule.min | default: 1 }}"
+                      step="{{ current_variant.quantity_rule.increment | default: 1 }}"
+                      {% if current_variant.quantity_rule.max %}
+                        max="{{ current_variant.quantity_rule.max }}"
+                      {% endif %}
+                    >
+                    <button type="button" data-pds-step="1" aria-label="Increase quantity">+</button>
+                  </div>
+                  <button
+                    type="submit"
+                    class="pds__btn"
+                    data-pds-add
+                    {% unless current_variant.available %}
+                      disabled
+                    {% endunless %}
+                  >
+                    {%- if current_variant.available -%}
+                      {{ 'products.product.add_to_cart' | t }}
+                    {%- else -%}
+                      {{ 'products.product.sold_out' | t }}
+                    {%- endif -%}
+                  </button>
+                  {%- if block.settings.show_buy_now -%}
+                    <div class="pds__buy-now" data-pds-buy-now {% unless current_variant.available %}hidden{% endunless %}>
+                      <div data-pds-buy-now-content>{{ form | payment_button }}</div>
+                      <button type="button" class="pds__buy-guard" data-pds-buy-guard aria-label="Buy now" hidden></button>
+                    </div>
+                  {%- endif -%}
+                </div>
+                {%- if block.settings.note != blank -%}
+                  <p class="pds__note">{{ block.settings.note | escape }}</p>
+                {%- endif -%}
+                <p class="visually-hidden" role="status" data-pds-status></p>
+              {%- endform -%}
+
+              {%- liquid
+                assign fact_style = product.metafields.custom.style.value
+                assign fact_fabric = product.metafields.custom.fabric.value
+                assign fact_fit = product.metafields.custom.fit.value
+                assign facts_id = 'pds-fact-' | append: section.id
+                assign style_id = facts_id | append: '-style'
+                assign fabric_id = facts_id | append: '-fabric'
+                assign fit_id = facts_id | append: '-fit'
+              -%}
+              {%- if fact_style != blank or fact_fabric != blank or fact_fit != blank -%}
+                <div class="pds__facts">
+                  {%- if fact_style != blank -%}
+                    <button type="button" data-pds-open="{{ style_id }}" aria-haspopup="dialog">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3a2 2 0 0 0-2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2"/><path d="M12 7v3"/><path d="M12 10L4 16h16L12 10z"/></svg>
+                      Style
+                    </button>
+                  {%- endif -%}
+                  {%- if fact_fabric != blank -%}
+                    <button type="button" data-pds-open="{{ fabric_id }}" aria-haspopup="dialog">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16v16H4zM4 8h16M4 12h16M4 16h16M8 4v16M12 4v16M16 4v16"/></svg>
+                      Fabric
+                    </button>
+                  {%- endif -%}
+                  {%- if fact_fit != blank -%}
+                    <button type="button" data-pds-open="{{ fit_id }}" aria-haspopup="dialog">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 8v4M11 8v4M15 8v4"/></svg>
+                      Fit
+                    </button>
+                  {%- endif -%}
+                </div>
+                {%- if fact_style != blank -%}
+                  {%- render 'product-studio-fact', id: style_id, title: 'Style', text: fact_style, image: product.metafields.custom.style_image.value, alt: product.title -%}
+                {%- endif -%}
+                {%- if fact_fabric != blank -%}
+                  {%- render 'product-studio-fact', id: fabric_id, title: 'Fabric', text: fact_fabric, images: product.metafields.custom.fabric_images.value, alt: product.title -%}
+                {%- endif -%}
+                {%- if fact_fit != blank -%}
+                  {%- render 'product-studio-fact', id: fit_id, title: 'Fit', text: fact_fit, image: product.metafields.custom.fit_image.value, alt: product.title -%}
+                {%- endif -%}
+              {%- endif -%}
+            </div>
+
+          {%- when 'bundle' -%}
+            <div
+              class="pds__card"
+              data-pds-bundle
+              {% if block.settings.products.count == 0 or block.settings.products == blank %}
+                data-url="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&amp;limit={{ block.settings.limit }}&amp;section_id=product-studio-bundle&amp;intent=related"
+                hidden
+              {% endif %}
+              {{ block.shopify_attributes }}
+            >
+              <h2 class="pds__card-title">{{ block.settings.heading | escape }}</h2>
+              <div data-pds-bundle-rows>
+                {%- for item in block.settings.products limit: block.settings.limit -%}
+                  {%- if item.id != product.id and item.available -%}
+                    {%- render 'product-studio-bundle-row', item: item -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+              <div class="pds__bundle-total" data-pds-bundle-total hidden>
+                <p>
+                  <span data-pds-bundle-count></span>
+                  <strong data-pds-bundle-price></strong>
+                </p>
+                <button type="submit" form="{{ form_id }}" class="pds__btn" data-pds-bundle-add>Add all to cart</button>
+              </div>
+            </div>
+
+          {%- when 'info_tabs' -%}
+            {%- liquid
+              assign tabs_id = 'pds-tabs-' | append: block.id
+              assign tab_keys = ''
+              if product.description != blank
+                assign tab_keys = tab_keys | append: 'details,'
+              endif
+              if product.metafields.custom.technique != blank or product.metafields.custom.product_features_text.value != blank
+                assign tab_keys = tab_keys | append: 'design,'
+              endif
+              if block.settings.text_care != blank
+                assign tab_keys = tab_keys | append: 'care,'
+              endif
+              if block.settings.text_shipping != blank
+                assign tab_keys = tab_keys | append: 'shipping,'
+              endif
+              assign tab_keys = tab_keys | split: ','
+            -%}
+            {%- if tab_keys.size > 0 -%}
+              <div class="pds__tabs" {{ block.shopify_attributes }}>
+                <div class="pds__tablist" role="tablist" aria-label="Product information">
+                  {%- for key in tab_keys -%}
+                    {%- assign heading_key = 'heading_' | append: key -%}
+                    <button
+                      type="button"
+                      role="tab"
+                      id="{{ tabs_id }}-tab-{{ key }}"
+                      aria-controls="{{ tabs_id }}-panel-{{ key }}"
+                      aria-selected="{{ forloop.first }}"
+                      {% unless forloop.first %}
+                        tabindex="-1"
+                      {% endunless %}
+                    >
+                      {{- block.settings[heading_key] | escape -}}
+                    </button>
+                  {%- endfor -%}
+                </div>
+                {%- for key in tab_keys -%}
+                  <div
+                    class="pds__panel"
+                    role="tabpanel"
+                    id="{{ tabs_id }}-panel-{{ key }}"
+                    aria-labelledby="{{ tabs_id }}-tab-{{ key }}"
+                    tabindex="0"
+                    {% unless forloop.first %}
+                      hidden
+                    {% endunless %}
+                  >
+                    {%- case key -%}
+                      {%- when 'details' -%}
+                        {{ product.description }}
+                      {%- when 'design' -%}
+                        {%- render 'product-studio-design', product: product -%}
+                      {%- when 'care' -%}
+                        {{ block.settings.text_care }}
+                      {%- when 'shipping' -%}
+                        {{ block.settings.text_shipping }}
+                    {%- endcase -%}
+                  </div>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+
+          {%- when '@app' -%}
+            <div class="pds__card">{% render block %}</div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div class="pds__bar" data-pds-bar inert>
+    <p>
+      <strong data-pds-bar-price>{{ current_variant.price | money }}</strong>
+      <span data-pds-bar-option></span>
+    </p>
+    <button type="submit" form="{{ form_id }}" class="pds__btn" data-pds-bar-add {% unless current_variant.available %}disabled{% endunless %}>
+      {%- if current_variant.available -%}
+        {{ 'products.product.add_to_cart' | t }}
+      {%- else -%}
+        {{ 'products.product.sold_out' | t }}
+      {%- endif -%}
+    </button>
+  </div>
+
+  <dialog class="pds__zoom" data-pds-zoom-dialog aria-label="{{ product.title | escape }}">
+    <button type="button" data-pds-zoom-close aria-label="{{ 'accessibility.close_dialog' | t }}">×</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="1" height="1">
+  </dialog>
+</product-studio>
+
+<script src="{{ 'product-studio.js' | asset_url }}" type="module"></script>
+
+{% stylesheet %}
+  product-studio.pds {
+    display: block;
+    padding: 0 0 16px;
+    background: var(--pds-canvas);
+    color: var(--pds-accent);
+    font-family: var(--font-body--family);
+    font-size: 14px;
+    line-height: 1.4;
+    --pds-line: #d8d8d8;
+    --pds-muted: #5f6b7a;
+    --pds-text: #444;
+    --pds-hover: #32ff00;
+    --pds-error: #b42318;
+  }
+
+  .pds [hidden] {
+    display: none !important;
+  }
+
+  .pds :is(p, h1, h2, h3, fieldset) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .pds :is(button, input, select) {
+    font-family: inherit;
+    font-size: 14px;
+    border-radius: 0;
+  }
+
+  .pds__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  /* Gallery: swipe carousel on mobile, grid on desktop */
+  .pds__gallery-wrap {
+    min-width: 0;
+  }
+
+  .pds__gallery {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .pds__gallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pds__media {
+    flex: 0 0 100%;
+    overflow: hidden;
+    scroll-snap-align: start;
+    background: #f8fafc;
+  }
+
+  .pds__media :is(img, video, iframe, model-viewer) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0;
+  }
+
+  .pds__media :is(iframe, model-viewer) {
+    aspect-ratio: 3 / 4;
+  }
+
+  .pds__media > button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+
+  .pds__carousel-ui {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px 0;
+  }
+
+  .pds__carousel-bar,
+  .pds__offer-bar {
+    display: block;
+    flex: 1;
+    height: 2px;
+    overflow: hidden;
+    background: var(--pds-line);
+  }
+
+  .pds__carousel-bar span,
+  .pds__offer-bar span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--pds-accent);
+    transition: width 0.25s ease;
+  }
+
+  .pds__sidebar {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  /* Full-bleed on mobile with hairlines between groups; boxed cards on desktop */
+  .pds__card,
+  .pds__tabs {
+    border: 0 solid var(--pds-line);
+    border-bottom-width: 1px;
+    background: #fff;
+  }
+
+  .pds__card {
+    padding: 20px 16px;
+  }
+
+  /* Buy box */
+  .pds__head,
+  .pds__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .pds__head {
+    align-items: flex-start;
+  }
+
+  .pds .pds__title {
+    color: inherit;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .pds__tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    height: 29px;
+  }
+
+  .pds__icon-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-inline-end: -12px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .pds .pds__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    color: var(--pds-text);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .pds__price s {
+    color: var(--pds-muted);
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .pds__discount {
+    padding: 2px 8px;
+    background: #ecfdf5;
+    color: #15803d;
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+
+  .pds__form {
+    display: grid;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .pds__option {
+    min-width: 0;
+  }
+
+  .pds__label {
+    font-weight: 600;
+  }
+
+  .pds__label-value {
+    margin-inline-start: 8px;
+    color: var(--pds-muted);
+    font-weight: 400;
+  }
+
+  .pds .pds__link {
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+
+  .pds .pds__link:hover {
+    color: var(--pds-accent);
+    text-decoration-thickness: 2px;
+  }
+
+  /* The theme draws its own neon underline here */
+  .pds .pds__link::after {
+    content: none;
+  }
+
+  .pds__pills {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .pds__option--wide .pds__pills {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  }
+
+  .pds__option--single .pds__pills {
+    display: none;
+  }
+
+  .pds .pds__pill {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  /* Not .visually-hidden: the theme reveals that class on focus */
+  .pds .pds__pill input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .pds .pds__pill > span {
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 8px;
+    border: 1px solid var(--pds-line);
+    background: #fff;
+    color: var(--pds-accent) !important;
+    font-weight: 500;
+    text-align: center;
+    transition: border-color 0.15s ease;
+  }
+
+  .pds .pds__pill:hover > span {
+    border-color: var(--pds-accent);
+  }
+
+  .pds .pds__pill.is-sold-out > span {
+    color: #6b6b6b !important;
+    text-decoration: line-through;
+  }
+
+  .pds .pds__pill input:checked + span {
+    border-color: var(--pds-accent);
+    background: var(--pds-accent);
+    color: var(--pds-accent-text) !important;
+  }
+
+  .pds .pds__option.has-error .pds__pill > span {
+    border-color: var(--pds-error);
+  }
+
+  .pds__swatch {
+    width: 16px;
+    height: 16px;
+    border: 1px solid rgb(0 0 0 / 0.15);
+    border-radius: 50%;
+  }
+
+  .pds__quantity {
+    display: flex;
+    box-sizing: border-box;
+    height: 52px;
+    border: 1px solid var(--pds-line);
+  }
+
+  .pds__quantity :is(button, input) {
+    width: 40px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: center;
+  }
+
+  .pds__quantity button {
+    cursor: pointer;
+  }
+
+  .pds__quantity input {
+    border-inline: 1px solid var(--pds-line);
+    appearance: textfield;
+  }
+
+  .pds__quantity input::-webkit-inner-spin-button,
+  .pds__quantity input::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+  }
+
+  .pds__offer {
+    display: grid;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    text-align: center;
+  }
+
+  /* Style, fabric and fit */
+  .pds__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    grid-auto-flow: column;
+    margin-top: 16px;
+    border: 1px solid var(--pds-line);
+  }
+
+  .pds .pds__facts button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 8px;
+    border: 0;
+    background: #fff;
+    color: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .pds .pds__facts button + button {
+    border-inline-start: 1px solid var(--pds-line);
+  }
+
+  .pds .pds__facts button:hover {
+    background: #f8fafc;
+  }
+
+  .pds .pds__facts button:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .pds__drawer {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 85dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #fff;
+    color: var(--pds-text);
+    overscroll-behavior: contain;
+  }
+
+  .pds__drawer[open] {
+    animation: pds-sheet 0.25s ease;
+  }
+
+  .pds__drawer::backdrop {
+    background: rgb(0 0 0 / 0.5);
+  }
+
+  html:has(.pds__drawer[open], .pds__zoom[open]) {
+    overflow: hidden;
+  }
+
+  @keyframes pds-sheet {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes pds-drawer {
+    from {
+      transform: translateX(100%);
+    }
+  }
+
+  .pds__drawer-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 8px 8px 16px;
+    border-bottom: 1px solid var(--pds-line);
+    background: #fff;
+  }
+
+  .pds .pds__drawer-head h2 {
+    color: var(--pds-accent);
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2 !important;
+  }
+
+  .pds .pds__drawer-head button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--pds-accent);
+    cursor: pointer;
+  }
+
+  .pds__drawer-head svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .pds__drawer-body {
+    display: grid;
+    gap: 12px;
+    padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+    line-height: 1.6;
+  }
+
+  .pds .pds__drawer-body h3 {
+    margin: 8px 0 -4px;
+    color: var(--pds-accent);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .pds .pds__drawer-body h3:first-child {
+    margin-top: 0;
+  }
+
+  .pds__drawer-body img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .pds .pds__error {
+    color: var(--pds-error);
+  }
+
+  .pds__actions {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .pds__actions.is-sold-out {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pds__actions.is-sold-out .pds__quantity {
+    display: none;
+  }
+
+  .pds__buy-now {
+    grid-column: 1 / -1;
+  }
+
+  .pds .pds__note {
+    margin-top: -4px;
+    color: var(--pds-muted);
+    text-align: center;
+  }
+
+  .pds .pds__btn,
+  .pds .pds__buy-now .shopify-payment-button__button--unbranded {
+    width: 100%;
+    min-height: 52px;
+    padding: 8px 16px;
+    border: 1px solid var(--pds-accent);
+    border-radius: 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .pds .pds__btn {
+    background: var(--pds-accent);
+    color: var(--pds-accent-text);
+  }
+
+  .pds .pds__btn:hover:not(:disabled) {
+    color: var(--pds-hover);
+  }
+
+  .pds .pds__btn:disabled {
+    border-color: var(--pds-line);
+    background: #f1f1f1;
+    color: #6b6b6b;
+    cursor: not-allowed;
+  }
+
+  .pds .pds__buy-now .shopify-payment-button__button--unbranded,
+  .pds .pds__buy-now .shopify-payment-button__button--unbranded:hover:not([disabled]) {
+    background: #fff;
+    color: var(--pds-accent);
+  }
+
+  .pds .pds__buy-now .shopify-payment-button__button--unbranded:hover:not([disabled]) {
+    background: #f8fafc;
+  }
+
+  .pds .pds__buy-guard {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  /* Show only Razorpay's 45px button. Its "All payment modes" strip sits below it in a
+     closed component that cannot be styled, so it is clipped. */
+  .pds .pds__buy-now .magic-buy-btn__parent {
+    height: 45px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pds .pds__buy-now .magic-buy-btn {
+    height: 45px;
+    margin: 0;
+    overflow: hidden;
+    background: #000; /* fills Razorpay's rounded corners so the button looks square */
+  }
+
+  .pds__buy-now {
+    position: relative;
+    --shopify-accelerated-checkout-button-block-size: 52px;
+    --shopify-accelerated-checkout-button-border-radius: 0px;
+  }
+
+  .pds__buy-now .shopify-payment-button__more-options {
+    margin-top: 8px;
+    font-size: 12px;
+  }
+
+  /* Bought together */
+  .pds .pds__card-title {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--pds-line);
+    color: inherit;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4 !important; /* the theme forces 40px on h2 */
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .pds__bundle-row {
+    display: grid;
+    grid-template-columns: 20px 60px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--pds-line);
+  }
+
+  .pds__bundle-row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .pds .pds__bundle-check {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--pds-accent);
+    cursor: pointer;
+  }
+
+  .pds__bundle-row img {
+    display: block;
+    width: 60px;
+    height: 80px;
+    object-fit: cover;
+  }
+
+  .pds__bundle-info {
+    display: grid;
+    gap: 8px;
+  }
+
+  .pds__bundle-info span {
+    margin-top: -4px;
+    color: var(--pds-text);
+  }
+
+  .pds__bundle-info s {
+    color: var(--pds-muted);
+  }
+
+  .pds__bundle-info a {
+    color: inherit;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .pds .pds__bundle-info select {
+    text-overflow: ellipsis;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px;
+    border: 1px solid var(--pds-line);
+    background: #fff;
+    color: var(--pds-text);
+  }
+
+  .pds .pds__bundle-row.has-error select {
+    border-color: var(--pds-error);
+  }
+
+  .pds__bundle-total {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--pds-line);
+  }
+
+  .pds__bundle-total strong,
+  .pds__bar strong {
+    display: block;
+    color: var(--pds-text);
+    font-size: 16px;
+  }
+
+  /* Sticky add to cart, mobile only */
+  .pds__bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: calc(var(--layer-sticky) - 1);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    align-items: center;
+    gap: 16px;
+    padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--pds-line);
+    background: #fff;
+    visibility: hidden;
+    transform: translateY(100%);
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+
+  .pds__bar.is-visible {
+    visibility: visible;
+    transform: none;
+  }
+
+  .pds__bar span {
+    display: block;
+    overflow: hidden;
+    color: var(--pds-muted);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pds .pds__bar .pds__btn {
+    min-height: 48px;
+  }
+
+  /* Information tabs */
+  .pds__tablist {
+    display: flex;
+    border-bottom: 1px solid var(--pds-line);
+  }
+
+  .pds .pds__tablist button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 52px;
+    margin: 0 0 -1px; /* underline covers the divider */
+    padding: 10px 8px 8px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--pds-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .pds .pds__tablist button[aria-selected='true'] {
+    border-bottom-color: var(--pds-accent);
+    background: #f8fafc;
+    color: var(--pds-accent);
+  }
+
+  .pds .pds__tablist button:hover {
+    color: var(--pds-accent);
+  }
+
+  .pds .pds__tablist button:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .pds__panel {
+    padding: 16px;
+    color: var(--pds-text);
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+
+  .pds .pds__panel :is(p, ul, ol, h1, h2, h3, h4) {
+    margin: 0 0 8px;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .pds .pds__panel :is(h1, h2, h3, h4) {
+    color: var(--pds-accent);
+    font-family: inherit;
+    font-weight: 700;
+  }
+
+  .pds .pds__panel :is(ul, ol) {
+    padding-inline-start: 16px;
+  }
+
+  .pds .pds__panel .pds__features {
+    display: grid;
+    gap: 16px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pds__features li {
+    display: flex;
+    gap: 16px;
+  }
+
+  .pds .pds__features img {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+  }
+
+  .pds__features :is(strong, em, span) {
+    display: block;
+    font-style: normal;
+  }
+
+  .pds__features :is(strong, em) {
+    color: var(--pds-accent);
+  }
+
+  .pds__features em {
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .pds__panel img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .pds .pds__rating {
+    display: flex;
+    margin-top: 4px;
+    color: var(--pds-muted);
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pds__stars {
+    background: linear-gradient(90deg, var(--pds-accent) var(--pds-rating), #cfcfcf var(--pds-rating));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    font-size: 16px;
+  }
+
+  .pds__zoom {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: #fff;
+  }
+
+  .pds__zoom img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .pds .pds__zoom button {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--pds-line);
+    background: #fff;
+    color: var(--pds-accent);
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  .pds :is(button, a, select, .pds__gallery, .pds__panel, .pds__bundle-check):focus-visible,
+  .pds__pill input:focus-visible + span,
+  .pds__quantity:focus-within {
+    outline: 2px solid var(--pds-accent);
+    outline-offset: 2px;
+  }
+
+  /* iOS zooms the page when a focused field is smaller than 16px */
+  @media screen and (max-width: 749px) {
+    .pds :is(.pds__quantity input, .pds__bundle-info select) {
+      font-size: 16px;
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .pds__drawer {
+      inset: 0 0 0 auto;
+      width: 480px;
+      height: 100dvh;
+      max-height: none;
+    }
+
+    .pds__drawer[open] {
+      animation-name: pds-drawer;
+    }
+
+    .pds__drawer-head {
+      padding-inline: 24px 12px;
+    }
+
+    .pds__drawer-body {
+      padding-inline: 24px;
+    }
+
+    .pds__bar {
+      display: none;
+    }
+
+    .pds__card,
+    .pds__tabs {
+      border-width: 1px;
+    }
+
+    .pds__card {
+      padding: 20px;
+    }
+
+    .pds__sidebar {
+      gap: 16px;
+    }
+
+    .pds .pds__title {
+      font-size: 24px;
+    }
+
+    .pds__quantity :is(button, input) {
+      width: 44px;
+    }
+
+    product-studio.pds {
+      padding: 24px 40px 48px;
+    }
+
+    .pds__layout {
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 45%);
+      align-items: start;
+      gap: 24px;
+    }
+
+    .pds__gallery {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      overflow: visible;
+    }
+
+    .pds__carousel-ui {
+      display: none;
+    }
+
+    .pds__sidebar {
+      position: sticky;
+      top: min(calc(var(--header-height, 0px) + 16px), var(--pds-sticky-room, 100vh));
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .pds__layout {
+      grid-template-columns: minmax(0, 1.7fr) minmax(380px, 1fr);
+    }
+
+    .pds__gallery:not(.pds__gallery--single) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .pds .pds__layout--no-media {
+    grid-template-columns: minmax(0, 640px);
+    justify-content: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pds * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product studio",
+  "tag": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "accent", "label": "Accent", "default": "#0c4168", "info": "Text, buttons and selected options" },
+    { "type": "color", "id": "accent_text", "label": "Text on accent", "default": "#ffffff" },
+    { "type": "color", "id": "canvas", "label": "Page background", "default": "#ffffff" }
+  ],
+  "blocks": [
+    {
+      "type": "buy",
+      "name": "Buy box",
+      "limit": 1,
+      "settings": [
+        { "type": "checkbox", "id": "show_share", "label": "Show share button", "default": true },
+        { "type": "checkbox", "id": "show_buy_now", "label": "Show Buy it now", "default": true },
+        { "type": "text", "id": "note", "label": "Note under the buttons", "placeholder": "Free shipping & easy returns" },
+        { "type": "header", "content": "Spend offer" },
+        { "type": "paragraph", "content": "Display only. Create the matching automatic discount in Shopify admin first." },
+        { "type": "number", "id": "offer_minimum", "label": "Minimum spend", "default": 0, "info": "In store currency. 0 hides the offer." },
+        { "type": "text", "id": "offer_reward", "label": "Reward", "placeholder": "7% off" }
+      ]
+    },
+    {
+      "type": "bundle",
+      "name": "Bought together",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently bought together" },
+        { "type": "product_list", "id": "products", "label": "Products", "limit": 6, "info": "Leave empty to use Shopify's related products" },
+        { "type": "range", "id": "limit", "label": "Products to show", "min": 1, "max": 6, "step": 1, "default": 3 }
+      ]
+    },
+    {
+      "type": "info_tabs",
+      "name": "Information tabs",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading_details", "label": "Details heading", "default": "Details", "info": "Shows the product description" },
+        { "type": "text", "id": "heading_design", "label": "Design heading", "default": "Design details", "info": "Shows the technique and product features metafields" },
+        { "type": "text", "id": "heading_care", "label": "Wash care heading", "default": "Wash care" },
+        { "type": "richtext", "id": "text_care", "label": "Wash care text" },
+        { "type": "text", "id": "heading_shipping", "label": "Shipping heading", "default": "Shipping" },
+        { "type": "richtext", "id": "text_shipping", "label": "Shipping text", "info": "The tab is hidden while this is empty" }
+      ]
+    },
+    { "type": "@app" }
+  ]
+}
+{% endschema %}

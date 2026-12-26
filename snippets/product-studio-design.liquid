@@ -1,0 +1,40 @@
+{%- doc -%}
+  Design details tab for the product-studio section: print technique plus its feature list.
+
+  @param {object} product - The product
+{%- enddoc -%}
+
+{%- liquid
+  assign technique = product.metafields.custom.technique
+  assign headings = product.metafields.custom.product_features_text.value
+  assign subheadings = product.metafields.custom.product_features_subheading.value
+  assign paragraphs = product.metafields.custom.product_features_paragraph.value
+  assign images = product.metafields.custom.product_features_images.value
+-%}
+{%- if technique != blank -%}
+  <p>{{ technique | metafield_tag }}</p>
+{%- endif -%}
+{%- if headings != blank -%}
+  <ul class="pds__features">
+    {%- for heading in headings -%}
+      {%- assign i = forloop.index0 -%}
+      {%- assign image = nil -%}
+      {%- for item in images -%}
+        {%- if forloop.index0 == i -%}
+          {%- assign image = item -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+      <li>
+        {%- if image != blank -%}
+          {{ image | image_url: width: 192 | image_tag: loading: 'lazy', alt: '', widths: '64, 128, 192', sizes: '64px' }}
+        {%- endif -%}
+        <div>
+          <strong>{{ heading | escape }}</strong>
+          {%- if subheadings[i] != blank -%}<em>{{ subheadings[i] | escape }}</em>{%- endif -%}
+          {%- if paragraphs[i] != blank -%}<span>{{ paragraphs[i] | escape }}</span>{%- endif -%}
+        </div>
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}

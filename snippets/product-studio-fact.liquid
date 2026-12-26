@@ -1,0 +1,123 @@
+{%- doc -%}
+  Style, Fabric or Fit panel for the product-studio section.
+
+  @param {string} id - Dialog id
+  @param {string} title - Panel title
+  @param {string} text - Metafield text, one paragraph per line
+  @param {object} [image] - Single image shown after the text
+  @param {object} [images] - Images placed between the sections of the text
+  @param {string} alt - Alt text for the images
+{%- enddoc -%}
+
+{%- liquid
+  assign lines = text | strip_html | strip | newline_to_br | split: '<br />'
+  assign known_headings = 'WHY WE CHOSE IT,BIO WASH,CPL WASH,HEAVY ENZYME WASH,ENZYME WASH,SINGLE JERSEY,INTERLOCK,LOOP KNIT,TERRY,PURE COTTON,OVERSIZED FIT,RELAXED FIT,BOXY FIT,REGULAR FIT' | split: ','
+
+  assign has_headings = false
+  for line in lines
+    assign upper = line | strip | upcase
+    if upper.size > 0 and upper.size < 50
+      for heading in known_headings
+        assign rest = upper | remove_first: heading
+        assign rebuilt = heading | append: rest
+        if upper contains heading and rebuilt == upper
+          assign has_headings = true
+        endif
+      endfor
+    endif
+  endfor
+  assign image_index = 0
+  assign section_count = 0
+  assign current_heading = ''
+-%}
+<dialog class="pds__drawer" id="{{ id }}" aria-labelledby="{{ id }}-title">
+  <div class="pds__drawer-head">
+    <h2 id="{{ id }}-title">{{ title | escape }}</h2>
+    <button type="button" data-pds-close aria-label="{{ 'accessibility.close_dialog' | t }}">
+      {{- 'icon-close.svg' | inline_asset_content -}}
+    </button>
+  </div>
+  <div class="pds__drawer-body">
+    {%- for raw_line in lines -%}
+      {%- liquid
+        assign line = raw_line | strip
+        if line == ''
+          continue
+        endif
+        assign upper = line | upcase
+        assign heading = ''
+        assign is_heading_line = false
+
+        if has_headings
+          if line.size < 50
+            for known in known_headings
+              assign rest = upper | remove_first: known
+              assign rebuilt = known | append: rest
+              if upper contains known and rebuilt == upper
+                assign heading = line
+                assign is_heading_line = true
+                break
+              endif
+            endfor
+          endif
+        else
+          # Same wording rules as the default product template, for text saved without headings
+          if upper contains 'PURE COTTON' or upper contains 'NATURALLY BREATHABLE'
+            assign heading = 'Pure cotton'
+          elsif upper contains 'SOFT, FLEXIBLE KNIT' or upper contains 'SINGLE JERSEY' or upper contains 'SMOOTH OUTER SURFACE'
+            assign heading = 'Single jersey - 180-190 GSM'
+          elsif upper contains 'DOUBLE-KNIT CONSTRUCTION' or upper contains 'INTERLOCK'
+            assign heading = 'Interlock - 210 GSM'
+          elsif upper contains 'LOOP KNIT' or upper contains 'TERRY'
+            assign heading = 'Terry / loop knit'
+          elsif upper contains 'ENZYME-BASED FINISH' or upper contains 'LOOSE SURFACE FIBRES' or upper contains 'BIO WASH'
+            assign heading = 'Bio wash'
+          elsif upper contains 'PRE-CONSTRUCTION WASHING' or upper contains 'CPL WASH' or upper contains 'FABRIC SHRINKAGE'
+            assign heading = 'CPL wash'
+          elsif upper contains 'SPECIALISED ENZYMES' or upper contains 'SPECIALIZED ENZYMES' or upper contains 'ENZYME WASH'
+            assign heading = 'Enzyme wash'
+          endif
+          if images == blank
+            assign heading = ''
+          endif
+        endif
+      -%}
+      {%- if heading != '' and heading != current_heading -%}
+        {%- if section_count > 0 and images != blank -%}
+          {%- comment -%} Metafield file lists cannot be indexed, so step to the next image {%- endcomment -%}
+          {%- for item in images offset: image_index limit: 1 -%}
+            {{
+              item
+              | image_url: width: 900
+              | image_tag: loading: 'lazy', alt: alt, widths: '450, 900', sizes: '(min-width: 750px) 448px, 100vw'
+            }}
+          {%- endfor -%}
+          {%- assign image_index = image_index | plus: 1 -%}
+        {%- endif -%}
+        <h3>{{ heading | escape }}</h3>
+        {%- assign current_heading = heading -%}
+        {%- assign section_count = section_count | plus: 1 -%}
+      {%- endif -%}
+      {%- unless is_heading_line -%}
+        <p>{{ line }}</p>
+      {%- endunless -%}
+    {%- endfor -%}
+
+    {%- if images != blank -%}
+      {%- for item in images offset: image_index -%}
+        {{
+          item
+          | image_url: width: 900
+          | image_tag: loading: 'lazy', alt: alt, widths: '450, 900', sizes: '(min-width: 750px) 448px, 100vw'
+        }}
+      {%- endfor -%}
+    {%- endif -%}
+    {%- if image != blank -%}
+      {{
+        image
+        | image_url: width: 900
+        | image_tag: loading: 'lazy', alt: alt, widths: '450, 900', sizes: '(min-width: 750px) 448px, 100vw'
+      }}
+    {%- endif -%}
+  </div>
+</dialog>
