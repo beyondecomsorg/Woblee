@@ -137,6 +137,7 @@
         },
         "slide_Bagc3W": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/NEW_WEBISTE_BANNER_1_THE_MAN_CODE_2000X800_COMPRESSED_jpg.jpg",
             "image_focal_point": "center center",
