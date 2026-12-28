@@ -9,938 +9,46 @@
  */
 {
   "sections": {
-    "product-information": {
-      "type": "product-information",
+    "main": {
+      "type": "product-studio",
       "blocks": {
-        "media-gallery": {
-          "type": "_product-media-gallery",
-          "static": true,
+        "buy": {
+          "type": "buy",
           "settings": {
-            "media_presentation": "grid",
-            "media_columns": "two",
-            "image_gap": 0,
-            "large_first_image": false,
-            "icons_style": "arrow",
-            "slideshow_controls_style": "dots",
-            "slideshow_mobile_controls_style": "dots",
-            "thumbnail_position": "bottom",
-            "thumbnail_width": 44,
-            "thumbnail_radius": 0,
-            "aspect_ratio": "adapt",
-            "constrain_to_viewport": false,
-            "media_fit": "cover",
-            "media_radius": 0,
-            "extend_media": true,
-            "zoom": true,
-            "video_loop": false,
-            "hide_variants": false,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
+            "show_share": true,
+            "show_buy_now": true,
+            "offer_minimum": 0,
+            "offer_reward": "",
+            "note": "Free shipping & easy returns"
+          }
         },
-        "product-details": {
-          "type": "_product-details",
-          "static": true,
+        "bundle": {
+          "type": "bundle",
           "settings": {
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "details_position": "flex-start",
-            "gap": 16,
-            "sticky_details_desktop": true,
-            "inherit_color_scheme": true,
-            "color_scheme": "",
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 20,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0,
-            "wash_care": "<p>Every Woblee garment is crafted using premium cotton and specialty techniques. Following these care instructions will help preserve its fabric, prints, and detailing over time.</p><ul><li>Turn the garment inside out before washing and ironing.</li><li>Machine wash cold (30°C) with similar colours.</li><li>Use a mild detergent. Do not bleach or soak.</li><li>Line dry in the shade. Avoid high-heat tumble drying.</li><li>Iron on low heat from the reverse side. Do not iron directly on prints or embellishments.</li><li>Handle embroidered, patched, beaded, and printed garments with care.</li><li>Do not dry clean.</li></ul>"
-          },
-          "blocks": {
-            "group_8fkkWP": {
-              "type": "group",
-              "name": "Header",
-              "settings": {
-                "content_direction": "column",
-                "vertical_on_mobile": true,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "center",
-                "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "gap": 12,
-                "width": "fill",
-                "custom_width": 100,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "height": "fit",
-                "custom_height": 100,
-                "inherit_color_scheme": true,
-                "color_scheme": "",
-                "background_media": "none",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "link": "",
-                "open_in_new_tab": false,
-                "placeholder": "",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {
-                "group_reviews_header": {
-                  "type": "group",
-                  "name": "Reviews Header",
-                  "disabled": true,
-                  "settings": {
-                    "content_direction": "row",
-                    "vertical_on_mobile": false,
-                    "horizontal_alignment": "flex-start",
-                    "vertical_alignment": "center",
-                    "align_baseline": false,
-                    "horizontal_alignment_flex_direction_column": "flex-start",
-                    "vertical_alignment_flex_direction_column": "center",
-                    "gap": 12,
-                    "width": "fill",
-                    "custom_width": 100,
-                    "width_mobile": "fill",
-                    "custom_width_mobile": 100,
-                    "height": "fit",
-                    "custom_height": 100,
-                    "inherit_color_scheme": true,
-                    "color_scheme": "",
-                    "background_media": "none",
-                    "video_position": "cover",
-                    "background_image_position": "cover",
-                    "border": "none",
-                    "border_width": 1,
-                    "border_opacity": 100,
-                    "border_radius": 0,
-                    "toggle_overlay": false,
-                    "overlay_color": "#00000026",
-                    "overlay_style": "solid",
-                    "gradient_direction": "to top",
-                    "link": "",
-                    "open_in_new_tab": false,
-                    "placeholder": "",
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {
-                    "judge_me_reviews_preview_badge_EgjDap": {
-                      "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-                      "settings": {}
-                    },
-                    "review_MbGGDq": {
-                      "type": "review",
-                      "name": "t:names.product_review_stars",
-                      "settings": {
-                        "stars_style": "single",
-                        "show_number": false,
-                        "rating_color": "foreground",
-                        "type_preset": "h6",
-                        "width": "fit-content",
-                        "alignment": "left"
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "judge_me_reviews_preview_badge_EgjDap",
-                    "review_MbGGDq"
-                  ]
-                },
-                "text_7VVz8U": {
-                  "type": "text",
-                  "name": "t:names.title",
-                  "settings": {
-                    "text": "<h1>{{ closest.product.title }}</h1>",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "type_preset": "h2",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "color": "var(--color-foreground-heading)",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "group_b7xNnM": {
-                  "type": "group",
-                  "name": "t:names.group",
-                  "settings": {
-                    "content_direction": "row",
-                    "vertical_on_mobile": false,
-                    "horizontal_alignment": "flex-start",
-                    "vertical_alignment": "center",
-                    "align_baseline": false,
-                    "horizontal_alignment_flex_direction_column": "flex-start",
-                    "vertical_alignment_flex_direction_column": "center",
-                    "gap": 16,
-                    "width": "fill",
-                    "custom_width": 100,
-                    "width_mobile": "fill",
-                    "custom_width_mobile": 100,
-                    "height": "fit",
-                    "custom_height": 100,
-                    "inherit_color_scheme": true,
-                    "color_scheme": "",
-                    "background_media": "none",
-                    "video_position": "cover",
-                    "background_image_position": "cover",
-                    "border": "none",
-                    "border_width": 1,
-                    "border_opacity": 100,
-                    "border_radius": 0,
-                    "toggle_overlay": false,
-                    "overlay_color": "#00000026",
-                    "overlay_style": "solid",
-                    "gradient_direction": "to top",
-                    "link": "",
-                    "open_in_new_tab": false,
-                    "placeholder": "",
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {
-                    "price_UN6aHJ": {
-                      "type": "price",
-                      "name": "t:names.product_price",
-                      "settings": {
-                        "show_sale_price_first": true,
-                        "show_installments": false,
-                        "show_tax_info": false,
-                        "type_preset": "h6",
-                        "width": "fit-content",
-                        "alignment": "left",
-                        "font": "var(--font-body--family)",
-                        "font_size": "1rem",
-                        "line_height": "normal",
-                        "letter_spacing": "normal",
-                        "case": "none",
-                        "color": "var(--color-foreground)",
-                        "padding-block-start": 0,
-                        "padding-block-end": 0,
-                        "padding-inline-start": 0,
-                        "padding-inline-end": 0
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "price_UN6aHJ"
-                  ]
-                }
-              },
-              "block_order": [
-                "group_reviews_header",
-                "text_7VVz8U",
-                "group_b7xNnM"
-              ]
-            },
-            "variant_picker_3Nha6V": {
-              "type": "variant-picker",
-              "name": "t:names.product_variant_picker",
-              "settings": {
-                "variant_style": "buttons",
-                "show_swatches": true,
-                "alignment": "left",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "buy_buttons_NmYpFG": {
-              "type": "buy-buttons",
-              "name": "t:names.product_buy_buttons",
-              "settings": {
-                "stacking": false,
-                "show_pickup_availability": false,
-                "gift_card_form": true,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {
-                "quantity": {
-                  "type": "quantity",
-                  "disabled": true,
-                  "static": true,
-                  "settings": {},
-                  "blocks": {}
-                },
-                "add-to-cart": {
-                  "type": "add-to-cart",
-                  "static": true,
-                  "settings": {
-                    "style_class": "button"
-                  },
-                  "blocks": {}
-                },
-                "accelerated-checkout": {
-                  "type": "accelerated-checkout",
-                  "disabled": true,
-                  "static": true,
-                  "settings": {},
-                  "blocks": {}
-                }
-              },
-              "block_order": []
-            },
-            "pdp_live_viewer_banner": {
-              "type": "pdp-live-viewer-banner",
-              "name": "Live Viewers Banner",
-              "disabled": true,
-              "settings": {
-                "viewer_count": 40
-              },
-              "blocks": {}
-            },
-            "pdp_sales_demand_banner": {
-              "type": "pdp-sales-demand-banner",
-              "name": "Sales Velocity Banner",
-              "disabled": true,
-              "settings": {
-                "sales_count": 196,
-                "hours_count": 3,
-                "subtext": ""
-              },
-              "blocks": {}
-            },
-            "pdp_items_remaining_banner": {
-              "type": "pdp-items-remaining-banner",
-              "name": "Items Remaining Urgency",
-              "disabled": true,
-              "settings": {
-                "prefix_text": "Hurry up!",
-                "highlight_text": "Only few left",
-                "show_available_offers": false,
-                "heading": "AVAILABLE BENEFITS",
-                "coupon_code_1": "WOBLEE10",
-                "description_1": "Get 10% OFF on your first purchase.",
-                "coupon_code_2": "EXTRA15",
-                "description_2": "Buy 2 items & get 15% OFF.",
-                "coupon_code_3": "EXTRA20",
-                "description_3": "Buy 3 items & get 20% OFF.",
-                "description_4": "Buy 3 items & get 20% OFF.",
-                "title_5": "FREE SHIPPING",
-                "coupon_code_5": "",
-                "description_5": "Free shipping on all orders."
-              },
-              "blocks": {}
-            },
-            "pdp_best_offer": {
-              "type": "pdp-best-offer",
-              "name": "Best offer",
-              "disabled": true,
-              "settings": {
-                "badge": "Best Offer",
-                "price_label": "Get at",
-                "offer_price": "₹400",
-                "offer_text": "BUY 3 & GET 20% OFF",
-                "terms": "Buy 3 eligible items to get 20% off. Final pricing is shown at checkout.",
-                "explore_label": "Explore",
-                "explore_url": "",
-                "checkout_text": "Get Extra Discount At Checkout"
-              },
-              "blocks": {}
-            },
-            "pdp_product_benefits": {
-              "type": "_pdp-product-benefits",
-              "name": "Product benefits",
-              "disabled": true,
-              "settings": {},
-              "blocks": {
-                "cash-on-delivery": {
-                  "type": "_pdp-benefit",
-                  "settings": {
-                    "heading": "Cash on Delivery Available",
-                    "icon": "cash-on-delivery"
-                  },
-                  "blocks": {}
-                },
-                "returns": {
-                  "type": "_pdp-benefit",
-                  "settings": {
-                    "heading": "Easy 14 Day Return / Exchange",
-                    "icon": "returns"
-                  },
-                  "blocks": {}
-                },
-                "made-in-india": {
-                  "type": "_pdp-benefit",
-                  "settings": {
-                    "heading": "Designed + Made in India with Love",
-                    "icon": "made-in-india"
-                  },
-                  "blocks": {}
-                },
-                "cotton": {
-                  "type": "_pdp-benefit",
-                  "settings": {
-                    "heading": "Crafted with 100% High GSM Cotton",
-                    "icon": "cotton"
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "cash-on-delivery",
-                "returns",
-                "made-in-india",
-                "cotton"
-              ]
-            },
-            "accordion_iWQwkW": {
-              "type": "accordion",
-              "name": "t:names.accordion",
-              "disabled": true,
-              "settings": {
-                "icon": "plus",
-                "dividers": true,
-                "type_preset": "h6",
-                "inherit_color_scheme": true,
-                "color_scheme": "",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {
-                "accordion_row_TbgNUF": {
-                  "type": "_accordion-row",
-                  "disabled": true,
-                  "settings": {
-                    "heading": "PRODUCT OVERVIEWkugilfykuyi",
-                    "open_by_default": false,
-                    "icon": "none",
-                    "width": 20
-                  },
-                  "blocks": {
-                    "text_n6TMzy": {
-                      "type": "text",
-                      "settings": {
-                        "text": "<p>The <strong>STRIVE TO CONQUER GRAPHIC TEE</strong> is designed for individuals who embrace ambition, resilience, and the pursuit of excellence. Featuring elevated print and embroidery detailing, this statement piece blends contemporary design with everyday comfort. Created for those who lead from the front and build their own legacy, it delivers a premium look without compromising on wearability</p>",
-                        "width": "100%",
-                        "max_width": "normal",
-                        "alignment": "left",
-                        "type_preset": "h6",
-                        "font": "var(--font-primary--family)",
-                        "font_size": "",
-                        "line_height": "normal",
-                        "letter_spacing": "normal",
-                        "case": "none",
-                        "wrap": "pretty",
-                        "color": "var(--color-foreground)",
-                        "background": false,
-                        "background_color": "#00000026",
-                        "corner_radius": 0,
-                        "padding-block-start": 0,
-                        "padding-block-end": 0,
-                        "padding-inline-start": 0,
-                        "padding-inline-end": 0
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "text_n6TMzy"
-                  ]
-                },
-                "accordion_row_iMd7pJ": {
-                  "type": "_accordion-row",
-                  "name": "t:names.accordion_row",
-                  "settings": {
-                    "heading": "DESIGN DETAILS",
-                    "open_by_default": false,
-                    "icon": "none",
-                    "width": 20
-                  },
-                  "blocks": {
-                    "text_V4NpQM": {
-                      "type": "text",
-                      "settings": {
-                        "text": "<p>Crafted with a combination of <strong>RAISED PUFF PRINT</strong> and <strong>KNOTTED CHAIN-STITCH EMBROIDERY</strong>, this tee showcases intricate detailing that adds depth, texture, and character to the design. Every element has been carefully considered to create a standout piece that feels unique and elevated.</p>",
-                        "width": "100%",
-                        "max_width": "normal",
-                        "alignment": "left",
-                        "type_preset": "rte",
-                        "font": "var(--font-body--family)",
-                        "font_size": "1rem",
-                        "line_height": "normal",
-                        "letter_spacing": "normal",
-                        "case": "none",
-                        "wrap": "pretty",
-                        "color": "var(--color-foreground)",
-                        "background": false,
-                        "background_color": "#00000026",
-                        "corner_radius": 0,
-                        "padding-block-start": 0,
-                        "padding-block-end": 0,
-                        "padding-inline-start": 0,
-                        "padding-inline-end": 0
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "text_V4NpQM"
-                  ]
-                },
-                "accordion_row_NtC7h9": {
-                  "type": "_accordion-row",
-                  "name": "t:names.accordion_row",
-                  "settings": {
-                    "heading": "WASH & CARE",
-                    "open_by_default": false,
-                    "icon": "none",
-                    "width": 20
-                  },
-                  "blocks": {
-                    "text_UbbHiR": {
-                      "type": "text",
-                      "settings": {
-                        "text": "<ul><li>Machine wash cold, inside out</li><li>Wash with similar colours</li><li>Do not bleach</li><li>Tumble dry low or line dry</li><li>Cool iron inside out</li><li>Do not iron directly on print or embroidery</li><li>Do not dry clean</li></ul>",
-                        "width": "100%",
-                        "max_width": "normal",
-                        "alignment": "left",
-                        "type_preset": "rte",
-                        "font": "var(--font-body--family)",
-                        "font_size": "1rem",
-                        "line_height": "normal",
-                        "letter_spacing": "normal",
-                        "case": "none",
-                        "wrap": "pretty",
-                        "color": "var(--color-foreground)",
-                        "background": false,
-                        "background_color": "#00000026",
-                        "corner_radius": 0,
-                        "padding-block-start": 0,
-                        "padding-block-end": 0,
-                        "padding-inline-start": 0,
-                        "padding-inline-end": 0
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "text_UbbHiR"
-                  ]
-                }
-              },
-              "block_order": [
-                "accordion_row_TbgNUF",
-                "accordion_row_iMd7pJ",
-                "accordion_row_NtC7h9"
-              ]
-            }
-          },
-          "block_order": [
-            "group_8fkkWP",
-            "variant_picker_3Nha6V",
-            "buy_buttons_NmYpFG",
-            "pdp_live_viewer_banner",
-            "pdp_sales_demand_banner",
-            "pdp_items_remaining_banner",
-            "pdp_best_offer",
-            "pdp_product_benefits",
-            "accordion_iWQwkW"
-          ]
-        }
-      },
-      "settings": {
-        "content_width": "content-full-width",
-        "desktop_media_position": "left",
-        "equal_columns": true,
-        "limit_details_width": false,
-        "gap": 40,
-        "enable_sticky_add_to_cart": true,
-        "split_gallery_images": true,
-        "color_scheme": "scheme-5",
-        "typography_product_title_size_desktop": 40,
-        "typography_product_title_size_mobile": 30,
-        "typography_product_title_weight": "700",
-        "typography_product_price_size_desktop": 24,
-        "typography_product_price_size_mobile": 18,
-        "typography_product_price_weight": "700",
-        "typography_variant_labels_size_desktop": 14,
-        "typography_variant_labels_size_mobile": 12,
-        "typography_variant_labels_weight": "600",
-        "typography_variant_values_size_desktop": 14,
-        "typography_variant_values_size_mobile": 12,
-        "typography_variant_values_weight": "500",
-        "typography_add_to_cart_size_desktop": 14,
-        "typography_add_to_cart_size_mobile": 14,
-        "typography_add_to_cart_weight": "700",
-        "typography_accordion_heading_size_desktop": 14,
-        "typography_accordion_heading_size_mobile": 14,
-        "typography_accordion_heading_weight": "700",
-        "typography_accordion_content_size_desktop": 14,
-        "typography_accordion_content_size_mobile": 14,
-        "typography_accordion_content_weight": "400",
-        "typography_feature_icons_size_desktop": 14,
-        "typography_feature_icons_size_mobile": 12,
-        "typography_feature_icons_weight": "600",
-        "typography_breadcrumbs_size_desktop": 14,
-        "typography_breadcrumbs_size_mobile": 12,
-        "typography_breadcrumbs_weight": "400",
-        "typography_product_meta_size_desktop": 14,
-        "typography_product_meta_size_mobile": 14,
-        "typography_product_meta_weight": "400",
-        "padding-block-start": 0,
-        "padding-block-end": 30
-      }
-    },
-    "1783094455770a3a56": {
-      "type": "_blocks",
-      "blocks": {
-        "judge_me_reviews_review_widget_pkyTG3": {
-          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+            "heading": "Frequently bought together",
+            "limit": 3
+          }
+        },
+        "info_tabs": {
+          "type": "info_tabs",
           "settings": {
-            "review_data": "sample_data",
-            "max_width": 1200,
-            "show_shop_reviews": false,
-            "empty_state": "empty_widget"
+            "heading_details": "Details",
+            "heading_design": "Design details",
+            "heading_care": "Wash care",
+            "text_care": "<p>Every Woblee garment is crafted using premium cotton and specialty techniques. Following these care instructions will help preserve its fabric, prints, and detailing over time.</p><ul><li>Turn the garment inside out before washing and ironing.</li><li>Machine wash cold (30°C) with similar colours.</li><li>Use a mild detergent. Do not bleach or soak.</li><li>Line dry in the shade. Avoid high-heat tumble drying.</li><li>Iron on low heat from the reverse side. Do not iron directly on prints or embellishments.</li><li>Handle embroidered, patched, beaded, and printed garments with care.</li><li>Do not dry clean.</li></ul>",
+            "heading_shipping": "Shipping"
           }
         }
       },
       "block_order": [
-        "judge_me_reviews_review_widget_pkyTG3"
-      ],
-      "disabled": true,
-      "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 12,
-        "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "color_scheme": "",
-        "background_media": "none",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_radius": 0,
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "padding-block-start": 0,
-        "padding-block-end": 0
-      }
-    },
-    "feature_gift_pdp_38caQd": {
-      "type": "feature-gift-pdp",
-      "disabled": true,
-      "blocks": {
-        "feature_item_VCJ7mR": {
-          "type": "feature_item",
-          "settings": {
-            "image": "shopify://shop_images/Any_view_of_things_that_is_not_strange_is_false.gif",
-            "icon_emoji": "",
-            "heading": "The best cotton. Period.",
-            "description": "Only extra-long staple cotton. Suvin, Supima, and other premium varieties. Picked for softness and built to last."
-          }
-        },
-        "feature_item_tKRzRK": {
-          "type": "feature_item",
-          "settings": {
-            "image": "shopify://shop_images/ciencia_astronomia_teoria_universo.jpg",
-            "icon_emoji": "",
-            "heading": "Custom-made fabrics.",
-            "description": "Every fabric is knit, dyed, and finished exclusively for us. Nothing off the shelf, no shortcuts."
-          }
-        },
-        "feature_item_7qDXKY": {
-          "type": "feature_item",
-          "settings": {
-            "image": "shopify://shop_images/download.gif",
-            "icon_emoji": "",
-            "heading": "Engineered for perfect fit.",
-            "description": "Fits are developed with digital simulations for stretch, tension, and drape. Patterns refined per size."
-          }
-        },
-        "feature_item_hLAyAr": {
-          "type": "feature_item",
-          "settings": {
-            "image": "shopify://shop_images/download_3.jpg",
-            "icon_emoji": "",
-            "heading": "Tested to last.",
-            "description": "Pilling, wash cycles, spirality, long-term wear. Every product is put through it before it ships."
-          }
-        },
-        "feature_item_EKa846": {
-          "type": "feature_item",
-          "settings": {
-            "image": "shopify://shop_images/download.gif",
-            "icon_emoji": "",
-            "heading": "No logos. Ever.",
-            "description": "You won't find our name on the outside. The fabric, the fit, how it wears over time — that's the branding."
-          }
-        },
-        "feature_item_WmrCnU": {
-          "type": "feature_item",
-          "settings": {
-            "image": "shopify://shop_images/Any_view_of_things_that_is_not_strange_is_false.gif",
-            "icon_emoji": "",
-            "heading": "Safe. Certified.",
-            "description": "Safe for all skin types, including children. Tested in certified labs and compliant with ASTM and OEKO-TEX® standards."
-          }
-        }
-      },
-      "block_order": [
-        "feature_item_VCJ7mR",
-        "feature_item_tKRzRK",
-        "feature_item_7qDXKY",
-        "feature_item_hLAyAr",
-        "feature_item_EKa846",
-        "feature_item_WmrCnU"
-      ],
-      "name": "Features Grid",
-      "settings": {
-        "section_heading": "DESIGN FEATURES",
-        "section_subheading": "",
-        "section_heading_size": 40,
-        "section_heading_size_mobile": 26,
-        "section_heading_weight": "700",
-        "section_subheading_size_desktop": 18,
-        "section_subheading_size_mobile": 14,
-        "section_subheading_weight": "400",
-        "header_align": "center",
-        "header_gap": 16,
-        "columns": 3,
-        "mobile_columns": 1,
-        "grid_gap": 40,
-        "mobile_gap": 24,
-        "container_width": 1440,
-        "card_style": "boxed",
-        "card_layout": "row",
-        "card_inner_gap": 20,
-        "card_bg_color": "#f2f2f2",
-        "card_radius": 12,
-        "card_padding": 24,
-        "image_size": 80,
-        "image_radius": 50,
-        "heading_font_size": 18,
-        "card_heading_font_size_desktop": 18,
-        "card_heading_font_size_mobile": 14,
-        "card_heading_font_weight": "700",
-        "desc_font_size": 14,
-        "card_desc_font_size_desktop": 14,
-        "card_desc_font_size_mobile": 14,
-        "card_desc_font_weight": "400",
-        "bg_color": "#f2f2f2",
-        "text_color": "#0c4168",
-        "desc_color": "#444444",
-        "padding_top": 20,
-        "padding_bottom": 0
-      }
-    },
-    "custom_bottom_bar_ABkAHw": {
-      "type": "custom-bottom-bar",
-      "disabled": true,
-      "blocks": {
-        "feature_9QpgQx": {
-          "type": "feature",
-          "settings": {
-            "title": "PURE COTTON",
-            "text": "Naturally breathable for everyday wear"
-          }
-        },
-        "feature_UJwn9E": {
-          "type": "feature",
-          "settings": {
-            "title": "BIO-WASHED",
-            "text": "Extra-soft finish for everlasting comfort"
-          }
-        },
-        "feature_UmJidV": {
-          "type": "feature",
-          "settings": {
-            "title": "HEAVYWEIGHT",
-            "text": "Premium GSM that maintains its shape"
-          }
-        },
-        "feature_FqiVKE": {
-          "type": "feature",
-          "settings": {
-            "title": "PRE-SHRUNK",
-            "text": "Made to sustain, wash after wash"
-          }
-        },
-        "feature_NpfzVQ": {
-          "type": "feature",
-          "settings": {
-            "title": "BUILT TO LAST",
-            "text": "Quality construction for years of wear"
-          }
-        },
-        "feature_wGHqFa": {
-          "type": "feature",
-          "settings": {
-            "title": "EXPRESSIVE",
-            "text": "Created to affirm your individuality"
-          }
-        },
-        "feature_PzN3gc": {
-          "type": "feature",
-          "settings": {
-            "title": "MODERN FITS",
-            "text": "Inspired by pop culture and creativity"
-          }
-        },
-        "feature_dPwryg": {
-          "type": "feature",
-          "settings": {
-            "title": "DESIGN EXPERTISE",
-            "text": "15+ years in fashion, visuals & design"
-          }
-        }
-      },
-      "block_order": [
-        "feature_9QpgQx",
-        "feature_UJwn9E",
-        "feature_UmJidV",
-        "feature_FqiVKE",
-        "feature_NpfzVQ",
-        "feature_wGHqFa",
-        "feature_PzN3gc",
-        "feature_dPwryg"
-      ],
-      "name": "Trust scroll strip",
-      "settings": {
-        "heading": "DESIGNED TO BE WORN.    MADE TO BE LOVED.",
-        "subheading": "",
-        "scroll_speed": 60,
-        "section_bg": "#ffffff",
-        "padding_top_desktop": 40,
-        "padding_bottom_desktop": 40,
-        "padding_top_mobile": 30,
-        "padding_bottom_mobile": 30,
-        "font_family": "sans_serif_n4",
-        "heading_size_desktop": 40,
-        "heading_size_mobile": 26,
-        "heading_weight_desktop": "700",
-        "heading_weight_mobile": "700",
-        "subheading_size_desktop": 15,
-        "subheading_size_mobile": 13,
-        "subheading_weight_desktop": "500",
-        "subheading_weight_mobile": "500",
-        "title_size_desktop": 15,
-        "title_size_mobile": 14,
-        "title_weight_desktop": "700",
-        "title_weight_mobile": "700",
-        "text_size_desktop": 14,
-        "text_size_mobile": 12,
-        "text_weight_desktop": "500",
-        "text_weight_mobile": "500",
-        "heading_color": "#0c4168",
-        "subheading_color": "#666666",
-        "card_bg": "#ffffff",
-        "card_border": "#d9d9d9",
-        "title_color": "#0c4168",
-        "text_color": "#666666",
-        "icon_bg": "#f5f5f5",
-        "card_hover_bg": "#0c4168",
-        "card_hover_border": "#0c4168",
-        "title_hover_color": "#ffffff",
-        "text_hover_color": "#ffffff",
-        "icon_hover_bg": "#31e62b",
-        "fade_color": "#ffffff"
-      }
-    },
-    "1785828857f2f00d98": {
-      "type": "_blocks",
-      "blocks": {
-        "judge_me_reviews_review_widget_K3Nnwy": {
-          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "review_data": "sample_data",
-            "max_width": 1200,
-            "show_shop_reviews": false,
-            "empty_state": "other_products_reviews"
-          }
-        }
-      },
-      "block_order": [
-        "judge_me_reviews_review_widget_K3Nnwy"
+        "buy",
+        "bundle",
+        "info_tabs"
       ],
       "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 12,
-        "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "color_scheme": "",
-        "background_media": "none",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_radius": 0,
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "accent": "#0c4168",
+        "accent_text": "#ffffff",
+        "canvas": "#ffffff"
       }
     },
     "product_recommendations_7NA7MK": {
@@ -1107,14 +215,55 @@
         "padding-block-start": 50,
         "padding-block-end": 50
       }
+    },
+    "1785828857f2f00d98": {
+      "type": "_blocks",
+      "blocks": {
+        "judge_me_reviews_review_widget_K3Nnwy": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "other_products_reviews"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_K3Nnwy"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
     }
   },
   "order": [
-    "product-information",
-    "1783094455770a3a56",
-    "feature_gift_pdp_38caQd",
-    "custom_bottom_bar_ABkAHw",
-    "1785828857f2f00d98",
-    "product_recommendations_7NA7MK"
+    "main",
+    "product_recommendations_7NA7MK",
+    "1785828857f2f00d98"
   ]
 }
