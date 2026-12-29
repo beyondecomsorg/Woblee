@@ -1628,6 +1628,7 @@ media-gallery {
   letter-spacing: 0.3px;
   line-height: 1.2;
   padding: 3px 7px;
+  text-transform: capitalize;
 }
 
 @media screen and (max-width: 749px) {
