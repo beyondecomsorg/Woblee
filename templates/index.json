@@ -55,6 +55,7 @@
         },
         "slide_jdV8Tw": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/MAN_CODE-06_jpg.jpg",
             "image_focal_point": "center center",
