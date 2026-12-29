@@ -28,7 +28,7 @@
               {%- assign badge_diff = badge_compare | minus: badge_price -%}
               {%- assign badge_half = badge_compare | divided_by: 2 -%}
               {%- assign badge_pct = badge_diff | times: 100 | plus: badge_half | divided_by: badge_compare -%}
-              EOSS – {{ badge_pct }}% OFF
+              Save – {{ badge_pct }}% OFF
             {%- else -%}
               {{ 'content.product_badge_sale' | t }}
             {%- endif -%}
