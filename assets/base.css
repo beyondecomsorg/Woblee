@@ -1620,6 +1620,7 @@ media-gallery {
 
 .product-badges__badge.product-badges__badge--rectangle.color-scheme-1{
   display: inline-flex;
+  text-transform: capitalize;
   background-color: #0c4168;
   color: #ffffff;
   border-radius: 0;
